@@ -1,94 +1,97 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="dark">
+<html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <link rel="manifest" href="./manifest.json">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta id="metaThemeColor" name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="SAR-Index LPB">
+  <meta name="apple-mobile-web-app-title" content="SARi OOC">
+  <meta name="description" content="Asystent decyzji dyspozytora Ochotniczej Obrony Cywilnej w poszukiwaniach osób zaginionych (skala SARi i metodologia Lost Person Behavior, tryb offline).">
   <title>SAR-Index OOC — Asystent Dyspozytora (LPB)</title>
   <style>
-    /* ==========================================================================
-       ZMIENNE KOLORYSTYCZNE I MOTYWY (Taktyczny Ciemny / Kontrastowy Jasny)
-       ========================================================================== */
     :root {
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-      --bg-body: #090e1a;
-      --bg-surface: #111827;
-      --bg-surface-2: #1e293b;
-      --bg-input: #0b1120;
-      --border-color: #26334a;
-      --border-strong: #475569;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-
-      /* Kolory 4 stanów decyzji */
-      --alarm-bg: #dc2626;
-      --alarm-soft: rgba(220, 38, 38, 0.16);
-      --alarm-border: #ef4444;
-      --alarm-text: #fca5a5;
-
-      --standby-bg: #d97706;
-      --standby-soft: rgba(217, 119, 6, 0.16);
-      --standby-border: #f59e0b;
-      --standby-text: #fcd34d;
-
-      --chief-bg: #2563eb;
-      --chief-soft: rgba(37, 99, 235, 0.16);
-      --chief-border: #3b82f6;
-      --chief-text: #93c5fd;
-
-      --reject-bg: #475569;
-      --reject-soft: rgba(71, 85, 105, 0.25);
-      --reject-border: #64748b;
-      --reject-text: #cbd5e1;
-
-      --accent: #3b82f6;
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.16);
-
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-accent-soft: #eff6ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --primary-text: #ffffff;
+      --accent: #1d4ed8;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --prio-1-bg: #fee2e2;
+      --prio-1-text: #991b1b;
+      --prio-1-border: #fecaca;
+      --prio-4-bg: #e0e7ff;
+      --prio-4-text: #1e40af;
+      --prio-4-border: #c7d2fe;
+      --prio-std-bg: #f1f5f9;
+      --prio-std-text: #334155;
+      --prio-std-border: #cbd5e1;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
     }
 
-    [data-theme="light"] {
-      --bg-body: #f1f5f9;
-      --bg-surface: #ffffff;
-      --bg-surface-2: #e2e8f0;
-      --bg-input: #f8fafc;
-      --border-color: #cbd5e1;
-      --border-strong: #94a3b8;
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-
-      --alarm-soft: #fee2e2;
-      --alarm-text: #991b1b;
-
-      --standby-soft: #ffedd5;
-      --standby-text: #9a3412;
-
-      --chief-soft: #dbeafe;
-      --chief-text: #1e40af;
-
-      --reject-soft: #e2e8f0;
-      --reject-text: #334155;
-
-      --green-soft: #d1fae5;
-      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+    [data-theme="dark"] {
+      --bg-page: #090e1a;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-accent-soft: rgba(59, 130, 246, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #26334a;
+      --border-strong: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-text: #ffffff;
+      --accent: #60a5fa;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(239, 68, 68, 0.45);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --warning-border: rgba(245, 158, 11, 0.45);
+      --info: #60a5fa;
+      --info-bg: rgba(59, 130, 246, 0.16);
+      --info-border: rgba(59, 130, 246, 0.45);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --success-border: rgba(16, 185, 129, 0.45);
+      --prio-1-bg: rgba(239, 68, 68, 0.2);
+      --prio-1-text: #fca5a5;
+      --prio-1-border: rgba(239, 68, 68, 0.4);
+      --prio-4-bg: rgba(59, 130, 246, 0.22);
+      --prio-4-text: #93c5fd;
+      --prio-4-border: rgba(59, 130, 246, 0.45);
+      --prio-std-bg: #1e293b;
+      --prio-std-text: #cbd5e1;
+      --prio-std-border: #334155;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
 
-    /* ==========================================================================
-       RESET I UKŁAD
-       ========================================================================== */
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -96,1117 +99,741 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-body);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.45;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
     }
 
-    body {
-      padding-bottom: 148px; /* Miejsce na sticky pasek werdyktu + dolną nawigację */
+    .app-shell {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 12px 56px;
+      overflow-x: hidden;
     }
 
-    @media (min-width: 768px) {
-      body {
-        padding-bottom: 90px;
+    @media (min-width: 600px) {
+      .app-shell {
+        padding: 18px 18px 64px;
       }
     }
 
-    button, input, textarea {
-      font-family: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 12px 14px;
-    }
-
-    /* ==========================================================================
-       NAGŁÓWEK
-       ========================================================================== */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-    }
-
-    .header-top {
+    /* Nagłówek */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      max-width: 860px;
-      margin: 0 auto;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    @media (min-width: 600px) {
+      .top-header {
+        padding: 18px 20px;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+    }
+
+    .brand-group {
       min-width: 0;
+      flex: 1 1 260px;
     }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #1e40af);
+    .brand-title-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: #fff;
-      flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .brand-text h1 {
+    .brand-title {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
     }
 
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    @media (min-width: 600px) {
+      .brand-title {
+        font-size: 1.28rem;
+      }
     }
 
-    .net-badge {
+    .badge-lpb {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.66rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--info-border);
     }
 
-    .net-badge.online { background: var(--green-soft); color: var(--green); }
-    .net-badge.offline { background: var(--standby-soft); color: var(--standby-border); }
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .status-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .net-pill.is-offline {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
 
     .net-dot {
-      width: 6px;
-      height: 6px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: currentColor;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .btn-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface-2);
-      color: var(--text-primary);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 38px;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .btn-reset {
-      background: var(--chief-soft);
-      border-color: var(--chief-border);
-      color: var(--chief-text);
-    }
-
-    /* Górna nawigacja na desktopie */
-    .desktop-tabs {
-      display: none;
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 14px;
-      gap: 4px;
-    }
-
-    @media (min-width: 768px) {
-      .desktop-tabs {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .d-tab-btn {
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      color: var(--text-muted);
-      padding: 10px 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: color 0.15s, border-color 0.15s;
-    }
-
-    .d-tab-btn.active {
-      color: var(--text-primary);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Dolna nawigacja na telefonach (mobile-first) */
-    .mobile-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border-color);
+    /* Nawigacja zakładek */
+    .tabs-nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
 
-    @media (min-width: 768px) {
-      .mobile-nav {
-        display: none;
+    @media (min-width: 640px) {
+      .tabs-nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
       }
     }
 
-    .m-tab-btn {
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
       background: transparent;
-      border: none;
       color: var(--text-muted);
-      padding: 6px 4px;
-      font-size: 0.68rem;
       font-weight: 700;
+      font-size: 0.88rem;
+      min-height: 44px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: block;
+    }
+
+    /* Układ kolumnowy */
+    .assessment-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .assessment-layout {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .stack {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      position: relative;
-      border-radius: var(--radius-sm);
+      gap: 14px;
+      min-width: 0;
     }
 
-    .m-tab-btn.active {
-      color: var(--accent);
-      background: var(--chief-soft);
+    @media (min-width: 600px) {
+      .stack {
+        gap: 16px;
+      }
     }
-
-    .tab-badge {
-      background: var(--bg-surface-2);
-      color: var(--text-secondary);
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-    }
-
-    .m-tab-btn .tab-badge {
-      position: absolute;
-      top: 2px;
-      right: 10px;
-      padding: 0 5px;
-      font-size: 0.62rem;
-    }
-
-    /* ==========================================================================
-       SEKCJE I KARTY
-       ========================================================================== */
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    @media (min-width: 600px) {
+      .card {
+        padding: 20px;
+      }
     }
 
     .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .step-tag {
       display: inline-block;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--info-border);
+      padding: 2px 8px;
       border-radius: 6px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
-
-    .tag-terrain { background: var(--green-soft); color: var(--green); }
-    .tag-lpb { background: var(--chief-soft); color: var(--chief-text); }
-    .tag-flags { background: var(--alarm-soft); color: var(--alarm-text); }
-    .tag-ops { background: var(--standby-soft); color: var(--standby-text); }
 
     .card-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 800;
+      color: var(--text-main);
     }
 
     .card-desc {
       margin: 4px 0 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       KROK 1: FILTR TERENOWY
-       ========================================================================== */
-    .terrain-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .terrain-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .terrain-tile {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-input);
-      border: 2px solid var(--border-color);
-      color: var(--text-primary);
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .terrain-tile .t-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .terrain-tile .t-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-
-    .terrain-tile.selected-ok {
-      background: var(--green-soft);
-      border-color: var(--green);
-    }
-
-    .terrain-tile.selected-reject {
-      background: var(--alarm-soft);
-      border-color: var(--alarm-border);
-    }
-
-    .terrain-tile.selected-chief {
-      background: var(--chief-soft);
-      border-color: var(--chief-border);
-    }
-
-    /* ==========================================================================
-       KROK 2: PROFILE LPB
-       ========================================================================== */
-    .lpb-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .lpb-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .lpb-card {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 12px 13px;
-      border-radius: var(--radius-md);
-      background: var(--bg-input);
-      border: 2px solid var(--border-color);
-      color: var(--text-primary);
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .lpb-card.selected {
-      background: var(--chief-soft);
-      border-color: var(--chief-border);
-    }
-
-    .lpb-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .lpb-name {
-      font-size: 0.88rem;
-      font-weight: 800;
-    }
-
-    .lpb-pts {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--bg-surface-2);
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
-    .lpb-card.selected .lpb-pts {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .lpb-hint {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       KROK 2 NOWY: PODSTAWOWE DANE OSOBY ZAGINIONEJ I PRIORYTETY LPB
-       ========================================================================== */
-    .basic-data-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 600px) {
-      .basic-data-grid.two-cols {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .form-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-
-    .num-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .num-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .gender-pills, .time-presets {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .time-presets {
-      grid-template-columns: repeat(2, 1fr);
-      margin-bottom: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .time-presets {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .pill-btn {
-      padding: 9px 8px;
-      border-radius: var(--radius-sm);
-      border: 2px solid var(--border-color);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-      min-height: 40px;
-    }
-
-    .pill-btn.active {
-      background: var(--chief-soft);
-      border-color: var(--chief-border);
-      color: var(--chief-text);
-    }
-
-    .pill-btn.priority-top.active {
-      background: var(--alarm-soft);
-      border-color: var(--alarm-border);
-      color: var(--alarm-text);
-    }
-
-    .exact-time-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .exact-time-row label {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .exact-time-row input {
-      width: 92px;
-      padding: 7px 9px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-primary);
       font-size: 0.85rem;
-      font-weight: 700;
+      color: var(--text-muted);
     }
 
-    .events-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+    /* Opcje wyboru (radio / checkbox karty) */
+    .option-list {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin-bottom: 14px;
     }
 
-    @media (min-width: 600px) {
-      .events-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .event-tile {
+    .option-card {
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      min-height: 48px;
       padding: 11px 12px;
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      background: var(--bg-input);
-      border: 2px solid var(--border-color);
-      color: var(--text-primary);
-      text-align: left;
+      background: var(--bg-card);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .event-tile.active {
-      background: var(--chief-soft);
-      border-color: var(--chief-border);
+    .option-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
     }
 
-    .event-tile.high-prio.active {
-      background: var(--alarm-soft);
-      border-color: var(--alarm-border);
+    .option-card.is-selected {
+      border-color: var(--accent);
+      background: var(--bg-accent-soft);
     }
 
-    .event-box {
+    .option-card input[type="radio"],
+    .option-card input[type="checkbox"] {
+      margin-top: 2px;
       width: 20px;
       height: 20px;
-      border-radius: 5px;
-      border: 2px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      accent-color: var(--accent);
       flex-shrink: 0;
-      margin-top: 1px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: transparent;
-      background: var(--bg-surface);
+      cursor: pointer;
     }
 
-    .event-tile.active .event-box {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .event-tile.high-prio.active .event-box {
-      background: var(--alarm-bg);
-      border-color: var(--alarm-bg);
-      color: #fff;
-    }
-
-    .event-meta {
+    .option-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
       flex: 1;
       min-width: 0;
     }
 
-    .event-title-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.84rem;
-      font-weight: 800;
+    .option-title {
+      font-weight: 700;
+      font-size: 0.91rem;
+      color: var(--text-main);
     }
 
-    .event-pts {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: var(--bg-surface-2);
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
-    .event-sub {
-      font-size: 0.73rem;
+    .option-sub {
+      font-size: 0.81rem;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
-    .live-summary-box {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-top: 8px;
-    }
-
-    .live-summary-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .lpb-auto-badge {
-      font-size: 0.8rem;
-      font-weight: 900;
-      color: var(--chief-text);
-      background: var(--chief-soft);
-      border: 1px solid var(--chief-border);
-      padding: 4px 10px;
+    .prio-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 7px;
       border-radius: 999px;
+      margin-left: 5px;
+      vertical-align: middle;
     }
 
-    .prio-list {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
+    .prio-1 { background: var(--prio-1-bg); color: var(--prio-1-text); border: 1px solid var(--prio-1-border); }
+    .prio-4 { background: var(--prio-4-bg); color: var(--prio-4-text); border: 1px solid var(--prio-4-border); }
+    .prio-std { background: var(--prio-std-bg); color: var(--prio-std-text); border: 1px solid var(--prio-std-border); }
 
-    .prio-list li {
-      margin-bottom: 3px;
-    }
-
-    .subject-snapshot {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
-      margin-bottom: 14px;
-      font-size: 0.83rem;
-    }
-
-    .subject-snapshot strong {
-      color: var(--text-primary);
-    }
-
-    /* ==========================================================================
-       KROK 3: CZERWONE FLAGI
-       ========================================================================== */
-    .flags-grid {
+    /* Formularz podstawowych danych */
+    .form-grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    @media (min-width: 600px) {
-      .flags-grid { grid-template-columns: 1fr 1fr; }
+    @media (min-width: 540px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    .flag-tile {
+    .field-group {
       display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 12px 13px;
-      border-radius: var(--radius-md);
-      background: var(--bg-input);
-      border: 2px solid var(--border-color);
-      color: var(--text-primary);
-      text-align: left;
-      cursor: pointer;
-      min-height: 52px;
-      transition: all 0.15s;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      min-width: 0;
     }
 
-    .flag-tile.active {
-      background: var(--alarm-soft);
-      border-color: var(--alarm-border);
-    }
-
-    .flag-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 2px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--bg-surface);
-      color: transparent;
-      font-weight: 900;
-      font-size: 0.85rem;
-    }
-
-    .flag-tile.active .flag-check {
-      background: var(--alarm-bg);
-      border-color: var(--alarm-bg);
-      color: #fff;
-    }
-
-    .flag-text {
+    .field-label {
       font-size: 0.85rem;
       font-weight: 700;
-      line-height: 1.3;
+      color: var(--text-main);
     }
 
-    /* ==========================================================================
-       KROK 4: CZYNNIKI OPERACYJNE
-       ========================================================================== */
-    .score-group {
-      margin-bottom: 16px;
-    }
-
-    .score-group:last-child { margin-bottom: 0; }
-
-    .score-label {
-      font-size: 0.86rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--text-secondary);
-    }
-
-    .score-options {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .score-options.cols-2 { grid-template-columns: repeat(2, 1fr); }
-      .score-options.cols-3 { grid-template-columns: repeat(3, 1fr); }
-      .score-options.cols-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .opt-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 13px;
-      border-radius: var(--radius-md);
-      background: var(--bg-input);
-      border: 2px solid var(--border-color);
-      color: var(--text-primary);
-      font-size: 0.83rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
       min-height: 46px;
-      transition: all 0.15s;
-    }
-
-    .opt-btn.selected {
-      background: var(--chief-soft);
-      border-color: var(--chief-border);
-    }
-
-    .opt-pts {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--bg-surface-2);
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
-    .opt-btn.selected .opt-pts {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .layer-dimmed {
-      opacity: 0.42;
-      pointer-events: none;
-      filter: grayscale(0.5);
-    }
-
-    .override-notice {
-      background: var(--bg-surface-2);
-      border-left: 4px solid var(--border-strong);
-      padding: 9px 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-      display: none;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 16px;
+      font-family: inherit;
     }
 
-    /* ==========================================================================
-       ZAKŁADKA 2: KARTA DECYZJI I PANEL TAKTYCZNY LPB
-       ========================================================================== */
-    .decision-card {
-      padding: 0;
-      overflow: hidden;
-      border-width: 2px;
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
     }
 
-    .decision-banner {
-      padding: 20px 16px;
+    /* Sztywne kafelki czasu od ostatniego kontaktu */
+    .time-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 520px) {
+      .time-tiles-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .time-tile-btn {
+      appearance: none;
+      min-height: 48px;
+      padding: 8px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+
+    .time-tile-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-accent-soft);
+    }
+
+    .time-tile-btn.is-selected {
+      background: var(--primary);
+      border-color: var(--primary);
       color: #ffffff;
     }
 
-    .decision-banner.level-alarm { background: linear-gradient(135deg, #dc2626, #991b1b); }
-    .decision-banner.level-standby { background: linear-gradient(135deg, #d97706, #b45309); }
-    .decision-banner.level-chief { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-    .decision-banner.level-reject { background: linear-gradient(135deg, #475569, #334155); }
-
-    .decision-kicker {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.9;
+    .time-tile-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.88;
     }
 
-    .decision-title {
-      margin: 4px 0 6px;
-      font-size: 1.32rem;
-      font-weight: 900;
-    }
-
-    .decision-reason {
-      margin: 0;
-      font-size: 0.88rem;
-      opacity: 0.95;
-    }
-
-    .decision-body {
-      padding: 16px;
-    }
-
-    .sub-heading {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .derived-line {
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin: 0 0 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
     }
 
-    /* Panel Taktyczny LPB */
-    .lpb-panel {
-      background: var(--bg-input);
-      border: 1px solid var(--chief-border);
-      border-left: 5px solid var(--chief-border);
+    /* Panel rekomendacji i przycisków akcji dyspozytora */
+    .recommendation-box {
       border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 18px;
+      padding: 15px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      background: var(--bg-subtle);
     }
 
-    .lpb-panel-title {
-      font-size: 0.92rem;
-      font-weight: 900;
-      color: var(--chief-text);
-      margin: 0 0 10px;
+    .recommendation-box.rec-alarm {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .recommendation-box.rec-standby {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+
+    .recommendation-box.rec-chief {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+    }
+
+    .recommendation-box.rec-reject {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .rec-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .rec-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .score-pill {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--bg-card);
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .rec-headline {
+      margin: 4px 0 6px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .rec-explanation {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text-main);
+    }
+
+    .action-buttons-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 460px) {
+      .action-buttons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .btn-action {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      min-height: 48px;
+      padding: 12px 14px;
+      font-size: 0.91rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.99);
+    }
+
+    .btn-alarm {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-alarm:hover {
+      background: #b91c1c;
+    }
+
+    .btn-standby {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-standby:hover {
+      background: #b45309;
+    }
+
+    .btn-chief {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-chief:hover {
+      background: #1e40af;
+    }
+
+    .btn-reject {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-reject:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-neutral {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      min-height: 44px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-neutral:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-primary-sm {
+      appearance: none;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      min-height: 44px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary-sm:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Rozbicie punktów SARi i taktyka LPB */
+    .priority-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .lpb-row {
-      margin-bottom: 8px;
-      font-size: 0.84rem;
-    }
-
-    .lpb-row:last-child { margin-bottom: 0; }
-
-    .lpb-row strong {
-      color: var(--text-primary);
-    }
-
-    .dot-alert {
-      margin-top: 10px;
-      padding: 9px 11px;
+    .priority-item {
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: var(--standby-soft);
-      border: 1px solid var(--standby-border);
-      color: var(--standby-text);
-      font-size: 0.8rem;
-      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.85rem;
     }
 
-    /* Checklista */
+    .priority-item.is-active {
+      background: var(--bg-accent-soft);
+      border-color: var(--info-border);
+      color: var(--text-main);
+    }
+
+    .tactic-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .tactic-block h4 {
+      margin: 0 0 4px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .tactic-block p, .tactic-block ul {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .tactic-block ul {
+      padding-left: 18px;
+    }
+
     .checklist {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 18px;
     }
 
-    .check-item {
+    .check-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      min-height: 46px;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.87rem;
       cursor: pointer;
-      font-size: 0.86rem;
     }
 
-    .check-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin: 1px 0 0;
-      accent-color: var(--green);
+    .check-row input {
+      margin-top: 3px;
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent);
       flex-shrink: 0;
-      cursor: pointer;
     }
 
-    .check-item.done span {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    /* Formularz generatora komunikatów */
-    .input-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    @media (min-width: 600px) {
-      .input-grid { grid-template-columns: 2fr 1fr; }
-    }
-
-    .field {
+    .template-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.81rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-main);
       margin-bottom: 10px;
     }
 
-    .field label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: var(--bg-input);
-      color: var(--text-primary);
-      font-size: 0.88rem;
-    }
-
-    .field input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .sms-box {
-      background: var(--bg-input);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.79rem;
-      white-space: pre-wrap;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-      word-break: break-word;
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 520px) {
-      .action-row { grid-template-columns: 1fr 1fr; }
-    }
-
-    .btn-primary, .btn-secondary, .btn-danger {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-      border: none;
-      min-height: 46px;
-      transition: transform 0.1s;
-    }
-
-    .btn-primary:active, .btn-secondary:active, .btn-danger:active { transform: scale(0.98); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: var(--bg-surface-2); color: var(--text-primary); border: 1px solid var(--border-color); }
-    .btn-danger { background: var(--alarm-soft); color: var(--alarm-text); border: 1px solid var(--alarm-border); }
-
-    /* ==========================================================================
-       STICKY PASEK WERDYKTU (W ZAKŁADCE OCENA)
-       ========================================================================== */
-    .sticky-bar {
-      position: fixed;
-      bottom: 62px;
-      left: 0;
-      right: 0;
-      z-index: 45;
-      background: var(--bg-surface);
-      border-top: 2px solid var(--border-color);
-      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
-      padding: 9px 14px;
-    }
-
-    @media (min-width: 768px) {
-      .sticky-bar { bottom: 0; }
-    }
-
-    .sticky-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .sticky-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .sticky-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .sticky-dot.level-alarm { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
-    .sticky-dot.level-standby { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
-    .sticky-dot.level-chief { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
-    .sticky-dot.level-reject { background: #64748b; }
-
-    .sticky-text-wrap { min-width: 0; }
-
-    .sticky-title {
-      font-size: 0.88rem;
-      font-weight: 900;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sticky-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .btn-jump {
-      padding: 9px 13px;
-      border-radius: var(--radius-sm);
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      min-height: 38px;
-    }
-
-    /* ==========================================================================
-       DZIENNIK DECYZJI I PWA
-       ========================================================================== */
+    /* Dziennik */
     .log-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
     }
 
-    .log-toolbar button { flex: 1; min-width: 120px; }
+    .log-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .log-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .log-list {
       display: flex;
@@ -1214,1617 +841,1627 @@
       gap: 10px;
     }
 
-    .log-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-left: 5px solid var(--reject-border);
+    .log-entry {
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 13px;
+      padding: 14px;
+      background: var(--bg-card);
     }
 
-    .log-item.level-alarm { border-left-color: #ef4444; }
-    .log-item.level-standby { border-left-color: #f59e0b; }
-    .log-item.level-chief { border-left-color: #3b82f6; }
-    .log-item.level-reject { border-left-color: #64748b; }
-
-    .log-top {
+    .log-entry-top {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
       gap: 8px;
       margin-bottom: 6px;
     }
 
-    .log-badge { font-size: 0.78rem; font-weight: 900; }
-    .log-date { font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); }
-    .log-meta { font-size: 0.83rem; margin: 3px 0; color: var(--text-secondary); }
-    .log-del-btn {
-      margin-top: 8px;
-      padding: 5px 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      border-radius: 6px;
-      background: transparent;
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .log-empty {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--text-muted);
-      border: 1px dashed var(--border-color);
-      border-radius: var(--radius-md);
-      font-size: 0.86rem;
-    }
-
-    .pwa-step {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 14px;
-      align-items: flex-start;
-      font-size: 0.86rem;
-    }
-
-    .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
+    .log-action-badge {
+      font-size: 0.78rem;
       font-weight: 800;
-      font-size: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
     }
 
-    /* ==========================================================================
-       TOAST I MODAL
-       ========================================================================== */
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid var(--accent);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
+    .log-action-badge.act-ALARMUJ {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .log-action-badge.act-GOTOWOŚĆ {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .log-action-badge.act-NACZELNIK {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .log-meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Komunikaty statusu */
+    .feedback-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-size: 0.85rem;
       font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      pointer-events: none;
-      <!-- KROK 2: PODSTAWOWE DANE I PROFIL LPB -->
-      <div class="card" id="step-2-card">
-        <div class="card-header">
-          <span class="step-tag tag-lpb">Krok 2 • Podstawowe dane i Lost Person Behavior</span>
-          <h2 class="card-title">Dane osoby zaginionej i hierarchia priorytetów LPB</h2>
-          <p class="card-desc">Priorytety: 1) czas &lt; 3h, 2) wiek &lt; 18 lat, 3) próby/listy samobójcze/depresja, 4) neurodegeneracja.</p>
+    }
+
+    .feedback-banner.is-visible {
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      font-size: 0.89rem;
+    }
+
+    .code-snippet {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.77rem;
+      overflow-x: auto;
+      color: var(--text-main);
+      margin: 8px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- NAGŁÓWEK -->
+    <header class="top-header" role="banner">
+      <div class="brand-group">
+        <div class="brand-title-row">
+          <h1 class="brand-title">SAR-Index OOC — Asystent Dyspozytora</h1>
+          <span class="badge-lpb">Skala SARi • LPB • Offline</span>
         </div>
-
-        <div id="step-2-notice" class="override-notice">
-          Filtr terenowy (Krok 1) rozstrzygnął już zgłoszenie — zmień obszar w Kroku 1, aby oceniać dalej.
-        </div>
-
-        <div id="step-2-content">
-          <div class="basic-data-grid two-cols">
-            <!-- Wiek do wpisania -->
-            <div class="form-box">
-              <label for="input-age" class="form-label">1. Wiek osoby zaginionej (lata)</label>
-              <input type="number" id="input-age" class="num-input" min="0" max="110" placeholder="np. 8, 16, 42, 78">
-              <div id="age-hint" class="lpb-hint" style="margin-top:6px;">Wpisz wiek (0–110), aby uwzględnić priorytet &lt;18 lat i zachowanie LPB.</div>
-            </div>
-
-            <!-- Płeć -->
-            <div class="form-box">
-              <div class="form-label">2. Płeć</div>
-              <div class="gender-pills" id="gender-pills">
-                <button type="button" class="pill-btn" data-gender="Kobieta">Kobieta</button>
-                <button type="button" class="pill-btn" data-gender="Mężczyzna">Mężczyzna</button>
-                <button type="button" class="pill-btn active" data-gender="Nieokreślona">Nieokreślona</button>
-              </div>
-              <div class="lpb-hint" style="margin-top:6px;">Informacja trafia do karty decyzji, raportu LPB i komunikatu SMS.</div>
-            </div>
-          </div>
-
-          <!-- Czas od ostatniego kontaktu -->
-          <div class="form-box" style="margin-bottom:14px;">
-            <div class="form-label">3. Czas od ostatniego kontaktu z osobą zaginioną (Priorytet nr 1: &lt; 3h)</div>
-            <div class="time-presets" id="time-presets">
-              <button type="button" class="pill-btn priority-top active" data-time="under_3h" data-pts="7" data-label="Poniżej 3 godzin (< 3h)">
-                &lt; 3 godz. (PRIORYTET +7)
-              </button>
-              <button type="button" class="pill-btn" data-time="3_to_6h" data-pts="4" data-label="3–6 godzin">
-                3–6 godz. (+4)
-              </button>
-              <button type="button" class="pill-btn" data-time="6_to_24h" data-pts="2" data-label="6–24 godziny">
-                6–24 godz. (+2)
-              </button>
-              <button type="button" class="pill-btn" data-time="over_24h" data-pts="1" data-label="Powyżej 24 godzin">
-                &gt; 24 godz. (+1)
-              </button>
-            </div>
-            <div class="exact-time-row">
-              <label for="input-exact-hours">Lub wpisz dokładny czas (godz.):</label>
-              <input type="number" id="input-exact-hours" min="0" max="240" step="0.5" placeholder="np. 1.5">
-              <span id="time-status-hint" class="lpb-hint">Aktywny najwyższy priorytet czasowy (&lt; 3h).</span>
-            </div>
-          </div>
-
-          <!-- Choroby i zdarzenia -->
-          <div class="form-label" style="margin-bottom:6px;">4. Choroby i zdarzenia (wielokrotny wybór)</div>
-          <div class="events-grid" id="events-grid">
-            <button type="button" class="event-tile high-prio" data-event="suicide_note_attempt" data-pts="6" data-prio="3"
-              data-label="List samobójczy / groźba lub próba samobójcza">
-              <span class="event-box">✓</span>
-              <div class="event-meta">
-                <div class="event-title-line">
-                  <span>List samobójczy / groźba lub próba samobójcza</span>
-                  <span class="event-pts">+6 pkt</span>
-                </div>
-                <div class="event-sub">Priorytet 3 • Krytyczne ryzyko życia, możliwa ucieczka/ukrywanie</div>
-              </div>
-            </button>
-
-            <button type="button" class="event-tile high-prio" data-event="depression" data-pts="4" data-prio="3"
-              data-label="Depresja / kryzys psychiczny">
-              <span class="event-box">✓</span>
-              <div class="event-meta">
-                <div class="event-title-line">
-                  <span>Depresja / kryzys psychiczny</span>
-                  <span class="event-pts">+4 pkt</span>
-                </div>
-                <div class="event-sub">Priorytet 3 • Ryzyko zachowań autoagresywnych i wycofania</div>
-              </div>
-            </button>
-
-            <button type="button" class="event-tile" data-event="neurodegeneration" data-pts="5" data-prio="4"
-              data-label="Neurodegeneracja (demencja / choroba Alzheimera)">
-              <span class="event-box">✓</span>
-              <div class="event-meta">
-                <div class="event-title-line">
-                  <span>Neurodegeneracja (demencja / Alzheimer)</span>
-                  <span class="event-pts">+5 pkt</span>
-                </div>
-                <div class="event-sub">Priorytet 4 • Linia najmniejszego oporu, brak reakcji na wołanie</div>
-              </div>
-            </button>
-
-            <button type="button" class="event-tile" data-event="autism" data-pts="5" data-prio="2"
-              data-label="Spektrum autyzmu / niepełnosprawność intelektualna">
-              <span class="event-box">✓</span>
-              <div class="event-meta">
-                <div class="event-title-line">
-                  <span>Autyzm / niepełnosprawność intelektualna</span>
-                  <span class="event-pts">+5 pkt</span>
-                </div>
-                <div class="event-sub">Pociąg do wody/torów, wrażliwość na hałas i światło</div>
-              </div>
-            </button>
-
-            <button type="button" class="event-tile" data-event="chronic_illness" data-pts="3" data-prio="5"
-              data-label="Choroby przewlekłe / brak leków (cukrzyca, serce, padaczka)">
-              <span class="event-box">✓</span>
-              <div class="event-meta">
-                <div class="event-title-line">
-                  <span>Choroby przewlekłe / brak leków</span>
-                  <span class="event-pts">+3 pkt</span>
-                </div>
-                <div class="event-sub">Cukrzyca, serce, padaczka, urazy — szybkie pogorszenie stanu</div>
-              </div>
-            </button>
-
-            <button type="button" class="event-tile" data-event="outdoor_exp" data-pts="1" data-prio="6"
-              data-label="Grzybiarz / turysta / biegacz w terenie">
-              <span class="event-box">✓</span>
-              <div class="event-meta">
-                <div class="event-title-line">
-                  <span>Grzybiarz / turysta / biegacz</span>
-                  <span class="event-pts">+1 pkt</span>
-                </div>
-                <div class="event-sub">Zejście ze szlaku, linie prowadzące, ryzyko urazu kończyn</div>
-              </div>
-            </button>
-          </div>
-
-          <!-- Podsumowanie na żywo w kroku 2 -->
-          <div class="live-summary-box" id="live-lpb-summary">
-            <div class="live-summary-top">
-              <span class="lpb-auto-badge" id="live-lpb-category">Kategoria LPB: —</span>
-              <span class="lpb-pts" id="live-lpb-pts">+0 pkt</span>
-            </div>
-            <div class="lpb-hint" id="live-lpb-behavior-short"></div>
-            <ol class="prio-list" id="live-prio-list"></ol>
-          </div>
-
-          <!-- Ukryty kontener zachowany dla kompatybilności klas/logiki przygaszania -->
-          <div id="lpb-grid" style="display:none;"></div>
-        </div>
+        <p class="brand-subtitle">
+          Wsparcie decyzji dyspozytora Ochotniczej Obrony Cywilnej w poszukiwaniach osób zaginionych (tereny otwarte, lasy i potwierdzona ścieżka odejścia DOT).
+        </p>
       </div>
 
-      <!-- KROK 3: CZERWONE FLAGI -->
-      <div class="card" id="step-3-card">
-        <div class="card-header">
-          <span class="step-tag tag-flags">Krok 3 • Czerwone Flagi</span>
-          <h2 class="card-title">Bezpośrednie zagrożenie życia</h2>
-          <p class="card-desc">Zaznaczenie dowolnego czynnika (przy kwalifikującym się terenie) wymusza NATYCHMIASTOWE ALARMOWANIE.</p>
+      <div class="status-controls">
+        <div id="netStatusPill" class="net-pill" aria-live="polite">
+          <span class="net-dot" aria-hidden="true"></span>
+          <span id="netStatusText">Online</span>
+        </div>
+        <button id="btnThemeToggle" type="button" class="btn-neutral" aria-label="Przełącz tryb ciemny">🌙 Tryb ciemny</button>
+        <button id="btnResetForm" type="button" class="btn-neutral">Wyczyść zgłoszenie</button>
+      </div>
+    </header>
+
+    <!-- 4 ZAKŁADKI NAWIGACYJNE -->
+    <nav class="tabs-nav" role="tablist" aria-label="Główne sekcje aplikacji">
+      <button type="button" class="tab-btn is-active" data-tab="tab-ocena" role="tab" aria-selected="true">
+        Ocena zgłoszenia
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-decyzja" role="tab" aria-selected="false">
+        Karta decyzji i LPB
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-dziennik" role="tab" aria-selected="false">
+        Dziennik (<span id="logCounterTab">0</span>)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-pwa" role="tab" aria-selected="false">
+        Offline / PWA
+      </button>
+    </nav>
+
+    <!-- ZAKŁADKA 1: OCENA ZGŁOSZENIA -->
+    <main id="tab-ocena" class="tab-panel is-active" role="tabpanel">
+      <div class="assessment-layout">
+        <!-- LEWA KOLUMNA: KROK 1 I KROK 2 -->
+        <div class="stack">
+          <!-- KROK 1: FILTR TERENOWY -->
+          <section class="card" aria-labelledby="step1Heading">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">Krok 1 • Filtr terenowy OOC</span>
+                <h2 id="step1Heading" class="card-title">Obszar poszukiwań i ścieżka odejścia (DOT)</h2>
+                <p class="card-desc">
+                  Jednostka OOC obsługuje wyłącznie tereny otwarte, lasy, rejony trudno dostępne oraz zgłoszenia miejskie z potwierdzoną ścieżką odejścia w teren otwarty/las.
+                </p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">Rodzaj obszaru zgłoszenia</div>
+              <div id="terrainOptions" class="option-list">
+                <label class="option-card is-selected" data-terrain="las_otwarty">
+                  <input type="radio" name="terrain" value="las_otwarty" checked>
+                  <div class="option-body">
+                    <span class="option-title">Teren otwarty / las / nieużytki / rejon trudno dostępny <span class="prio-pill prio-4">+4 pkt SARi</span></span>
+                    <span class="option-sub">Kwalifikuje się do oceny poszukiwań terenowych OOC (lasy, łąki, mokradła, zadrzewienia).</span>
+                  </div>
+                </label>
+
+                <label class="option-card" data-terrain="sciezka_do_lasu">
+                  <input type="radio" name="terrain" value="sciezka_do_lasu">
+                  <div class="option-body">
+                    <span class="option-title">Zgłoszenie z miasta, ale z potwierdzoną ścieżką odejścia (DOT) w teren otwarty / las <span class="prio-pill prio-4">+2 pkt SARi</span></span>
+                    <span class="option-sub">Np. monitoring miejski, świadek lub ślad wskazuje, że osoba idzie w stronę lasu lub terenów otwartych.</span>
+                  </div>
+                </label>
+
+                <label class="option-card" data-terrain="tylko_miasto">
+                  <input type="radio" name="terrain" value="tylko_miasto">
+                  <div class="option-body">
+                    <span class="option-title">Wyłącznie teren miejski / zabudowa bez ścieżki odejścia w teren otwarty / las <span class="prio-pill prio-1">ZERUJE SARi</span></span>
+                    <span class="option-sub">Poza zakresem terenowym OOC — zeruje wynik SARi (0 pkt) i sugeruje odrzucenie zlecenia.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 0;">
+              <div class="field-label">Dostępność LKP lub ścieżki/kierunku odejścia (DOT)</div>
+              <div id="lkpOptions" class="option-list">
+                <label class="option-card is-selected" data-lkp="jest_lkp">
+                  <input type="radio" name="lkpStatus" value="jest_lkp" checked>
+                  <div class="option-body">
+                    <span class="option-title">Jest wskazany rejon LKP lub kierunek/ścieżka odejścia (DOT) <span class="prio-pill prio-std">0 pkt</span></span>
+                    <span class="option-sub">Znany punkt ostatniego kontaktu, punkt wejścia w las/teren lub kierunek przemieszczania.</span>
+                  </div>
+                </label>
+
+                <label class="option-card" data-lkp="brak_lkp">
+                  <input type="radio" name="lkpStatus" value="brak_lkp">
+                  <div class="option-body">
+                    <span class="option-title">Brak jakichkolwiek danych o LKP oraz brak ścieżki odejścia <span class="prio-pill prio-1">-5 pkt SARi</span></span>
+                    <span class="option-sub">Brak punktu zaczepienia odejmuje 5 punktów od skali SARi.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- KROK 2: PODSTAWOWE DANE I CZYNNIKI LPB -->
+          <section class="card" aria-labelledby="step2Heading">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">Krok 2 • Skala punktowa SARi i profil LPB</span>
+                <h2 id="step2Heading" class="card-title">Dane osoby zaginionej, czas i czynniki LPB</h2>
+                <p class="card-desc">
+                  Punktacja SARi: teren otwarty (+4) / ścieżka odejścia (+2) / miasto (zeruje), brak LKP (-5), wiek &le;15 lub 65+ (+2), czas od kontaktu (+8 do +0).
+                </p>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="ageSelect" class="field-label">
+                  Wiek (lista 1–120 lat)
+                  <span class="prio-pill prio-4">&le;15 lub 65+: +2 pkt</span>
+                </label>
+                <select id="ageSelect" class="select-control">
+                  <option value="">-- Wybierz wiek (1–120 lat) --</option>
+                </select>
+              </div>
+
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="sexSelect" class="field-label">Płeć</label>
+                <select id="sexSelect" class="select-control">
+                  <option value="Nie podano / Inna">Nie podano / Inna</option>
+                  <option value="Kobieta">Kobieta</option>
+                  <option value="Mężczyzna">Mężczyzna</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="derivedAgeGroup" class="derived-line" style="margin-top: 12px; margin-bottom: 14px;">
+              Grupa wiekowa LPB: <strong>Nie wybrano wieku</strong> • Punkty SARi za wiek: <strong>+0 pkt</strong>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">
+                Czas od ostatniego kontaktu z osobą zaginioną (punkty SARi)
+                <span class="prio-pill prio-1">od +8 do +0 pkt</span>
+              </div>
+              <div id="timeTilesContainer" class="time-tiles-grid" role="group" aria-label="Czas od ostatniego kontaktu w godzinach">
+                <button type="button" class="time-tile-btn" data-time="<1">
+                  <span>&lt;1</span>
+                  <span class="time-tile-sub">+8 pkt</span>
+                </button>
+                <button type="button" class="time-tile-btn" data-time="1">
+                  <span>1</span>
+                  <span class="time-tile-sub">+6 pkt</span>
+                </button>
+                <button type="button" class="time-tile-btn" data-time="2">
+                  <span>2</span>
+                  <span class="time-tile-sub">+5 pkt</span>
+                </button>
+                <button type="button" class="time-tile-btn" data-time="3">
+                  <span>3</span>
+                  <span class="time-tile-sub">+4 pkt</span>
+                </button>
+                <button type="button" class="time-tile-btn" data-time="<6">
+                  <span>&lt;6</span>
+                  <span class="time-tile-sub">+3 pkt</span>
+                </button>
+                <button type="button" class="time-tile-btn" data-time="<12">
+                  <span>&lt;12</span>
+                  <span class="time-tile-sub">+3 pkt</span>
+                </button>
+                <button type="button" class="time-tile-btn" data-time="<24">
+                  <span>&lt;24</span>
+                  <span class="time-tile-sub">+2 pkt</span>
+                </button>
+                <button type="button" class="time-tile-btn" data-time="<48">
+                  <span>&lt;48</span>
+                  <span class="time-tile-sub">+1 pkt</span>
+                </button>
+                <button type="button" class="time-tile-btn" data-time="48<">
+                  <span>48&lt;</span>
+                  <span class="time-tile-sub">+0 pkt</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">Choroby i zdarzenia (informacja operacyjna i dobór taktyki LPB)</div>
+              <div id="riskFactorsList" class="option-list">
+                <label class="option-card" data-factor="suicidal">
+                  <input type="checkbox" value="suicidal">
+                  <div class="option-body">
+                    <span class="option-title">
+                      Potencjalna próba samobójcza
+                      <span class="prio-pill prio-std">LPB</span>
+                    </span>
+                    <span class="option-sub">Bezpośrednie zagrożenie życia, zamiary lub zachowania samobójcze.</span>
+                  </div>
+                </label>
+
+                <label class="option-card" data-factor="demencja">
+                  <input type="checkbox" value="demencja">
+                  <div class="option-body">
+                    <span class="option-title">
+                      Demencja
+                      <span class="prio-pill prio-std">LPB</span>
+                    </span>
+                    <span class="option-sub">Zaburzenia pamięci i orientacji, brak reakcji na nawoływanie, ścieżki najmniejszego oporu.</span>
+                  </div>
+                </label>
+
+                <label class="option-card" data-factor="zaburzenia_psychiczne">
+                  <input type="checkbox" value="zaburzenia_psychiczne">
+                  <div class="option-body">
+                    <span class="option-title">
+                      Zaburzenia psychiczne
+                      <span class="prio-pill prio-std">LPB</span>
+                    </span>
+                    <span class="option-sub">Zaburzenia nastroju, lękowe, psychotyczne lub kryzys psychiczny — możliwy ruch w miejsca odludne.</span>
+                  </div>
+                </label>
+
+                <label class="option-card" data-factor="autyzm">
+                  <input type="checkbox" value="autyzm">
+                  <div class="option-body">
+                    <span class="option-title">
+                      Autyzm
+                      <span class="prio-pill prio-std">LPB</span>
+                    </span>
+                    <span class="option-sub">Wrażliwość sensoryczna, fascynacja wodą/światłem/ruchomymi elementami, możliwy brak reakcji na wołanie.</span>
+                  </div>
+                </label>
+
+                <label class="option-card" data-factor="niepelnosprawnosc_intelektualna">
+                  <input type="checkbox" value="niepelnosprawnosc_intelektualna">
+                  <div class="option-body">
+                    <span class="option-title">
+                      Niepełnosprawność intelektualna
+                      <span class="prio-pill prio-std">LPB</span>
+                    </span>
+                    <span class="option-sub">Trudności w ocenie zagrożeń terenowych, dezorientacja lub utrudniony kontakt werbalny.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="lpbProfileSelect" class="field-label">Kontekst / profil zachowania LPB</label>
+              <select id="lpbProfileSelect" class="select-control">
+                <option value="grzybiarz">Grzybiarz / spacerowicz w terenie leśnym</option>
+                <option value="dziecko">Dziecko / młodzież w terenie otwartym lub leśnym</option>
+                <option value="demencja">Osoba z demencją / wędrująca bez celu</option>
+                <option value="kryzys">Osoba w kryzysie / zaburzeniach psychicznych lub suicydalnym</option>
+                <option value="autyzm_niepelnosprawnosc">Osoba w spektrum autyzmu lub z niepełnosprawnością intelektualną</option>
+                <option value="inne">Inny profil terenowy</option>
+              </select>
+            </div>
+
+            <div class="form-grid-2" style="margin-bottom: 0;">
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="caseRefInput" class="field-label">Nr sprawy KPP/KMP lub rejon/gmina</label>
+                <input id="caseRefInput" type="text" class="input-control" placeholder="np. L.dz. 123/26, gm. Zielonki">
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="dispatcherNoteInput" class="field-label">Krótka uwaga dyspozytora</label>
+                <input id="dispatcherNoteInput" type="text" class="input-control" placeholder="np. kamery na skraju lasu">
+              </div>
+            </div>
+          </section>
         </div>
 
-        <div id="step-3-notice" class="override-notice">
-          Filtr terenowy (Krok 1) zablokował lub wstrzymał zlecenie.
-        </div>
+        <!-- PRAWA KOLUMNA: REKOMENDACJA, ROZBICIE PUNKTOWE I SZYBKIE DECYZJE -->
+        <div class="stack">
+          <section class="card" aria-labelledby="recHeading">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">Decyzja dyspozytora</span>
+                <h2 id="recHeading" class="card-title">Sugerowane działanie i wykonanie</h2>
+              </div>
+            </div>
 
-        <div class="flags-grid" id="flags-grid">
-          <button type="button" class="flag-tile" data-flag="Bezpośrednie zagrożenie życia / zapowiedź samobójcza / list pożegnalny">
-            <span class="flag-check">✓</span>
-            <span class="flag-text">Bezpośrednie zagrożenie życia / zapowiedź samobójcza / list pożegnalny</span>
-          </button>
-          <button type="button" class="flag-tile" data-flag="Ekstremalna pogoda (mróz, ulewa, wiatr, upał) lub lekki ubiór">
-            <span class="flag-check">✓</span>
-            <span class="flag-text">Ekstremalna pogoda (mróz, ulewa, silny wiatr, upał) lub nieodpowiedni ubiór</span>
-          </button>
-          <button type="button" class="flag-tile" data-flag="Krytyczna grupa ryzyka w terenie (dziecko <10 lat, demencja, autyzm)">
-            <span class="flag-check">✓</span>
-            <span class="flag-text">Krytyczna grupa ryzyka w terenie (dziecko &lt;10 lat, demencja, autyzm)</span>
-          </button>
-          <button type="button" class="flag-tile" data-flag="Choroba zagrażająca życiu / brak pilnych leków (cukrzyca, padaczka, serce, uraz)">
-            <span class="flag-check">✓</span>
-            <span class="flag-text">Choroba zagrażająca życiu / brak pilnych leków (cukrzyca, padaczka, serce, uraz)</span>
-          </button>
-          <button type="button" class="flag-tile" data-flag="Bliskość groźnych przeszkód wodnych / bagien / urwisk w strefie poszukiwań">
-            <span class="flag-check">✓</span>
-            <span class="flag-text">Bliskość groźnych przeszkód wodnych / bagien / urwisk w strefie poszukiwań</span>
-          </button>
+            <div id="recommendationBox" class="recommendation-box rec-alarm">
+              <div class="rec-top">
+                <span id="recBadge" class="rec-badge">REKOMENDACJA: ALARMUJ</span>
+                <span id="recScorePill" class="score-pill">SARi: 0 pkt</span>
+              </div>
+              <h3 id="recHeadline" class="rec-headline">Natychmiastowe alarmowanie ratowników OOC</h3>
+              <p id="recExplanation" class="rec-explanation">Trwa obliczanie oceny...</p>
+            </div>
+
+            <div class="field-label" style="margin-bottom: 8px;">Natychmiastowa decyzja i wpis do dziennika:</div>
+            <div class="action-buttons-grid">
+              <button type="button" class="btn-action btn-alarm" data-action="ALARMUJ">
+                Uruchom alarmowanie
+              </button>
+              <button type="button" class="btn-action btn-standby" data-action="GOTOWOŚĆ">
+                Wywołaj stan gotowości
+              </button>
+              <button type="button" class="btn-action btn-chief" data-action="NACZELNIK">
+                Kontakt z Naczelnikiem
+              </button>
+              <button type="button" class="btn-action btn-reject" data-action="ODRZUĆ">
+                Odrzuć zlecenie
+              </button>
+            </div>
+
+            <div id="actionFeedback" class="feedback-banner" role="status" aria-live="polite"></div>
+          </section>
+
+          <section class="card" aria-labelledby="prioSummaryHeading">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">Skala SARi</span>
+                <h2 id="prioSummaryHeading" class="card-title">Rozbicie punktów SARi i progi</h2>
+              </div>
+            </div>
+            <ul id="prioritySummaryList" class="priority-list"></ul>
+          </section>
         </div>
       </div>
+    </main>
 
-      <!-- KROK 4: CZYNNIKI OPERACYJNE -->
-      <div class="card" id="step-4-card">
-        <div class="card-header">
-          <span class="step-tag tag-ops">Krok 4 • Czynniki Operacyjne</span>
-          <h2 class="card-title">Skala punktowa pilności</h2>
-          <p class="card-desc">Progi (Krok 2 + Krok 4): ≥13 pkt Alarmowanie • 7–12 pkt Stan Gotowości • 3–6 pkt Naczelnik • ≤2 pkt Odrzucenie.</p>
+    <!-- ZAKŁADKA 2: KARTA DECYZJI I LPB -->
+    <section id="tab-decyzja" class="tab-panel" role="tabpanel">
+      <div class="assessment-layout">
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">Karta decyzji</span>
+                <h2 class="card-title">Podsumowanie oceny SARi i priorytetów</h2>
+              </div>
+            </div>
+            <div id="cardDecisionSummary"></div>
+            <div class="action-buttons-grid" style="margin-top: 14px;">
+              <button type="button" class="btn-action btn-alarm" data-action="ALARMUJ">Uruchom alarmowanie</button>
+              <button type="button" class="btn-action btn-standby" data-action="GOTOWOŚĆ">Wywołaj stan gotowości</button>
+              <button type="button" class="btn-action btn-chief" data-action="NACZELNIK">Kontakt z Naczelnikiem</button>
+              <button type="button" class="btn-action btn-reject" data-action="ODRZUĆ">Odrzuć zlecenie</button>
+            </div>
+            <div id="cardActionFeedback" class="feedback-banner" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">Lost Person Behavior</span>
+                <h2 class="card-title">Taktyka poszukiwawcza LPB</h2>
+              </div>
+            </div>
+            <div id="lpbTacticsContainer"></div>
+          </div>
         </div>
 
-        <div id="step-4-notice" class="override-notice">
-          Decyzja została już rozstrzygnięta przez Filtr Terenowy lub Czerwoną Flagę.
-        </div>
-
-        <div id="ops-container">
-          <!-- Pora dnia -->
-          <div class="score-group" data-cat="light">
-            <div class="score-label">Pora dnia / światło</div>
-            <div class="score-options cols-3">
-              <button type="button" class="opt-btn selected" data-pts="0" data-label="Dzień">
-                <span>Dzień</span><span class="opt-pts">0</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="3" data-label="Zmrok w ciągu 2h">
-                <span>Zmrok w ciągu 2h</span><span class="opt-pts">+3</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="4" data-label="Noc">
-                <span>Noc</span><span class="opt-pts">+4</span>
-              </button>
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">Checklista</span>
+                <h2 class="card-title">Czynności kontrolne dyspozytora</h2>
+              </div>
             </div>
+            <div id="dispatcherChecklist" class="checklist"></div>
           </div>
 
-          <!-- Pogoda -->
-          <div class="score-group" data-cat="weather">
-            <div class="score-label">Pogoda i ryzyko wychłodzenia</div>
-            <div class="score-options cols-3">
-              <button type="button" class="opt-btn selected" data-pts="0" data-label="Dobre warunki">
-                <span>Dobre warunki</span><span class="opt-pts">0</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="2" data-label="Umiarkowane / chłodno">
-                <span>Umiarkowane / chłodno</span><span class="opt-pts">+2</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="4" data-label="Trudne warunki / ryzyko hipotermii">
-                <span>Trudne / hipotermia</span><span class="opt-pts">+4</span>
-              </button>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">Łączność</span>
+                <h2 class="card-title">Gotowe komunikaty (SMS / Radio)</h2>
+              </div>
             </div>
-          </div>
-
-          <!-- Łączność -->
-          <div class="score-group" data-cat="comms">
-            <div class="score-label">Łączność i telefon</div>
-            <div class="score-options cols-3">
-              <button type="button" class="opt-btn selected" data-pts="3" data-label="Brak telefonu / wyłączony">
-                <span>Brak / wyłączony</span><span class="opt-pts">+3</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="2" data-label="Dzwoni, nie odbiera">
-                <span>Dzwoni, nie odbiera</span><span class="opt-pts">+2</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="0" data-label="Kontakt głosowy / GPS">
-                <span>Kontakt głosowy / GPS</span><span class="opt-pts">0</span>
-              </button>
+            <div id="dispatchTemplateBox" class="template-box"></div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button id="btnCopyTemplate" type="button" class="btn-primary-sm">Kopiuj komunikat</button>
+              <button id="btnGoToLog" type="button" class="btn-neutral">Przejdź do dziennika</button>
             </div>
-          </div>
-
-          <!-- Jakość punktu wejścia -->
-          <div class="score-group" data-cat="dot_quality">
-            <div class="score-label">Jakość punktu wejścia / śladu</div>
-            <div class="score-options cols-2">
-              <button type="button" class="opt-btn selected" data-pts="2" data-label="Wyraźny ślad / DOT w las (priorytet K9)">
-                <span>Wyraźny ślad / DOT w las (K9 / trójki)</span><span class="opt-pts">+2</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="1" data-label="Ogólny rejon IPP">
-                <span>Ogólny rejon IPP</span><span class="opt-pts">+1</span>
-              </button>
-            </div>
+            <div id="copyFeedback" class="feedback-banner" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         ZAKŁADKA 2: KARTA DECYZJI I LPB
-         ======================================================================== -->
-    <section id="panel-decision" class="tab-panel">
-      <div class="card decision-card">
-        <div id="decision-banner" class="decision-banner level-alarm">
-          <div class="decision-kicker" id="decision-kicker">REKOMENDACJA DYSPOZYTORSKA</div>
-          <h2 class="decision-title" id="decision-title">NATYCHMIASTOWE ALARMOWANIE</h2>
-          <p class="decision-reason" id="decision-reason"></p>
-        </div>
-
-        <div class="decision-body">
-          <!-- ZESTAWIENIE DANYCH Z KROKU 2 I AKTYWNYCH PRIORYTETÓW -->
-          <div id="subject-snapshot" class="subject-snapshot"></div>
-
-          <!-- PANEL TAKTYCZNY LPB -->
-          <div id="lpb-tactical-panel" class="lpb-panel">
-            <div class="lpb-panel-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
-              </svg>
-              <span id="lpb-panel-heading">Panel Taktyczny LPB</span>
-            </div>
-            <div class="lpb-row"><strong>Typowe zachowanie (LPB):</strong> <span id="lpb-behavior"></span></div>
-            <div class="lpb-row"><strong>Priorytetowe strefy i miejsca:</strong> <span id="lpb-zones"></span></div>
-            <div class="lpb-row"><strong>Sugerowane zasoby i taktyka:</strong> <span id="lpb-resources"></span></div>
-            <div id="lpb-dot-alert" class="dot-alert" style="display:none;"></div>
-          </div>
-
-          <!-- CHECKLISTA DYSPOZYTORA -->
-          <h3 class="sub-heading">Checklista działań dyspozytora</h3>
-          <div class="checklist" id="checklist-container"></div>
-
-          <!-- GENERATOR KOMUNIKATÓW -->
-          <h3 class="sub-heading">Generator komunikatu (SMS / WhatsApp / Radio)</h3>
-          <div class="input-grid">
-            <div class="field">
-              <label for="input-location">Lokalizacja / IPP / Punkt wejścia (DOT)</label>
-              <input type="text" id="input-location" placeholder="np. Parking Las Wolski, wejście od ul. Leśnej">
-            </div>
-            <div class="field">
-              <label for="input-time">Godzina zbiórki</label>
-              <input type="text" id="input-time" placeholder="np. NATYCHMIAST / 18:30">
-            </div>
-          </div>
-          <div class="field">
-            <label for="input-note">Opis osoby / rysopis / jednostka Policji</label>
-            <input type="text" id="input-note" placeholder="np. KPP Kraków, mężczyzna 74 l., kurtka granatowa, bez telefonu">
-          </div>
-
-          <div id="sms-preview" class="sms-box"></div>
-
-          <div class="action-row">
-            <button type="button" id="copy-sms-btn" class="btn-secondary">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              Kopiuj tekst
-            </button>
-            <button type="button" id="save-log-btn" class="btn-primary">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                <polyline points="7 3 7 8 15 8"></polyline>
-              </svg>
-              Zapisz w dzienniku
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         ZAKŁADKA 3: DZIENNIK DECYZJI
-         ======================================================================== -->
-    <section id="panel-log" class="tab-panel">
+    <!-- ZAKŁADKA 3: DZIENNIK -->
+    <section id="tab-dziennik" class="tab-panel" role="tabpanel">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">Dziennik Decyzji Dyspozytorskich</h2>
-          <p class="card-desc">Zapisywany lokalnie w pamięci przeglądarki (localStorage) — działa w 100% offline.</p>
+          <div>
+            <span class="step-tag">Rejestr operacyjny</span>
+            <h2 class="card-title">Dziennik decyzji dyspozytorskich</h2>
+            <p class="card-desc">Dane przechowywane lokalnie w przeglądarce (localStorage) — dostępne również offline.</p>
+          </div>
         </div>
 
         <div class="log-toolbar">
-          <button type="button" id="export-txt-btn" class="btn-secondary">Eksport TXT</button>
-          <button type="button" id="export-json-btn" class="btn-secondary">Eksport JSON</button>
-          <button type="button" id="clear-log-btn" class="btn-danger">Wyczyść wszystko</button>
+          <div id="logFilterButtons" class="log-filters" role="group" aria-label="Filtr decyzji w dzienniku">
+            <button type="button" class="btn-primary-sm" data-filter="ALL">Wszystkie</button>
+            <button type="button" class="btn-neutral" data-filter="ALARMUJ">Alarmuj</button>
+            <button type="button" class="btn-neutral" data-filter="GOTOWOŚĆ">Gotowość</button>
+            <button type="button" class="btn-neutral" data-filter="NACZELNIK">Naczelnik</button>
+            <button type="button" class="btn-neutral" data-filter="ODRZUĆ">Odrzuć</button>
+          </div>
+
+          <div class="log-actions">
+            <button id="btnExportTxt" type="button" class="btn-neutral">Eksport TXT</button>
+            <button id="btnExportJson" type="button" class="btn-neutral">Eksport JSON</button>
+            <button id="btnClearLog" type="button" class="btn-neutral">Wyczyść dziennik</button>
+          </div>
         </div>
 
-        <div id="log-list" class="log-list"></div>
+        <div id="logListContainer" class="log-list"></div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         ZAKŁADKA 4: OFFLINE / PWA
-         ======================================================================== -->
-    <section id="panel-pwa" class="tab-panel">
+    <!-- ZAKŁADKA 4: OFFLINE / PWA -->
+    <section id="tab-pwa" class="tab-panel" role="tabpanel">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">Instalacja na telefonie (PWA) i tryb Offline</h2>
-          <p class="card-desc">Brak zewnętrznych skryptów i bibliotek — pełna gotowość do pracy bez zasięgu GSM.</p>
-        </div>
-
-        <div class="pwa-step">
-          <div class="step-num">1</div>
           <div>
-            <strong>Android (Chrome):</strong> Umieść ten plik jako <code>index.html</code> wraz z pobranymi poniżej <code>manifest.json</code> i <code>sw.js</code> na darmowym hostingu HTTPS (np. GitHub Pages, Netlify). Otwórz w Chrome → kliknij menu <strong>⋮</strong> → <strong>Zainstaluj aplikację</strong>.
+            <span class="step-tag">Tryb Offline &amp; PWA</span>
+            <h2 class="card-title">Instalacja na telefonie i praca bez internetu</h2>
+            <p class="card-desc">
+              Aplikacja działa w pełni samodzielnie. Możesz ją zainstalować z przeglądarki lub pobrać pliki <code>manifest.json</code> oraz <code>sw.js</code> do własnego hostingu HTTPS.
+            </p>
           </div>
         </div>
 
-        <div class="pwa-step">
-          <div class="step-num">2</div>
-          <div>
-            <strong>iOS (Safari):</strong> Otwórz stronę w Safari → kliknij przycisk <strong>Udostępnij</strong> → <strong>Dodaj do ekranu początkowego</strong>.
-          </div>
+        <div class="tactic-block">
+          <h4>1. Instalacja na Androidzie (Chrome)</h4>
+          <p>Otwórz stronę w Chrome, kliknij menu (trzy kropki) &rarr; „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Po instalacji aplikacja uruchomi się w osobnym oknie i zadziała w trybie samolotowym.</p>
         </div>
 
-        <div class="pwa-step">
-          <div class="step-num">3</div>
-          <div>
-            <strong>Praca z pliku lokalnego:</strong> Możesz też po prostu zapisać ten plik HTML w pamięci telefonu i otwierać go w przeglądarce bez internetu.
-          </div>
+        <div class="tactic-block">
+          <h4>2. Instalacja na iPhone / iPad (Safari)</h4>
+          <p>Otwórz w Safari &rarr; przycisk Udostępniania &rarr; „Do ekranu początkowego”.</p>
         </div>
 
-        <div class="action-row" style="margin-top: 14px;">
-          <button type="button" id="dl-manifest-btn" class="btn-secondary">Pobierz manifest.json</button>
-          <button type="button" id="dl-sw-btn" class="btn-secondary">Pobierz sw.js (Offline)</button>
+        <div class="tactic-block">
+          <h4>3. Status Service Workera w bieżącej sesji</h4>
+          <p id="swStatusText">Sprawdzanie statusu Service Workera...</p>
         </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <button id="btnDownloadManifest" type="button" class="btn-primary-sm">Pobierz manifest.json</button>
+          <button id="btnDownloadSw" type="button" class="btn-neutral">Pobierz sw.js</button>
+        </div>
+
+        <div class="field-label">Podgląd manifest.json</div>
+        <pre id="manifestPreview" class="code-snippet"></pre>
+
+        <div class="field-label">Podgląd sw.js</div>
+        <pre id="swPreview" class="code-snippet"></pre>
       </div>
     </section>
-
-  </main>
-
-  <!-- STICKY PASEK WERDYKTU (WIDOCZNY W ZAKŁADCE OCENA) -->
-  <div class="sticky-bar" id="sticky-bar">
-    <div class="sticky-inner">
-      <div class="sticky-status">
-        <span id="sticky-dot" class="sticky-dot level-alarm"></span>
-        <div class="sticky-text-wrap">
-          <div id="sticky-title" class="sticky-title">NATYCHMIASTOWE ALARMOWANIE</div>
-          <div id="sticky-sub" class="sticky-sub">Przejdź do Karty Decyzji i LPB</div>
-        </div>
-      </div>
-      <button type="button" id="jump-decision-btn" class="btn-jump">Karta Decyzji →</button>
-    </div>
-  </div>
-
-  <!-- DOLNA NAWIGACJA MOBILNA -->
-  <nav class="mobile-nav" role="tablist">
-    <button type="button" class="m-tab-btn active" data-tab="assess">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-      <span>Ocena</span>
-    </button>
-    <button type="button" class="m-tab-btn" data-tab="decision">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
-      <span>Decyzja/LPB</span>
-    </button>
-    <button type="button" class="m-tab-btn" data-tab="log">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-      <span>Dziennik</span>
-      <span class="tab-badge log-count-sync">0</span>
-    </button>
-    <button type="button" class="m-tab-btn" data-tab="pwa">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-      <span>Offline/PWA</span>
-    </button>
-  </nav>
-
-  <!-- TOAST -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- MODAL POTWIERDZENIA -->
-  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <h3 id="modal-title">Potwierdzenie</h3>
-      <p id="modal-desc">Czy na pewno chcesz wykonać tę operację?</p>
-      <div class="modal-actions">
-        <button type="button" id="modal-cancel" class="btn-secondary" style="min-height:40px; padding:8px 14px;">Anuluj</button>
-        <button type="button" id="modal-ok" class="btn-danger" style="min-height:40px; padding:8px 14px;">Potwierdź</button>
-      </div>
-    </div>
   </div>
 
   <script>
     (function () {
       'use strict';
 
-      /* ======================================================================
-         BAZA PROFILI LOST PERSON BEHAVIOR (ROBERT KOESTER)
-         ====================================================================== */
-      const LPB_PROFILES = [
-        {
-          id: 'child_1_6',
-          name: 'Dziecko 1–6 lat',
-          pts: 5,
-          hint: 'Mały promień (100–500 m), chowanie się, zagrożenie wodą',
-          behavior: 'Niewielki promień przemieszczania się (często 100–500 m od IPP). Tendencja do chowania się w ciasnych, ciemnych miejscach; często nie odpowiada na wołanie obcych osób.',
-          zones: 'Najbliższe otoczenie IPP, studnie, rowy, zbiorniki wodne, krzaki, pojazdy, komórki i zabudowania gospodarcze.',
-          resources: 'Natychmiastowe szczelne przeszukanie strefy bliskiej (0–300 m), szybkie sprawdzenie wszelkich akwenów/studni, psy terenowe i mantrail.'
-        },
-        {
-          id: 'child_7_12',
-          name: 'Dziecko 7–12 lat',
-          pts: 3,
-          hint: 'Ścieżki, drogi, skróty, możliwe unikanie ze strachu',
-          behavior: 'Poruszanie się wzdłuż ścieżek, dróg i znanych skrótów terenowych. Możliwe celowe ukrywanie się ze strachu przed karą lub obcymi.',
-          zones: 'Drogi, ścieżki leśne, skróty między miejscowościami, opuszczone budynki, ambony, miejsca zabaw.',
-          resources: 'Szybkie trójki na drogi i dukty (hasty teams), pies mantrail od punktu wyjścia (DOT), wywiad z rówieśnikami.'
-        },
-        {
-          id: 'dementia',
-          name: 'Demencja / Alzheimer',
-          pts: 6,
-          hint: 'Linia najmniejszego oporu, nie woła o pomoc, gęstwina/rowy',
-          behavior: 'Idzie przed siebie po linii najmniejszego oporu (drogi, dukty). NIE woła o pomoc i często nie reaguje na nawoływanie. Zatrzymuje się dopiero na przeszkodzie terenowej lub w gęstych zaroślach.',
-      const LPB_PROFILES = {
-        child_young: {
-          id: 'child_young',
-          name: 'Dziecko w wieku do 12 lat (LPB: Child 1–12)',
-          hint: 'Mały promień przemieszczania, chowanie się, zagrożenie wodą',
-          behavior: 'Niewielki promień przemieszczania (często 100–500 m od IPP/DOT; starsze dzieci wzdłuż ścieżek i skrótów). Tendencja do chowania się w ciasnych miejscach, krzakach lub budynkach gospodarczych; możliwy brak reakcji na wołanie.',
-          zones: 'Najbliższe otoczenie IPP/DOT, zbiorniki wodne, rowy, studnie, gęste zarośla, ścieżki i skróty terenowe.',
-          resources: 'Natychmiastowe przeszukanie strefy bliskiej i akwenów, psy mantrail (od punktu wyjścia DOT) i psy terenowe, szybkie trójki na ścieżkach.'
-        },
-        youth: {
-          id: 'youth',
-          name: 'Osoba nieletnia 13–17 lat (LPB: Youth / Adolecent)',
-          hint: 'Szybsze tempo marszu, celowe unikanie lub kryzys emocjonalny',
-          behavior: 'Większy zasięg przemieszczania niż młodsze dzieci. Możliwe celowe unikanie służb, przemieszczanie się na przełaj lub wzdłuż linii prowadzących (drogi leśne, tory, cieki wodne).',
-          zones: 'Ścieżki leśne, opuszczone obiekty, punkty widokowe, cieki wodne, linie brzegowe i trasy wylotowe w teren otwarty.',
-          resources: 'Szybkie trójki na główne ciągi komunikacyjne, pies mantrail, dron z kamerą/termowizją, wywiad dot. znajomych i nastroju.'
-        },
-        suicidal: {
-          id: 'suicidal',
-          name: 'Ryzyko samobójcze / kryzys depresyjny (LPB: Despondent / Suicidal)',
-          hint: 'Wysokie ryzyko bezpośredniej utraty życia, bliskość IPP/auta, krawędź lasu',
-          behavior: 'Często przebywa stosunkowo blisko miejsca pozostawienia pojazdu lub punktu wejścia w teren. Możliwe aktywne unikanie ratowników i celowe wybieranie miejsc odludnych.',
-          zones: 'Krawędź lasu, polany, zagajniki, cieki wodne/akweny, mosty/wiadukty, ustronne miejsca w pobliżu IPP/DOT.',
-          resources: 'Natychmiastowe szybkie trójki na krawędź lasu i punkty charakterystyczne, dron z termowizją, pies mantrail, zespół z KPP.'
-        },
-        neurodegeneration: {
-          id: 'neurodegeneration',
-          name: 'Neurodegeneracja / demencja / Alzheimer (LPB: Dementia)',
-          hint: 'Linia najmniejszego oporu, brak reakcji na wołanie, rowy i gęstwina',
-          behavior: 'Porusza się po linii najmniejszego oporu (drogi, dukty, ścieżki). Zazwyczaj NIE woła o pomoc i nie odpowiada na nawoływanie; zatrzymuje się przy przeszkodzie lub w gęstych zaroślach.',
-          zones: 'Pobocza dróg i duktów (pas 20–50 m), rowy przydrożne i melioracyjne, gęste krzaki, zarośla przy płotach i ciekach wodnych.',
-          resources: 'Szybkie trójki wzdłuż dróg/ścieżek i rowów, pies mantrail (kierunek odejścia) oraz psy terenowe do gęstwin, dron z termowizją.'
-        },
-        autism: {
-          id: 'autism',
-          name: 'Spektrum autyzmu / niepełnosprawność int. (LPB: Autism)',
-          hint: 'Silne przyciąganie do wody/torów, wrażliwość na hałas i światła',
-          behavior: 'Silne przyciąganie do wody, rowów, torów i jaskrawych obiektów. Może uciekać przed hałasem, syrenami lub ostrym światłem latarek albo ukrywać się w ciasnych przestrzeniach.',
-          zones: 'Wszelkie zbiorniki wodne, stawy, rzeki, rowy, tory, gęste zarośla oraz zaciszne zakamarki w pobliżu trasy.',
-          resources: 'Priorytetowe sprawdzenie wody, ciche przeszukanie bez nadmiernego hałasu/syren, psy terenowe i mantrail, dron z termowizją.'
-        },
-        outdoor: {
-          id: 'outdoor',
-          name: 'Użytkownik terenu otwartego / lasu (LPB: Hiker / Hunter / Forager)',
-          hint: 'Zejście ze szlaku, linie prowadzące, ryzyko urazu w terenie',
-          behavior: 'Dezorientacja po zejściu ze ścieżki/szlaku, ruch w dół zbocza lub wzdłuż linii prowadzących (cieki wodne, linie energetyczne, dukty). Możliwy uraz kończyn utrudniający marsz.',
-          zones: 'Linie prowadzące (strumienie, dukty, linie WN), doliny, skrzyżowania szlaków, strome zbocza i wiatrołomy.',
-          resources: 'Szybkie trójki na szlaki i linie prowadzące, zespoły piesze z KPP/noszami, dron z termowizją, psy terenowe.'
-        },
-        general: {
-          id: 'general',
-          name: 'Profil ogólny / niepełne dane LPB (LPB: General / Unspecified)',
-          hint: 'Wymaga szybkiego doprecyzowania wywiadu i kierunku DOT',
-          behavior: 'Brak jednoznacznych cech szczególnych — konieczne pilne uzupełnienie wywiadu o nawykach, stanie zdrowia oraz punkcie wejścia w teren.',
-          zones: 'Główne ścieżki i dukty od IPP/DOT, pobliskie cieki wodne i krawędzie kompleksów leśnych.',
-          resources: 'Szybkie trójki na główne kierunki odejścia, pies mantrail na ślad od DOT, równoległy wywiad.'
-        }
+      const TIME_TILES = ['<1', '1', '2', '3', '<6', '<12', '<24', '<48', '48<'];
+      const TIME_TILE_POINTS = {
+        '<1': 8,
+        '1': 6,
+        '2': 5,
+        '3': 4,
+        '<6': 3,
+        '<12': 3,
+        '<24': 2,
+        '<48': 1,
+        '48<': 0
+      };
+      const UNDER_3H_TILES = new Set(['<1', '1', '2', '3']);
+      const STORAGE_STATE_KEY = 'sar_index_ooc_state_v3';
+      const STORAGE_LOG_KEY = 'sar_index_ooc_logs_v3';
+      const STORAGE_THEME_KEY = 'sar_index_ooc_theme_v1';
+
+      const FACTOR_LABELS = {
+        suicidal: 'Potencjalna próba samobójcza',
+        demencja: 'Demencja',
+        zaburzenia_psychiczne: 'Zaburzenia psychiczne',
+        autyzm: 'Autyzm',
+        niepelnosprawnosc_intelektualna: 'Niepełnosprawność intelektualna'
       };
 
-      /* ======================================================================
-         CHECKLISTY DYSPOZYTORA
-         ====================================================================== */
-      const CHECKLISTS = {
-        alarm: [
-          'Uruchom natychmiastowe alarmowanie ratowników (SMS / komunikator / aplikacja alarmowa).',
-          'Powiadom Naczelnika Służby Ratowniczej o ogłoszeniu alarmu i profilu LPB.',
-          'Potwierdź z Dyżurnym Policji dokładny punkt koncentracji (IPP/DOT) oraz osobę kontaktową.',
-          'Zabezpiecz priorytetowe zasoby pod profil LPB (K9 mantrail/teren, dron z termowizją, szybkie trójki).',
-          'Wyznacz kierującego działaniami / planistę i uruchom kanał łączności operacyjnej.'
-        ],
-        standby: [
-          'Wyślij komunikat o STANIE GOTOWOŚCI do ratowników (z przewidywanym czasem wyjazdu).',
-          'Skontaktuj się z Naczelnikiem w celu potwierdzenia gotowości zasobów K9 / dron / zespołów.',
-          'Ustal z Policją postęp weryfikacji (monitoring, logowanie BTS) i moment decyzji o alarmie.',
-          'Przygotuj mapy obszaru wokół IPP/DOT zgodnie z podpowiedziami LPB.'
-        ],
-        chief: [
-          'Zadzwoń do Naczelnika Służby Ratowniczej i przedstaw zebrane dane.',
-          'Dopytaj Dyżurnego Policji o dokładne LKP oraz czy istnieje ścieżka odejścia (DOT) w teren otwarty.',
-          'Wstrzymaj masowe alarmowanie do uzyskania decyzji Naczelnika.',
-          'Zaktualizuj ocenę w aplikacji natychmiast po otrzymaniu nowych informacji.'
-        ],
-        reject: [
-          'Poinformuj zgłaszającego / Dyżurnego Policji o odrzuceniu zlecenia (teren wyłącznie miejski — poza zakresem OOC).',
-          'Zasugeruj standardowe działania policyjne: monitoring miejski, patrole, sprawdzenie szpitali i izb wytrzeźwień.',
-          'Zaznacz gotowość ponownej oceny, jeśli monitoring lub świadek wskaże odejście (DOT) w stronę lasu/terenów otwartych.',
-          'Zapisz odmowę wraz z uzasadnieniem w dzienniku dyspozytorskim.'
-        ]
+      const DEFAULT_STATE = {
+        terrain: 'las_otwarty',       // 'las_otwarty' | 'sciezka_do_lasu' | 'tylko_miasto'
+        lkpStatus: 'jest_lkp',        // 'jest_lkp' | 'brak_lkp'
+        age: '',                      // '1' .. '120' lub ''
+        sex: 'Nie podano / Inna',     // 'Nie podano / Inna' | 'Kobieta' | 'Mężczyzna'
+        timeTile: '1',                // '<1' | '1' | '2' | '3' | '<6' | '<12' | '<24' | '<48' | '48<'
+        factors: [],                  // klucze z FACTOR_LABELS
+        lpbProfile: 'grzybiarz',        // 'grzybiarz' | 'dziecko' | 'demencja' | 'kryzys' | 'autyzm_niepelnosprawnosc' | 'inne'
+        caseRef: '',
+        dispatcherNote: '',
+        activeTab: 'tab-ocena',
+        logFilter: 'ALL',
+        checklistDone: {}
       };
 
-      /* ======================================================================
-         STAN APLIKACJI
-         ====================================================================== */
-      const STORAGE_KEY = 'sar_index_lpb_logs_v2';
-      const THEME_KEY = 'sar_index_lpb_theme';
-
-      const state = {
-        terrain: 'open', // open | city_dot | city_only | unknown
-        age: null,
-        gender: 'Nieokreślona',
-        timeCategory: 'under_3h', // under_3h | 3_to_6h | 6_to_24h | over_24h
-        timePts: 7,
-        timeLabel: 'Poniżej 3 godzin (< 3h)',
-        exactHours: null,
-        events: new Set(),
-        redFlags: new Set(),
-        ops: {
-          light: { pts: 0, label: 'Dzień' },
-          weather: { pts: 0, label: 'Dobre warunki' },
-          comms: { pts: 3, label: 'Brak telefonu / wyłączony' },
-          dot_quality: { pts: 2, label: 'Wyraźny ślad / DOT w las (priorytet K9)' }
-        },
-        checkedSteps: new Set(),
-        activeTab: 'assess'
-      };
-
-      let currentDecision = null;
-      let pendingModalAction = null;
-
-      /* ======================================================================
-         ELEMENTY DOM
-         ====================================================================== */
-      const el = {
-        netBadge: document.getElementById('net-badge'),
-        step2Content: document.getElementById('step-2-content'),
-        step2Notice: document.getElementById('step-2-notice'),
-        inputAge: document.getElementById('input-age'),
-        ageHint: document.getElementById('age-hint'),
-        genderPills: document.querySelectorAll('#gender-pills .pill-btn'),
-        timePresets: document.querySelectorAll('#time-presets .pill-btn'),
-        inputExactHours: document.getElementById('input-exact-hours'),
-        timeStatusHint: document.getElementById('time-status-hint'),
-        eventTiles: document.querySelectorAll('#events-grid .event-tile'),
-        liveLpbCategory: document.getElementById('live-lpb-category'),
-        liveLpbPts: document.getElementById('live-lpb-pts'),
-        liveLpbBehaviorShort: document.getElementById('live-lpb-behavior-short'),
-        livePrioList: document.getElementById('live-prio-list'),
-        lpbGrid: document.getElementById('lpb-grid'),
-
-        step3Notice: document.getElementById('step-3-notice'),
-        step4Notice: document.getElementById('step-4-notice'),
-
-        decisionBanner: document.getElementById('decision-banner'),
-        decisionKicker: document.getElementById('decision-kicker'),
-        decisionTitle: document.getElementById('decision-title'),
-        decisionReason: document.getElementById('decision-reason'),
-        subjectSnapshot: document.getElementById('subject-snapshot'),
-
-        lpbTacticalPanel: document.getElementById('lpb-tactical-panel'),
-        lpbPanelHeading: document.getElementById('lpb-panel-heading'),
-        lpbBehavior: document.getElementById('lpb-behavior'),
-        lpbZones: document.getElementById('lpb-zones'),
-        lpbResources: document.getElementById('lpb-resources'),
-        lpbDotAlert: document.getElementById('lpb-dot-alert'),
-
-        checklistContainer: document.getElementById('checklist-container'),
-        inputLocation: document.getElementById('input-location'),
-        inputTime: document.getElementById('input-time'),
-        inputNote: document.getElementById('input-note'),
-        smsPreview: document.getElementById('sms-preview'),
-        copySmsBtn: document.getElementById('copy-sms-btn'),
-        saveLogBtn: document.getElementById('save-log-btn'),
-
-        stickyBar: document.getElementById('sticky-bar'),
-        stickyDot: document.getElementById('sticky-dot'),
-        stickyTitle: document.getElementById('sticky-title'),
-        stickySub: document.getElementById('sticky-sub'),
-        jumpDecisionBtn: document.getElementById('jump-decision-btn'),
-
-        logList: document.getElementById('log-list'),
-        exportTxtBtn: document.getElementById('export-txt-btn'),
-        exportJsonBtn: document.getElementById('export-json-btn'),
-        clearLogBtn: document.getElementById('clear-log-btn'),
-
-        dlManifestBtn: document.getElementById('dl-manifest-btn'),
-        dlSwBtn: document.getElementById('dl-sw-btn'),
-
-        toast: document.getElementById('toast'),
-        modal: document.getElementById('confirm-modal'),
-        modalTitle: document.getElementById('modal-title'),
-        modalDesc: document.getElementById('modal-desc'),
-        modalCancel: document.getElementById('modal-cancel'),
-        modalOk: document.getElementById('modal-ok')
-      };
-
-      /* ======================================================================
-         NARZĘDZIA POMOCNICZE
-         ====================================================================== */
-      let toastTimer = null;
-      function showToast(msg) {
-        el.toast.textContent = msg;
-        el.toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2500);
-      }
-
-      function openConfirm(title, desc, onConfirm) {
-        el.modalTitle.textContent = title;
-        el.modalDesc.textContent = desc;
-        pendingModalAction = onConfirm;
-        el.modal.classList.add('open');
-      }
-
-      function closeConfirm() {
-        el.modal.classList.remove('open');
-        pendingModalAction = null;
-      }
-
-      el.modalCancel.addEventListener('click', closeConfirm);
-      el.modalOk.addEventListener('click', () => {
-        if (typeof pendingModalAction === 'function') pendingModalAction();
-        closeConfirm();
-      });
-
-      function copyToClipboard(text) {
+      function safeParseJson(raw, fallback) {
+        if (!raw) return fallback;
         try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast(ok ? 'Skopiowano komunikat do schowka' : 'Zaznacz tekst ręcznie, aby skopiować');
-        } catch (e) {
-          showToast('Błąd kopiowania do schowka');
+          return JSON.parse(raw);
+        } catch (err) {
+          return fallback;
         }
       }
 
-      function downloadFile(filename, content, mimeType) {
-        const blob = new Blob([content], { type: mimeType });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function getSelectedProfile() {
-        return analyzeStep2().profile;
-      }
-
-      /* ======================================================================
-         ANALIZA KROKU 2: WIEK, PŁEĆ, CZAS <3H, CHOROBY/ZDARZENIA I HIERARCHIA PRIORYTETÓW
-         ====================================================================== */
-      function getEffectiveTimeData() {
-        if (state.exactHours !== null && !Number.isNaN(state.exactHours) && state.exactHours >= 0) {
-          const h = state.exactHours;
-          if (h < 3) {
-            return {
-              category: 'under_3h',
-              pts: 7,
-              isUnder3h: true,
-              label: `${h} godz. (< 3h — priorytet czasowy)`
-            };
-          }
-          if (h <= 6) {
-            return {
-              category: '3_to_6h',
-              pts: 4,
-              isUnder3h: false,
-              label: `${h} godz. (3–6h)`
-            };
-          }
-          if (h <= 24) {
-            return {
-              category: '6_to_24h',
-              pts: 2,
-              isUnder3h: false,
-              label: `${h} godz. (6–24h)`
-            };
-          }
-          return {
-            category: 'over_24h',
-            pts: 1,
-            isUnder3h: false,
-            label: `${h} godz. (> 24h)`
-          };
-        }
-
-        return {
-          category: state.timeCategory,
-          pts: state.timePts,
-          isUnder3h: state.timeCategory === 'under_3h',
-          label: state.timeLabel
-        };
-      }
-
-      function analyzeStep2() {
-        const timeInfo = getEffectiveTimeData();
-        const ageNum = (state.age !== null && !Number.isNaN(state.age) && state.age >= 0) ? state.age : null;
-        const isMinor = ageNum !== null && ageNum < 18;
-        const isYoungChild = ageNum !== null && ageNum <= 12;
-
-        const hasSuicide = state.events.has('suicide_note_attempt') || state.events.has('depression');
-        const hasSuicideNoteOrAttempt = state.events.has('suicide_note_attempt');
-        const hasNeuro = state.events.has('neurodegeneration');
-        const hasAutism = state.events.has('autism');
-        const hasChronic = state.events.has('chronic_illness');
-        const hasOutdoor = state.events.has('outdoor_exp');
-
-        // Punkty za wiek (Priorytet 2: wiek < 18 r.ż.)
-        let agePts = 0;
-        if (ageNum !== null) {
-          if (ageNum <= 6) agePts = 6;
-          else if (ageNum <= 12) agePts = 5;
-          else if (ageNum < 18) agePts = 5;
-          else if (ageNum >= 70) agePts = 2;
-        }
-
-        // Punkty za wybrane zdarzenia/choroby z uwzględnieniem hierarchii:
-        // 3) próby/listy samobójcze/depresja, 4) neurodegeneracja
-        let eventsPts = 0;
-        state.events.forEach((evKey) => {
-          const tile = document.querySelector(`#events-grid .event-tile[data-event="${evKey}"]`);
-          if (tile) eventsPts += parseInt(tile.dataset.pts, 10) || 0;
-        });
-
-        const totalStep2Pts = timeInfo.pts + agePts + eventsPts;
-
-        // Automatyczny wybór dominującego profilu LPB
-        let profile = LPB_PROFILES.general;
-        if (hasSuicideNoteOrAttempt) {
-          profile = LPB_PROFILES.suicidal;
-        } else if (isYoungChild) {
-          profile = LPB_PROFILES.child_young;
-        } else if (isMinor) {
-          profile = LPB_PROFILES.youth;
-        } else if (hasSuicide) {
-          profile = LPB_PROFILES.suicidal;
-        } else if (hasNeuro) {
-          profile = LPB_PROFILES.neurodegeneration;
-        } else if (hasAutism) {
-          profile = LPB_PROFILES.autism;
-        } else if (hasOutdoor) {
-          profile = LPB_PROFILES.outdoor;
-        }
-
-        // Lista aktywnych priorytetów posortowana ściśle według zadanej hierarchii:
-        // rank 1: czas < 3h
-        // rank 2: wiek < 18 r.ż.
-        // rank 3: próby/listy samobójcze/depresja
-        // rank 4: neurodegeneracja
-        // rank 5: pozostałe czynniki (autyzm, choroby przewlekłe, teren)
-        const priorities = [];
-        if (timeInfo.isUnder3h) {
-          priorities.push({
-            rank: 1,
-            label: `PRIORYTET 1 — Czas poniżej 3 godzin (${timeInfo.label})`,
-            weight: `+${timeInfo.pts} pkt`
+      function loadState() {
+        try {
+          const saved = safeParseJson(localStorage.getItem(STORAGE_STATE_KEY), null);
+          if (!saved || typeof saved !== 'object') return Object.assign({}, DEFAULT_STATE);
+          return Object.assign({}, DEFAULT_STATE, saved, {
+            factors: Array.isArray(saved.factors) ? saved.factors.slice() : [],
+            checklistDone: (saved.checklistDone && typeof saved.checklistDone === 'object') ? saved.checklistDone : {}
           });
-        }
-        if (isMinor) {
-          priorities.push({
-            rank: 2,
-            label: `PRIORYTET 2 — Wiek poniżej 18 r.ż. (wpisany wiek: ${ageNum} lat)`,
-            weight: `+${agePts} pkt`
-          });
-        }
-        if (hasSuicide) {
-          const detail = hasSuicideNoteOrAttempt
-            ? 'list samobójczy / groźba lub próba samobójcza'
-            : 'depresja / kryzys psychiczny';
-          priorities.push({
-            rank: 3,
-            label: `PRIORYTET 3 — Ryzyko samobójcze / depresja (${detail})`,
-            weight: `+${eventsPts} pkt`
-          });
-        }
-        if (hasNeuro) {
-          priorities.push({
-            rank: 4,
-            label: 'PRIORYTET 4 — Neurodegeneracja (demencja / choroba Alzheimera)',
-            weight: 'waga LPB'
-          });
-        }
-        if (hasAutism) {
-          priorities.push({
-            rank: 5,
-            label: 'Czynnik LPB — Spektrum autyzmu / niepełnosprawność intelektualna',
-            weight: 'waga LPB'
-          });
-        }
-        if (hasChronic) {
-          priorities.push({
-            rank: 5,
-            label: 'Czynnik medyczny — Choroby przewlekłe / brak pilnych leków',
-            weight: 'waga LPB'
-          });
-        }
-        if (hasOutdoor) {
-          priorities.push({
-            rank: 6,
-            label: 'Czynnik terenowy — Grzybiarz / turysta / biegacz w terenie',
-            weight: 'waga LPB'
-          });
-        }
-
-        priorities.sort((a, b) => a.rank - b.rank);
-
-        const selectedEventNames = Array.from(state.events).map((evKey) => {
-          const tile = document.querySelector(`#events-grid .event-tile[data-event="${evKey}"]`);
-          return tile ? tile.dataset.label : evKey;
-        });
-
-        return {
-          age: ageNum,
-          gender: state.gender,
-          timeInfo,
-          eventsPts,
-          totalStep2Pts,
-          profile,
-          priorities,
-          selectedEventNames
-        };
-      }
-
-      function renderStep2LiveSummary() {
-        const s2 = analyzeStep2();
-
-        // Podpowiedź wieku
-        if (s2.age === null) {
-          el.ageHint.textContent = 'Wpisz wiek (0–110), aby uwzględnić priorytet <18 lat i zachowanie LPB.';
-        } else if (s2.age < 18) {
-          el.ageHint.textContent = `Wiek ${s2.age} lat — AKTYWNY PRIORYTET NR 2 (osoba nieletnia < 18 r.ż.).`;
-        } else {
-          el.ageHint.textContent = `Wiek ${s2.age} lat — osoba pełnoletnia.`;
-        }
-
-        // Podpowiedź czasu
-        if (s2.timeInfo.isUnder3h) {
-          el.timeStatusHint.textContent = `PRIORYTET NR 1 (< 3h): ${s2.timeInfo.label}.`;
-        } else {
-          el.timeStatusHint.textContent = `Wybrany czas: ${s2.timeInfo.label}.`;
-        }
-
-        el.liveLpbCategory.textContent = `Kategoria LPB: ${s2.profile.name}`;
-        el.liveLpbPts.textContent = `+${s2.totalStep2Pts} pkt`;
-        el.liveLpbBehaviorShort.textContent = `LPB: ${s2.profile.hint}`;
-
-        el.livePrioList.innerHTML = '';
-        if (!s2.priorities.length) {
-          const li = document.createElement('li');
-          li.textContent = `Czas od kontaktu: ${s2.timeInfo.label} (+${s2.timeInfo.pts} pkt). Brak zaznaczonych zdarzeń/chorób z listy.`;
-          el.livePrioList.appendChild(li);
-        } else {
-          s2.priorities.forEach((p) => {
-            const li = document.createElement('li');
-            li.innerHTML = `<strong>${escapeHtml(p.label)}</strong> (${escapeHtml(p.weight)})`;
-            el.livePrioList.appendChild(li);
-          });
+        } catch (err) {
+          return Object.assign({}, DEFAULT_STATE);
         }
       }
 
-      /* ======================================================================
-         RENDEROWANIE LISTY PROFILI LPB (ZACHOWANE DLA KOMPATYBILNOŚCI)
-         ====================================================================== */
-      function renderLpbCards() {
-        renderStep2LiveSummary();
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(st));
+        } catch (err) {
+          // Ignoruj ograniczenia pamięci w trybie prywatnym
+        }
       }
 
-      /* ======================================================================
-         ALGORYTM DECYZYJNY (4 KROKI + LPB)
-         ====================================================================== */
-      function evaluateDecision() {
-        const s2 = analyzeStep2();
-        const profile = s2.profile;
-
-        // KROK 1: Filtr Terenowy
-        if (state.terrain === 'city_only') {
-          return {
-            level: 'reject',
-            title: 'ODRZUĆ ZLECENIE',
-            shortTitle: 'ODRZUĆ ZLECENIE',
-            kicker: 'KROK 1 • FILTR TERENOWY (WYŁĄCZNIE MIASTO)',
-            reason: 'Poszukiwania wyłącznie w terenie miejskim bez potwierdzonej ścieżki odejścia (DOT) w teren otwarty/las — poza zakresem operacyjnym jednostki OOC. Przekazać działania Policji (monitoring miejski, patrole, szpitale).',
-            points: null,
-            profile: profile,
-            dimStep2: true,
-            dimStep3: true,
-            dimStep4: true,
-            showLpbPanel: false
-          };
+      function loadLogs() {
+        try {
+          const logs = safeParseJson(localStorage.getItem(STORAGE_LOG_KEY), []);
+          return Array.isArray(logs) ? logs : [];
+        } catch (err) {
+          return [];
         }
-
-        if (state.terrain === 'unknown') {
-          return {
-            level: 'chief',
-            title: 'KONTAKT Z NACZELNIKIEM',
-            shortTitle: 'KONTAKT Z NACZELNIKIEM',
-            kicker: 'KROK 1 • BRAK DANYCH O TERENIE / LKP',
-            reason: 'Brak ustalonego LKP lub informacji o terenie. Skontaktuj się z Naczelnikiem i pilnie dopytaj Policję o punkt wyjścia oraz ewentualny kierunek odejścia (DOT).',
-            points: null,
-            profile: profile,
-            dimStep2: true,
-            dimStep3: true,
-            dimStep4: true,
-            showLpbPanel: false
-          };
-        }
-
-        // KROK 3: Czerwone Flagi (przy kwalifikującym się terenie)
-        if (state.redFlags.size > 0) {
-          const flagsList = Array.from(state.redFlags);
-          return {
-            level: 'alarm',
-            title: 'NATYCHMIASTOWE ALARMOWANIE',
-            shortTitle: 'ALARMOWANIE RATOWNIKÓW',
-            kicker: 'KROK 3 • CZERWONA FLAGA (BEZPOŚREDNIE ZAGROŻENIE)',
-            reason: `Aktywne czynniki krytyczne (${flagsList.length}): ${flagsList.join('; ')}. Profil LPB: ${profile.name}.`,
-            points: null,
-            profile: profile,
-            dimStep2: false,
-            dimStep3: false,
-            dimStep4: true,
-            showLpbPanel: true
-          };
-        }
-
-        // KROK 2 + KROK 4: Skala punktowa
-        const opsPts = Object.values(state.ops).reduce((sum, item) => sum + item.pts, 0);
-        const totalPts = s2.totalStep2Pts + opsPts;
-
-        if (totalPts >= 13) {
-          return {
-            level: 'alarm',
-            title: 'NATYCHMIASTOWE ALARMOWANIE',
-            shortTitle: 'ALARMOWANIE RATOWNIKÓW',
-            kicker: 'SKALA PUNKTOWA (≥13 PKT)',
-            reason: `Wysoka pilność — łącznie ${totalPts} pkt (Krok 2 dane i LPB: +${s2.totalStep2Pts} pkt, Czynniki operacyjne: +${opsPts} pkt).`,
-            points: totalPts,
-            profile: profile,
-            s2: s2,
-            dimStep2: false,
-            dimStep3: false,
-            dimStep4: false,
-            showLpbPanel: true
-          };
-        }
-
-        if (totalPts >= 7) {
-          return {
-            level: 'standby',
-            title: 'STAN GOTOWOŚCI',
-            shortTitle: 'STAN GOTOWOŚCI',
-            kicker: 'SKALA PUNKTOWA (7–12 PKT)',
-            reason: `Podwyższona pilność — łącznie ${totalPts} pkt (Krok 2 dane i LPB: +${s2.totalStep2Pts} pkt, Czynniki operacyjne: +${opsPts} pkt).`,
-            points: totalPts,
-            profile: profile,
-            s2: s2,
-            dimStep2: false,
-            dimStep3: false,
-            dimStep4: false,
-            showLpbPanel: true
-          };
-        }
-
-        if (totalPts >= 3) {
-          return {
-            level: 'chief',
-            title: 'KONTAKT Z NACZELNIKIEM',
-            shortTitle: 'KONTAKT Z NACZELNIKIEM',
-            kicker: 'SKALA PUNKTOWA (3–6 PKT)',
-            reason: `Umiarkowana/niska pilność — łącznie ${totalPts} pkt (Krok 2 dane i LPB: +${s2.totalStep2Pts} pkt, Czynniki operacyjne: +${opsPts} pkt). Wymagana konsultacja.`,
-            points: totalPts,
-            profile: profile,
-            s2: s2,
-            dimStep2: false,
-            dimStep3: false,
-            dimStep4: false,
-            showLpbPanel: true
-          };
-        }
-
-        return {
-          level: 'reject',
-          title: 'ODRZUĆ ZLECENIE',
-          shortTitle: 'ODRZUĆ ZLECENIE',
-          kicker: 'SKALA PUNKTOWA (≤2 PKT)',
-          reason: `Brak przesłanek do uruchomienia zasobów OOC (łącznie ${totalPts} pkt).`,
-          points: totalPts,
-          profile: profile,
-          s2: s2,
-          dimStep2: false,
-          dimStep3: false,
-          dimStep4: false,
-          showLpbPanel: false
-        };
-      }
-
-      /* ======================================================================
-         GENERATOR KOMUNIKATÓW SMS / WHATSAPP / RADIO
-         ====================================================================== */
-      function buildSmsText(dec) {
-        const loc = el.inputLocation.value.trim() || '[LOKALIZACJA / IPP / DOT]';
-        const meetTime = el.inputTime.value.trim() || 'NATYCHMIAST';
-        const note = el.inputNote.value.trim() || '[RYSOPIS / KPP / SZCZEGÓŁY]';
-        const nowStr = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
-        const dotTag = state.terrain === 'city_dot' ? ' (DOT z miasta w teren otwarty)' : '';
-        const s2 = dec.s2 || analyzeStep2();
-        const ageStr = s2.age !== null ? `${s2.age} l.` : 'brak danych';
-        const eventsStr = s2.selectedEventNames.length ? s2.selectedEventNames.join(', ') : 'brak';
-
-        if (dec.level === 'alarm') {
-          return `ALARM POSZUKIWAWCZY OOC (${nowStr})\nStatus: NATYCHMIASTOWE ALARMOWANIE\nZbiórka: ${meetTime} | Miejsce: ${loc}${dotTag}\nOsoba: ${s2.gender}, wiek: ${ageStr} | Czas od kontaktu: ${s2.timeInfo.label}\nChoroby/zdarzenia: ${eventsStr}\nProfil LPB: ${dec.profile.name}\nInfo: ${note}\nPriorytet LPB: ${dec.profile.resources}\nPotwierdź wyjazd i czas dotarcia.`;
-        }
-        if (dec.level === 'standby') {
-          return `STAN GOTOWOŚCI OOC (${nowStr})\nStatus: STAN GOTOWOŚCI\nRejon: ${loc}${dotTag} | Przewidywana zbiórka: ${meetTime}\nOsoba: ${s2.gender}, wiek: ${ageStr} | Czas: ${s2.timeInfo.label}\nChoroby/zdarzenia: ${eventsStr}\nProfil LPB: ${dec.profile.name} (${dec.points} pkt)\nInfo: ${note}\nOczekuj na potwierdzenie alarmu.`;
-        }
-        if (dec.level === 'chief') {
-          return `KONSULTACJA Z NACZELNIKIEM (${nowStr})\nZgłoszenie: ${loc}\nOsoba: ${s2.gender}, wiek: ${ageStr} | Czas: ${s2.timeInfo.label}\nChoroby/zdarzenia: ${eventsStr}\nInfo: ${note}\nPowód: ${dec.reason}\nProszę o pilny kontakt zwrotny.`;
-        }
-        return `NOTATKA DYSPOZYTORSKA (${nowStr})\nDecyzja: ODRZUCENIE ZLECENIA\nRejon: ${loc}\nPowód: ${dec.reason}\nUwagi: ${note}`;
-      }
-
-      /* ======================================================================
-         RENDEROWANIE DECYZJI I INTERFEJSU
-         ====================================================================== */
-      function renderDecision() {
-        const prevLevel = currentDecision ? currentDecision.level : null;
-        const dec = evaluateDecision();
-        currentDecision = dec;
-        const s2 = dec.s2 || analyzeStep2();
-
-        // Przygaszanie kroków przy twardej decyzji
-        el.step2Content.classList.toggle('layer-dimmed', dec.dimStep2);
-        el.step2Notice.style.display = dec.dimStep2 ? 'block' : 'none';
-
-        el.flagsGrid.classList.toggle('layer-dimmed', dec.dimStep3);
-        el.step3Notice.style.display = dec.dimStep3 ? 'block' : 'none';
-
-        el.opsContainer.classList.toggle('layer-dimmed', dec.dimStep4);
-        el.step4Notice.style.display = dec.dimStep4 ? 'block' : 'none';
-
-        // Baner Karty Decyzji
-        el.decisionBanner.className = 'decision-banner level-' + dec.level;
-        el.decisionKicker.textContent = dec.kicker;
-        el.decisionTitle.textContent = dec.title;
-        el.decisionReason.textContent = dec.reason;
-
-        // Zestawienie wpisanych danych i priorytetów w Karcie Decyzji
-        const ageText = s2.age !== null ? `${s2.age} lat` : 'nie wpisano';
-        const eventsText = s2.selectedEventNames.length ? s2.selectedEventNames.join(', ') : 'brak zaznaczonych';
-        const prioText = s2.priorities.length
-          ? s2.priorities.map((p) => p.label).join(' → ')
-          : `Czas od kontaktu: ${s2.timeInfo.label}`;
-
-        el.subjectSnapshot.innerHTML = `
-          <div><strong>Wpisane dane:</strong> Wiek: ${escapeHtml(ageText)} • Płeć: ${escapeHtml(s2.gender)} • Czas od kontaktu: ${escapeHtml(s2.timeInfo.label)}</div>
-          <div style="margin-top:4px;"><strong>Choroby i zdarzenia:</strong> ${escapeHtml(eventsText)}</div>
-          <div style="margin-top:4px;"><strong>Aktywne priorytety (wg hierarchii):</strong> ${escapeHtml(prioText)}</div>
-        `;
-
-        // Panel Taktyczny LPB
-        el.lpbTacticalPanel.style.display = dec.showLpbPanel ? 'block' : 'none';
-        if (dec.showLpbPanel) {
-          el.lpbPanelHeading.textContent = `Panel Taktyczny LPB: ${dec.profile.name}`;
-          el.lpbBehavior.textContent = dec.profile.behavior;
-          el.lpbZones.textContent = dec.profile.zones;
-          el.lpbResources.textContent = dec.profile.resources;
-
-          if (state.terrain === 'city_dot') {
-            el.lpbDotAlert.style.display = 'block';
-            el.lpbDotAlert.textContent = 'UWAGA DOT (Miasto → Teren otwarty): Zabezpiecz dokładny punkt wejścia z monitoringu/świadka dla psa mantrail oraz wyznacz szybkie trójki na główne ciągi komunikacyjne prowadzące w głąb terenu.';
-          } else {
-            el.lpbDotAlert.style.display = 'none';
-          }
-        }
-
-        // Sticky pasek werdyktu
-        el.stickyDot.className = 'sticky-dot level-' + dec.level;
-        el.stickyTitle.textContent = dec.shortTitle;
-        el.stickySub.textContent = dec.points !== null
-          ? `Suma: ${dec.points} pkt • Profil: ${dec.profile.name}`
-          : dec.kicker;
-
-        if (prevLevel !== dec.level) {
-          state.checkedSteps.clear();
-          renderChecklist(dec.level);
-        }
-
-        el.smsPreview.textContent = buildSmsText(dec);
-      }
-
-      function renderChecklist(level) {
-        const steps = CHECKLISTS[level] || [];
-        el.checklistContainer.innerHTML = '';
-        steps.forEach((text, idx) => {
-          const label = document.createElement('label');
-          label.className = 'check-item' + (state.checkedSteps.has(idx) ? ' done' : '');
-          const cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = state.checkedSteps.has(idx);
-          cb.addEventListener('change', () => {
-            if (cb.checked) state.checkedSteps.add(idx);
-            else state.checkedSteps.delete(idx);
-            label.classList.toggle('done', cb.checked);
-          });
-          const span = document.createElement('span');
-          span.textContent = text;
-          label.appendChild(cb);
-          label.appendChild(span);
-          el.checklistContainer.appendChild(label);
-        });
-      }
-
-      /* ======================================================================
-         ZDARZENIA FORMULARZA I NAWIGACJI
-         ====================================================================== */
-      function switchTab(tabName) {
-        state.activeTab = tabName;
-        el.allTabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
-        el.tabPanels.forEach((p) => p.classList.toggle('active', p.id === 'panel-' + tabName));
-        el.stickyBar.style.display = tabName === 'assess' ? 'block' : 'none';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      el.allTabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-
-      el.jumpDecisionBtn.addEventListener('click', () => switchTab('decision'));
-
-      // Krok 2: Wiek
-      el.inputAge.addEventListener('input', () => {
-        const raw = el.inputAge.value.trim();
-        if (raw === '') {
-          state.age = null;
-        } else {
-          const parsed = parseInt(raw, 10);
-          state.age = Number.isNaN(parsed) ? null : Math.max(0, Math.min(110, parsed));
-        }
-        renderStep2LiveSummary();
-        renderDecision();
-      });
-
-      // Krok 2: Płeć
-      el.genderPills.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.gender = btn.dataset.gender;
-          el.genderPills.forEach((b) => b.classList.toggle('active', b === btn));
-          renderStep2LiveSummary();
-          renderDecision();
-        });
-      });
-
-      // Krok 2: Czas od ostatniego kontaktu (szybkie przyciski)
-      el.timePresets.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.exactHours = null;
-          el.inputExactHours.value = '';
-          state.timeCategory = btn.dataset.time;
-          state.timePts = parseInt(btn.dataset.pts, 10) || 0;
-          state.timeLabel = btn.dataset.label;
-          el.timePresets.forEach((b) => b.classList.toggle('active', b === btn));
-          renderStep2LiveSummary();
-          renderDecision();
-        });
-      });
-
-      // Krok 2: Czas od ostatniego kontaktu (dokładne godziny)
-      el.inputExactHours.addEventListener('input', () => {
-        const raw = el.inputExactHours.value.trim();
-        if (raw === '') {
-          state.exactHours = null;
-        } else {
-          const parsed = parseFloat(raw);
-          state.exactHours = Number.isNaN(parsed) ? null : Math.max(0, parsed);
-          el.timePresets.forEach((b) => b.classList.remove('active'));
-        }
-        renderStep2LiveSummary();
-        renderDecision();
-      });
-
-      // Krok 2: Choroby i zdarzenia (wielokrotny wybór)
-      el.eventTiles.forEach((tile) => {
-        tile.addEventListener('click', () => {
-          const evKey = tile.dataset.event;
-          if (state.events.has(evKey)) {
-            state.events.delete(evKey);
-            tile.classList.remove('active');
-          } else {
-            state.events.add(evKey);
-            tile.classList.add('active');
-          }
-          renderStep2LiveSummary();
-          renderDecision();
-        });
-      });
-
-      // Krok 1: Filtr Terenowy
-      el.terrainTiles.forEach((tile) => {
-        tile.addEventListener('click', () => {
-          state.terrain = tile.dataset.terrain;
-          el.terrainTiles.forEach((t) => {
-            t.classList.remove('selected-ok', 'selected-reject', 'selected-chief');
-          });
-          if (state.terrain === 'city_only') tile.classList.add('selected-reject');
-          else if (state.terrain === 'unknown') tile.classList.add('selected-chief');
-          else tile.classList.add('selected-ok');
-          renderDecision();
-        });
-      });
-
-      // Krok 3: Czerwone Flagi
-      el.flagTiles.forEach((tile) => {
-        tile.addEventListener('click', () => {
-          const flag = tile.dataset.flag;
-          if (state.redFlags.has(flag)) {
-            state.redFlags.delete(flag);
-            tile.classList.remove('active');
-          } else {
-            state.redFlags.add(flag);
-            tile.classList.add('active');
-          }
-          renderDecision();
-        });
-      });
-
-      // Krok 4: Czynniki Operacyjne
-      el.scoreGroups.forEach((group) => {
-        const cat = group.dataset.cat;
-        const opts = group.querySelectorAll('.opt-btn');
-        opts.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            opts.forEach((o) => o.classList.remove('selected'));
-            btn.classList.add('selected');
-            state.ops[cat] = {
-              pts: parseInt(btn.dataset.pts, 10),
-              label: btn.dataset.label
-            };
-            renderDecision();
-          });
-        });
-      });
-
-      // Pola generatora SMS
-      [el.inputLocation, el.inputTime, el.inputNote].forEach((inp) => {
-        inp.addEventListener('input', () => {
-          if (currentDecision) el.smsPreview.textContent = buildSmsText(currentDecision);
-        });
-      });
-
-      el.copySmsBtn.addEventListener('click', () => copyToClipboard(el.smsPreview.textContent));
-
-      // Reset zgłoszenia
-      el.resetBtn.addEventListener('click', () => {
-        openConfirm('Nowe zgłoszenie', 'Wyzerować wszystkie wybrane kryteria i rozpocząć nową ocenę?', () => {
-          state.terrain = 'open';
-          el.terrainTiles.forEach((t, i) => {
-            t.classList.remove('selected-ok', 'selected-reject', 'selected-chief');
-            if (i === 0) t.classList.add('selected-ok');
-          });
-          state.age = null;
-          el.inputAge.value = '';
-          state.gender = 'Nieokreślona';
-          el.genderPills.forEach((b) => b.classList.toggle('active', b.dataset.gender === 'Nieokreślona'));
-          state.exactHours = null;
-          el.inputExactHours.value = '';
-          state.timeCategory = 'under_3h';
-          state.timePts = 7;
-          state.timeLabel = 'Poniżej 3 godzin (< 3h)';
-          el.timePresets.forEach((b, i) => b.classList.toggle('active', i === 0));
-          state.events.clear();
-          el.eventTiles.forEach((t) => t.classList.remove('active'));
-          renderStep2LiveSummary();
-          state.redFlags.clear();
-          el.flagTiles.forEach((t) => t.classList.remove('active'));
-          el.scoreGroups.forEach((group) => {
-            const cat = group.dataset.cat;
-            const opts = group.querySelectorAll('.opt-btn');
-            opts.forEach((o, i) => o.classList.toggle('selected', i === 0));
-            state.ops[cat] = { pts: parseInt(opts[0].dataset.pts, 10), label: opts[0].dataset.label };
-          });
-          el.inputLocation.value = '';
-          el.inputTime.value = '';
-          el.inputNote.value = '';
-          state.checkedSteps.clear();
-          renderDecision();
-          switchTab('assess');
-          showToast('Rozpoczęto nowe zgłoszenie');
-        });
-      });
-
-      /* ======================================================================
-         DZIENNIK DECYZJI (localStorage)
-         ====================================================================== */
-      function getLogs() {
-        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
       }
 
       function saveLogs(logs) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); } catch (e) { showToast('Błąd zapisu lokalnego'); }
+        try {
+          localStorage.setItem(STORAGE_LOG_KEY, JSON.stringify(logs));
+        } catch (err) {
+          // Bezpieczny fallback
+        }
       }
 
-      el.saveLogBtn.addEventListener('click', () => {
-        if (!currentDecision) return;
-        const logs = getLogs();
-        logs.unshift({
-          id: Date.now(),
-          timestamp: new Date().toLocaleString('pl-PL'),
-          level: currentDecision.level,
-          title: currentDecision.title,
-          profile: currentDecision.profile ? currentDecision.profile.name : '—',
-          reason: currentDecision.reason,
-          location: el.inputLocation.value.trim() || 'Nie podano',
-          note: el.inputNote.value.trim() || 'Brak'
-        });
-        saveLogs(logs);
-        renderLogs();
-        showToast('Zapisano decyzję w dzienniku');
-      });
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
-      function renderLogs() {
-        const logs = getLogs();
-        el.logCountSyncs.forEach((b) => { b.textContent = logs.length; });
+      function getAgeGroupLabel(ageNum) {
+        if (ageNum === null || Number.isNaN(ageNum)) return 'Nie wybrano wieku';
+        if (ageNum <= 15) return 'Dziecko (1–15 lat)';
+        if (ageNum <= 64) return 'Dorosły / młodzież (16–64 lata)';
+        return 'Senior (65–120 lat)';
+      }
 
-        if (!logs.length) {
-          el.logList.innerHTML = '<div class="log-empty">Brak zapisanych decyzji. W zakładce „Karta Decyzji i LPB” kliknij „Zapisz w dzienniku”.</div>';
+      function formatAgeYearsLabel(n) {
+        if (n === 1) return '1 rok';
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+          return `${n} lata`;
+        }
+        return `${n} lat`;
+      }
+
+      /**
+       * Silnik skali punktowej SARi:
+       * - Wyłącznie teren miejski: zeruje SARi (= 0 pkt)
+       * - Teren otwarty / las: +4 pkt
+       * - Potwierdzona ścieżka odejścia (DOT) w teren otwarty: +2 pkt
+       * - Brak LKP: -5 pkt
+       * - Wiek: dzieci do 15 lat (+2 pkt), seniorzy 65+ (+2 pkt)
+       * - Czas od kontaktu: <1 (+8), 1 (+6), 2 (+5), 3 (+4), <6 (+3), <12 (+3), <24 (+2), <48 (+1), 48< (+0)
+       *
+       * Progi decyzyjne SARi:
+       * - <= 2 pkt (poniżej 3 pkt): Odrzucenie
+       * - 3 – 9 pkt: Kontakt z Naczelnikiem
+       * - 10 – 11 pkt: Stan gotowości
+       * - >= 12 pkt: Natychmiastowe alarmowanie
+       */
+      function evaluateAssessment(st) {
+        const isCityOnly = st.terrain === 'tylko_miasto';
+        const isOpenTerrain = st.terrain === 'las_otwarty';
+        const isDotToOpen = st.terrain === 'sciezka_do_lasu';
+        const isMissingLkp = st.lkpStatus === 'brak_lkp';
+
+        const ageNum = st.age === '' || st.age === null || st.age === undefined ? null : Number(st.age);
+        const validAge = ageNum !== null && !Number.isNaN(ageNum) && ageNum >= 1 && ageNum <= 120 ? ageNum : null;
+        const isChildUnder15 = validAge !== null && validAge <= 15;
+        const isSenior65Plus = validAge !== null && validAge >= 65;
+        const agePts = (isChildUnder15 || isSenior65Plus) ? 2 : 0;
+
+        const chosenTile = TIME_TILES.includes(st.timeTile) ? st.timeTile : '1';
+        const timePts = Object.prototype.hasOwnProperty.call(TIME_TILE_POINTS, chosenTile)
+          ? TIME_TILE_POINTS[chosenTile]
+          : 0;
+        const isUnder3h = UNDER_3H_TILES.has(chosenTile);
+
+        const terrainPts = isCityOnly ? 0 : (isOpenTerrain ? 4 : (isDotToOpen ? 2 : 0));
+        const lkpPts = isMissingLkp ? -5 : 0;
+
+        const factors = Array.isArray(st.factors) ? st.factors : [];
+        const hasSuicidalAttempt = factors.includes('suicidal');
+        const hasDemencja = factors.includes('demencja');
+        const hasPsych = factors.includes('zaburzenia_psychiczne');
+        const hasAutism = factors.includes('autyzm');
+        const hasIntellectual = factors.includes('niepelnosprawnosc_intelektualna');
+
+        const score = isCityOnly ? 0 : (terrainPts + lkpPts + agePts + timePts);
+
+        const breakdown = [
+          {
+            code: isCityOnly ? '0 pkt (ZERUJE)' : `+${terrainPts} pkt`,
+            title: 'Obszar / ścieżka odejścia (DOT)',
+            active: !isCityOnly,
+            detail: isCityOnly
+              ? 'Wyłącznie teren miejski — zeruje skalę SARi (0 pkt).'
+              : (isOpenTerrain
+                ? 'Teren otwarty / las / trudno dostępny (+4 pkt).'
+                : 'Potwierdzona ścieżka odejścia (DOT) w teren otwarty (+2 pkt).')
+          },
+          {
+            code: isMissingLkp ? '-5 pkt' : '0 pkt',
+            title: 'Dostępność LKP / punktu zaczepienia',
+            active: isMissingLkp,
+            detail: isMissingLkp
+              ? 'Brak LKP oraz ścieżki odejścia (-5 pkt).'
+              : 'Wskazany rejon LKP lub kierunek odejścia (0 pkt).'
+          },
+          {
+            code: `+${agePts} pkt`,
+            title: 'Wiek osoby zaginionej',
+            active: agePts > 0,
+            detail: validAge === null
+              ? 'Nie wybrano wieku (+0 pkt).'
+              : (isChildUnder15
+                ? `${formatAgeYearsLabel(validAge)} — dziecko do 15 lat (+2 pkt).`
+                : (isSenior65Plus
+                  ? `${formatAgeYearsLabel(validAge)} — senior 65+ (+2 pkt).`
+                  : `${formatAgeYearsLabel(validAge)} — przedział 16–64 lata (+0 pkt).`))
+          },
+          {
+            code: `+${timePts} pkt`,
+            title: 'Czas od ostatniego kontaktu',
+            active: timePts > 0,
+            detail: `Wybrany kafel: ${chosenTile} godz. (+${timePts} pkt).`
+          },
+          {
+            code: `SUMA: ${score} pkt`,
+            title: 'Progi decyzyjne SARi',
+            active: true,
+            detail: '≤2 pkt (poniżej 3 pkt): Odrzucenie • 3–9 pkt: Kontakt z Naczelnikiem • 10–11 pkt: Stan gotowości • ≥12 pkt: Natychmiastowe alarmowanie.'
+          }
+        ];
+
+        let recommendation = 'ODRZUCENIE';
+        let headline = 'Odrzucenie zlecenia';
+        let explanation = '';
+
+        if (isCityOnly) {
+          recommendation = 'ODRZUCENIE';
+          headline = 'Odrzucenie zlecenia — wyłącznie teren miejski (SARi = 0 pkt)';
+          explanation = 'Wyłącznie teren miejski bez ścieżki odejścia (DOT) zeruje skalę SARi. Zlecenie poza zakresem działań terenowych OOC.';
+        } else if (score >= 12) {
+          recommendation = 'ALARM';
+          headline = 'Natychmiastowe uruchomienie alarmowania ratowników';
+          explanation = `Wynik SARi wynosi ${score} pkt (próg ≥12 pkt) — natychmiastowe alarmowanie zasobów OOC.`;
+        } else if (score >= 10) {
+          recommendation = 'GOTOWOŚĆ';
+          headline = 'Natychmiastowe wywołanie stanu gotowości sił i środków';
+          explanation = `Wynik SARi wynosi ${score} pkt (próg 10–11 pkt) — wywołaj stan gotowości i przygotuj zespoły.`;
+        } else if (score >= 3) {
+          recommendation = 'NACZELNIK';
+          headline = 'Kontakt z Naczelnikiem Służby Ratowniczej';
+          explanation = `Wynik SARi wynosi ${score} pkt (próg 3–9 pkt) — skonsultuj zgłoszenie z Naczelnikiem Służby Ratowniczej.`;
+        } else {
+          recommendation = 'ODRZUCENIE';
+          headline = 'Odrzucenie zlecenia';
+          explanation = `Wynik SARi wynosi ${score} pkt (poniżej progu 3 pkt) — brak przesłanek do uruchomienia działań OOC.`;
+        }
+
+        return {
+          validAge,
+          ageGroup: getAgeGroupLabel(validAge),
+          agePts,
+          isChildUnder15,
+          isSenior65Plus,
+          chosenTile,
+          isUnder3h,
+          hasSuicidalAttempt,
+          hasDemencja,
+          hasPsych,
+          hasAutism,
+          hasIntellectual,
+          priorities: breakdown,
+          score,
+          recommendation,
+          headline,
+          explanation
+        };
+      }
+
+      function getLpbTactics(st, evalData) {
+        const profile = st.lpbProfile || 'grzybiarz';
+        const hasDotFromCity = st.terrain === 'sciezka_do_lasu';
+
+        const baseByProfile = {
+          grzybiarz: {
+            name: 'Grzybiarz / spacerowicz w terenie leśnym',
+            behavior: 'Często schodzi ze ścieżki w poszukiwaniu runa lub skrótu, traci orientację i podąża w dół stoku lub wzdłuż cieków wodnych/linii prowadzących.',
+            zones: 'Szlaki, dukty leśne, skraje młodników, strumienie, doliny oraz punkty wyjścia z lasu.',
+            resources: ['Zespoły piesze (patrole liniowe i szybkie trójki)', 'Dron z kamerą dzienną / termowizyjną nad polanami i młodnikami', 'Przewodnik z psem tropiącym (mantrail/terenowy)']
+          },
+          dziecko: {
+            name: 'Dziecko / młodzież w terenie otwartym lub leśnym',
+            behavior: 'Może przemieszczać się na krótszym dystansie lub reagować impulsem; w sytuacjach stresowych bywa trudne do zauważenia i może nie odpowiadać na wołanie.',
+            zones: 'Okolice punktu ostatniego kontaktu (LKP/DOT), rowy, zbiorniki wodne, gęste zarośla, zwalone drzewa.',
+            resources: ['Natychmiastowe przeszukanie strefy bliskiej wokół LKP/DOT', 'Psy ratownicze (mantrail oraz terenowe)', 'Zabezpieczenie cieków wodnych i akwenów']
+          },
+          demencja: {
+            name: 'Osoba z demencją / wędrująca bez celu',
+            behavior: 'Porusza się po linii najmniejszego oporu (drogi, ścieżki, rowy), może nie reagować na wołanie ani na swoje imię, ryzyko szybkiego wychłodzenia.',
+            zones: 'Ścieżki, drogi leśne/polne, rowy przydrożne, gęste zarośla zatrzymujące marsz.',
+            resources: ['Szybkie sprawdzenie dróg, ścieżek i rowów w kierunku odejścia', 'Pies mantrail na świeżym śladzie oraz dron termowizyjny', 'Zespoły medyczne / KPP pod kątem hipotermii']
+          },
+          kryzys: {
+            name: 'Osoba w kryzysie / zaburzeniach psychicznych lub suicydalnym',
+            behavior: 'Może unikać kontaktu z ludźmi, wybierać miejsca odludne, zacienione, skraje lasu, cieki wodne lub tereny o utrudnionym dostępie.',
+            zones: 'Odludne fragmenty lasu, linie brzegowe, skarpy, gęste zadrzewienia, miejsca wskazane w śladach.',
+            resources: ['Dyskretne i szybkie przeszukanie miejsc odludnych oraz wód', 'Dron termowizyjny i zespoły piesze', 'Ścisła koordynacja z Policją i ZRM']
+          },
+          autyzm_niepelnosprawnosc: {
+            name: 'Osoba w spektrum autyzmu lub z niepełnosprawnością intelektualną',
+            behavior: 'Może reagować silnie na bodźce słuchowe/wzrokowe, nie odpowiadać na nawoływanie lub kierować się w stronę wody, światła, ogrodzeń lub zamkniętych przestrzeni terenowych.',
+            zones: 'Zbiorniki i cieki wodne, gęste zarośla, wykopy, budynki gospodarcze na skraju lasu, drogi i ścieżki w pobliżu DOT.',
+            resources: ['Przeszukanie wód, rowów i gęstych zarośli w promieniu od LKP/DOT', 'Ograniczenie hałasu i syren w rejonie czułym na bodźce, wsparcie K9 i drona', 'Współpraca z opiekunami znającymi upodobania osoby']
+          },
+          inne: {
+            name: 'Ogólny profil terenowy LPB',
+            behavior: 'Zależny od kondycji fizycznej, pogody oraz znajomości terenu; ruch często wzdłuż wyraźnych linii prowadzących.',
+            zones: 'Główne ścieżki, dukty, skrzyżowania szlaków i cieki wodne w promieniu od LKP/DOT.',
+            resources: ['Zespoły piesze z łącznością radiową', 'Wsparcie dronowe / K9 w zależności od dostępności']
+          }
+        };
+
+        const chosen = baseByProfile[profile] || baseByProfile.inne;
+        const resources = chosen.resources.slice();
+
+        if (evalData.hasSuicidalAttempt) {
+          resources.unshift('UWAGA LPB (Próba samobójcza): Priorytetowe sprawdzenie krawędzi lasu, punktów widokowych, mostów i miejsc odludnych blisko LKP');
+        }
+        if (evalData.hasAutism) {
+          resources.unshift('UWAGA LPB (Autyzm): Natychmiastowe sprawdzenie wszelkich zbiorników/cieków wodnych i ciche przeszukanie bez nadmiernego hałasu');
+        }
+        if (hasDotFromCity) {
+          resources.unshift('Weryfikacja i zabezpieczenie punktu wejścia (DOT) z miasta w teren otwarty/las (monitoring / świadek / ślad)');
+        }
+        if (evalData.isUnder3h) {
+          resources.unshift('Priorytet czasu (≤3h): natychmiastowe wyznaczenie punktów blokadowych i sprawdzenie najbliższych kierunków odejścia');
+        }
+
+        return {
+          profileName: chosen.name,
+          behavior: chosen.behavior,
+          zones: chosen.zones,
+          resources
+        };
+      }
+
+      const CHECKLIST_ITEMS = [
+        'Zweryfikowano, że zgłoszenie dotyczy terenu otwartego/lasu lub posiada ścieżkę odejścia (DOT) w taki teren.',
+        'Ustalono i zanotowano punkt LKP / kierunek odejścia (DOT) oraz kontakt do dyżurnego Policji.',
+        'Zweryfikowano punktację SARi (teren, LKP, wiek ≤15 lub 65+, czas od ostatniego kontaktu) oraz czynniki LPB.',
+        'Wybrano właściwą akcję dyspozytorską (Alarmowanie / Gotowość / Kontakt z Naczelnikiem / Odrzucenie) i zapisano wpis w dzienniku.',
+        'Przekazano jasny komunikat z rejonem koncentracji, profilem LPB oraz zasadami bezpieczeństwa.'
+      ];
+
+      function formatFactorsPolish(factors) {
+        if (!Array.isArray(factors) || factors.length === 0) return 'brak zaznaczonych';
+        return factors.map((key) => FACTOR_LABELS[key] || key).join(', ');
+      }
+
+      function buildDispatchTemplate(st, evalData, tactics) {
+        const ageText = evalData.validAge !== null ? formatAgeYearsLabel(evalData.validAge) : 'brak danych';
+        const timeText = `${evalData.chosenTile} godz.`;
+        const terrainLabel = {
+          las_otwarty: 'Teren otwarty / las / trudno dostępny (+4)',
+          sciezka_do_lasu: 'Miasto -> potwierdzona ścieżka odejścia (DOT) w teren otwarty/las (+2)',
+          tylko_miasto: 'Wyłącznie miasto (zeruje SARi)'
+        }[st.terrain] || st.terrain;
+
+        const factorsText = formatFactorsPolish(st.factors);
+
+        const lines = [
+          `[SARi OOC] DECYZJA: ${evalData.recommendation} (SARi: ${evalData.score} pkt)`,
+          `Obszar/DOT: ${terrainLabel} | LKP: ${st.lkpStatus === 'jest_lkp' ? 'Jest' : 'Brak (-5)'}`,
+          `Osoba: wiek ${ageText}, płeć: ${st.sex}, czas od kontaktu: ${timeText}`,
+          `Czynniki LPB: ${factorsText}`,
+          `Profil LPB: ${tactics.profileName}`
+        ];
+
+        if (st.caseRef) lines.push(`Sprawa/Rejon: ${st.caseRef}`);
+        if (st.dispatcherNote) lines.push(`Uwagi: ${st.dispatcherNote}`);
+        lines.push(`Strefy LPB: ${tactics.zones}`);
+
+        return lines.join('\n');
+      }
+
+      function createManifestObject() {
+        return {
+          name: 'SAR-Index OOC — Asystent Dyspozytora (LPB)',
+          short_name: 'SARi OOC',
+          description: 'Aplikacja wspierająca decyzje dyspozytora OOC w poszukiwaniach osób zaginionych (skala SARi, LPB, tryb offline).',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          background_color: '#f8fafc',
+          theme_color: '#0f172a',
+          lang: 'pl',
+          icons: [
+            {
+              src: './icon-192.png',
+              sizes: '192x192',
+              type: 'image/png'
+            },
+            {
+              src: './icon-512.png',
+              sizes: '512x512',
+              type: 'image/png'
+            }
+          ]
+        };
+      }
+
+      function createServiceWorkerScript() {
+        return [
+          "const CACHE_NAME = 'sar-index-ooc-cache-v3';",
+          "const CORE_ASSETS = ['./', './index.html', './manifest.json'];",
+          "",
+          "self.addEventListener('install', (event) => {",
+          "  event.waitUntil(",
+          "    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})",
+          "  );",
+          "  self.skipWaiting();",
+          "});",
+          "",
+          "self.addEventListener('activate', (event) => {",
+          "  event.waitUntil(",
+          "    caches.keys().then((keys) => Promise.all(",
+          "      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))",
+          "    ))",
+          "  );",
+          "  self.clients.claim();",
+          "});",
+          "",
+          "self.addEventListener('fetch', (event) => {",
+          "  if (event.request.method !== 'GET') return;",
+          "  event.respondWith(",
+          "    caches.match(event.request).then((cached) => cached || fetch(event.request).catch(() => caches.match('./index.html')))",
+          "  );",
+          "});"
+        ].join('\n');
+      }
+
+      function triggerFileDownload(filename, content, mimeType) {
+        try {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (err) {
+          // Bezpieczny fallback
+        }
+      }
+
+      function registerOfflineServiceWorker(statusEl) {
+        if (!('serviceWorker' in navigator)) {
+          if (statusEl) statusEl.textContent = 'Przeglądarka nie wspiera Service Workerów (dane lokalne w localStorage nadal działają).';
           return;
         }
 
-        el.logList.innerHTML = '';
-        logs.forEach((item) => {
-          const div = document.createElement('div');
-          div.className = 'log-item level-' + item.level;
-          div.innerHTML = `
-            <div class="log-top">
-              <span class="log-badge">${escapeHtml(item.title)}</span>
-              <span class="log-date">${escapeHtml(item.timestamp)}</span>
-            </div>
-            <div class="log-meta"><strong>Profil LPB:</strong> ${escapeHtml(item.profile)}</div>
-            <div class="log-meta"><strong>Lokalizacja / DOT:</strong> ${escapeHtml(item.location)}</div>
-            <div class="log-meta"><strong>Uzasadnienie:</strong> ${escapeHtml(item.reason)}</div>
-            <div class="log-meta"><strong>Notatka:</strong> ${escapeHtml(item.note)}</div>
-          `;
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'log-del-btn';
-          delBtn.textContent = 'Usuń wpis';
-          delBtn.addEventListener('click', () => {
-            const updated = getLogs().filter((l) => l.id !== item.id);
-            saveLogs(updated);
-            renderLogs();
-            showToast('Usunięto wpis z dziennika');
+        const swCode = createServiceWorkerScript();
+        const isHttpContext = window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+        if (isHttpContext) {
+          navigator.serviceWorker.register('./sw.js').then(
+            () => {
+              if (statusEl) statusEl.textContent = 'Service Worker zarejestrowany (./sw.js) — gotowość do pracy offline.';
+            },
+            () => {
+              try {
+                const blobUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
+                navigator.serviceWorker.register(blobUrl).then(
+                  () => {
+                    if (statusEl) statusEl.textContent = 'Aktywny roboczy Service Worker w pamięci sesji (pobierz sw.js dla hostingu produkcyjnego).';
+                  },
+                  () => {
+                    if (statusEl) statusEl.textContent = 'Tryb lokalny aktywny (localStorage zapisuje stan i dziennik bez internetu).';
+                  }
+                );
+              } catch (err) {
+                if (statusEl) statusEl.textContent = 'Tryb lokalny aktywny.';
+              }
+            }
+          );
+        } else if (statusEl) {
+          statusEl.textContent = 'Uruchomiono z pliku lokalnego — pełna obsługa formularza i dziennika offline (dla pełnego PWA zalecany serwer HTTPS).';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        let state = loadState();
+        let logs = loadLogs();
+
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+        const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+        const netStatusPill = document.getElementById('netStatusPill');
+        const netStatusText = document.getElementById('netStatusText');
+        const btnThemeToggle = document.getElementById('btnThemeToggle');
+        const metaThemeColor = document.getElementById('metaThemeColor');
+        const btnResetForm = document.getElementById('btnResetForm');
+        const logCounterTab = document.getElementById('logCounterTab');
+
+        const ageSelect = document.getElementById('ageSelect');
+        const sexSelect = document.getElementById('sexSelect');
+        const derivedAgeGroup = document.getElementById('derivedAgeGroup');
+        const timeTileButtons = Array.from(document.querySelectorAll('.time-tile-btn'));
+        const lpbProfileSelect = document.getElementById('lpbProfileSelect');
+        const caseRefInput = document.getElementById('caseRefInput');
+        const dispatcherNoteInput = document.getElementById('dispatcherNoteInput');
+
+        const recommendationBox = document.getElementById('recommendationBox');
+        const recBadge = document.getElementById('recBadge');
+        const recScorePill = document.getElementById('recScorePill');
+        const recHeadline = document.getElementById('recHeadline');
+        const recExplanation = document.getElementById('recExplanation');
+        const actionFeedback = document.getElementById('actionFeedback');
+        const prioritySummaryList = document.getElementById('prioritySummaryList');
+
+        const cardDecisionSummary = document.getElementById('cardDecisionSummary');
+        const cardActionFeedback = document.getElementById('cardActionFeedback');
+        const lpbTacticsContainer = document.getElementById('lpbTacticsContainer');
+        const dispatcherChecklist = document.getElementById('dispatcherChecklist');
+        const dispatchTemplateBox = document.getElementById('dispatchTemplateBox');
+        const btnCopyTemplate = document.getElementById('btnCopyTemplate');
+        const btnGoToLog = document.getElementById('btnGoToLog');
+        const copyFeedback = document.getElementById('copyFeedback');
+
+        const logFilterButtons = Array.from(document.querySelectorAll('#logFilterButtons button'));
+        const btnExportTxt = document.getElementById('btnExportTxt');
+        const btnExportJson = document.getElementById('btnExportJson');
+        const btnClearLog = document.getElementById('btnClearLog');
+        const logListContainer = document.getElementById('logListContainer');
+
+        const swStatusText = document.getElementById('swStatusText');
+        const btnDownloadManifest = document.getElementById('btnDownloadManifest');
+        const btnDownloadSw = document.getElementById('btnDownloadSw');
+        const manifestPreview = document.getElementById('manifestPreview');
+        const swPreview = document.getElementById('swPreview');
+
+        // Wypełnienie listy wieku od 1 roku do 120 lat
+        function populateAgeSelect() {
+          if (!ageSelect) return;
+          const frag = document.createDocumentFragment();
+          for (let i = 1; i <= 120; i++) {
+            const opt = document.createElement('option');
+            opt.value = String(i);
+            opt.textContent = formatAgeYearsLabel(i);
+            frag.appendChild(opt);
+          }
+          ageSelect.appendChild(frag);
+        }
+        populateAgeSelect();
+
+        function applyTheme(theme) {
+          const isDark = theme === 'dark';
+          if (isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+          if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', isDark ? '#090e1a' : '#0f172a');
+          }
+          if (btnThemeToggle) {
+            btnThemeToggle.textContent = isDark ? '☀️ Tryb jasny' : '🌙 Tryb ciemny';
+            btnThemeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          }
+        }
+
+        function getInitialTheme() {
+          try {
+            const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+            if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
+          } catch (err) {
+            // Ignoruj brak dostępu do localStorage
+          }
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
+          }
+          return 'light';
+        }
+
+        if (btnThemeToggle) {
+          btnThemeToggle.addEventListener('click', function () {
+            const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const nextTheme = isCurrentlyDark ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            try {
+              localStorage.setItem(STORAGE_THEME_KEY, nextTheme);
+            } catch (err) {
+              // Bezpieczny fallback
+            }
           });
-          div.appendChild(delBtn);
-          el.logList.appendChild(div);
+        }
+
+        function updateNetworkBadge() {
+          const online = typeof navigator !== 'undefined' ? navigator.onLine : true;
+          if (netStatusPill) {
+            netStatusPill.classList.toggle('is-offline', !online);
+          }
+          if (netStatusText) {
+            netStatusText.textContent = online ? 'Online' : 'Offline';
+          }
+        }
+
+        function setActiveTab(tabId) {
+          const validIds = tabPanels.map((p) => p.id);
+          const target = validIds.includes(tabId) ? tabId : 'tab-ocena';
+          state.activeTab = target;
+          saveState(state);
+
+          tabButtons.forEach((btn) => {
+            const active = btn.getAttribute('data-tab') === target;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('is-active', panel.id === target);
+          });
+        }
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const target = this.getAttribute('data-tab');
+            if (target) setActiveTab(target);
+          });
         });
-      }
 
-      el.exportTxtBtn.addEventListener('click', () => {
-        const logs = getLogs();
-        if (!logs.length) return showToast('Dziennik jest pusty');
-        const txt = logs.map((l, i) =>
-          `#${i + 1} [${l.timestamp}] ${l.title}\nProfil LPB: ${l.profile}\nLokalizacja: ${l.location}\nUzasadnienie: ${l.reason}\nNotatka: ${l.note}\n----------------------------------------`
-        ).join('\n');
-        downloadFile('sar-index-lpb-dziennik.txt', txt, 'text/plain;charset=utf-8');
-        showToast('Wyeksportowano plik TXT');
-      });
+        function syncInputsFromState() {
+          document.querySelectorAll('#terrainOptions .option-card').forEach((card) => {
+            const radio = card.querySelector('input[type="radio"]');
+            const selected = radio && radio.value === state.terrain;
+            if (radio) radio.checked = Boolean(selected);
+            card.classList.toggle('is-selected', Boolean(selected));
+          });
 
-      el.exportJsonBtn.addEventListener('click', () => {
-        const logs = getLogs();
-        if (!logs.length) return showToast('Dziennik jest pusty');
-        downloadFile('sar-index-lpb-dziennik.json', JSON.stringify(logs, null, 2), 'application/json');
-        showToast('Wyeksportowano plik JSON');
-      });
+          document.querySelectorAll('#lkpOptions .option-card').forEach((card) => {
+            const radio = card.querySelector('input[type="radio"]');
+            const selected = radio && radio.value === state.lkpStatus;
+            if (radio) radio.checked = Boolean(selected);
+            card.classList.toggle('is-selected', Boolean(selected));
+          });
 
-      el.clearLogBtn.addEventListener('click', () => {
-        if (!getLogs().length) return showToast('Dziennik jest już pusty');
-        openConfirm('Wyczyść dziennik', 'Czy na pewno usunąć całą historię decyzji z tego urządzenia?', () => {
-          saveLogs([]);
-          renderLogs();
-          showToast('Wyczyszczono dziennik');
+          if (ageSelect) ageSelect.value = state.age != null ? String(state.age) : '';
+          if (sexSelect) sexSelect.value = state.sex || 'Nie podano / Inna';
+
+          timeTileButtons.forEach((btn) => {
+            const tile = btn.getAttribute('data-time');
+            btn.classList.toggle('is-selected', tile === state.timeTile);
+          });
+
+          document.querySelectorAll('#riskFactorsList .option-card').forEach((card) => {
+            const cb = card.querySelector('input[type="checkbox"]');
+            const checked = cb && Array.isArray(state.factors) && state.factors.includes(cb.value);
+            if (cb) cb.checked = Boolean(checked);
+            card.classList.toggle('is-selected', Boolean(checked));
+          });
+
+          if (lpbProfileSelect) lpbProfileSelect.value = state.lpbProfile || 'grzybiarz';
+          if (caseRefInput) caseRefInput.value = state.caseRef || '';
+          if (dispatcherNoteInput) dispatcherNoteInput.value = state.dispatcherNote || '';
+        }
+
+        function renderChecklist() {
+          if (!dispatcherChecklist) return;
+          dispatcherChecklist.innerHTML = CHECKLIST_ITEMS.map((itemText, idx) => {
+            const done = Boolean(state.checklistDone && state.checklistDone[idx]);
+            return `
+              <label class="check-row">
+                <input type="checkbox" data-check-idx="${idx}" ${done ? 'checked' : ''}>
+                <span style="${done ? 'text-decoration: line-through; opacity: 0.72;' : ''}">${escapeHtml(itemText)}</span>
+              </label>
+            `;
+          }).join('');
+
+          dispatcherChecklist.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+            cb.addEventListener('change', function () {
+              const idx = this.getAttribute('data-check-idx');
+              if (!state.checklistDone || typeof state.checklistDone !== 'object') {
+                state.checklistDone = {};
+              }
+              state.checklistDone[idx] = this.checked;
+              saveState(state);
+              renderChecklist();
+            });
+          });
+        }
+
+        function renderAll() {
+          const evalData = evaluateAssessment(state);
+          const tactics = getLpbTactics(state, evalData);
+
+          if (derivedAgeGroup) {
+            derivedAgeGroup.innerHTML = `Grupa wiekowa LPB: <strong>${escapeHtml(evalData.ageGroup)}</strong> • Punkty SARi za wiek: <strong>+${evalData.agePts} pkt</strong>`;
+          }
+
+          if (recommendationBox) {
+            recommendationBox.classList.remove('rec-alarm', 'rec-standby', 'rec-chief', 'rec-reject');
+            const recClassMap = {
+              ALARM: 'rec-alarm',
+              GOTOWOŚĆ: 'rec-standby',
+              NACZELNIK: 'rec-chief',
+              ODRZUCENIE: 'rec-reject'
+            };
+            recommendationBox.classList.add(recClassMap[evalData.recommendation] || 'rec-reject');
+          }
+
+          if (recBadge) recBadge.textContent = `REKOMENDACJA: ${evalData.recommendation}`;
+          if (recScorePill) recScorePill.textContent = `SARi: ${evalData.score} pkt`;
+          if (recHeadline) recHeadline.textContent = evalData.headline;
+          if (recExplanation) recExplanation.textContent = evalData.explanation;
+
+          if (prioritySummaryList) {
+            prioritySummaryList.innerHTML = evalData.priorities.map((p) => `
+              <li class="priority-item ${p.active ? 'is-active' : ''}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:2px;">
+                  <strong>${escapeHtml(p.title)}</strong>
+                  <span class="prio-pill ${p.active ? 'prio-4' : 'prio-std'}">${escapeHtml(p.code)}</span>
+                </div>
+                <div style="color:var(--text-muted); font-size:0.82rem;">${escapeHtml(p.detail)}</div>
+              </li>
+            `).join('');
+          }
+
+          if (cardDecisionSummary) {
+            const ageStr = evalData.validAge !== null ? formatAgeYearsLabel(evalData.validAge) : 'nie podano';
+            const terrainDesc = {
+              las_otwarty: 'Teren otwarty / las / trudno dostępny (+4 pkt)',
+              sciezka_do_lasu: 'Miasto ze ścieżką odejścia (DOT) w teren otwarty/las (+2 pkt)',
+              tylko_miasto: 'Wyłącznie teren miejski (zeruje SARi)'
+            }[state.terrain] || state.terrain;
+
+            cardDecisionSummary.innerHTML = `
+              <div class="tactic-block" style="margin-bottom:0;">
+                <h4>${escapeHtml(evalData.headline)} (SARi: ${evalData.score} pkt)</h4>
+                <p style="margin-bottom:8px;">${escapeHtml(evalData.explanation)}</p>
+                <ul>
+                  <li><strong>Obszar / DOT:</strong> ${escapeHtml(terrainDesc)}</li>
+                  <li><strong>LKP:</strong> ${state.lkpStatus === 'jest_lkp' ? 'Wskazany rejon LKP lub DOT (0 pkt)' : 'Brak LKP oraz ścieżki odejścia (-5 pkt)'}</li>
+                  <li><strong>Osoba zaginiona:</strong> wiek ${escapeHtml(ageStr)}, płeć: ${escapeHtml(state.sex)}, czas od kontaktu: ${escapeHtml(evalData.chosenTile)} godz.</li>
+                  <li><strong>Choroby i zdarzenia:</strong> ${escapeHtml(formatFactorsPolish(state.factors))}</li>
+                  ${state.caseRef ? `<li><strong>Nr sprawy / rejon:</strong> ${escapeHtml(state.caseRef)}</li>` : ''}
+                  ${state.dispatcherNote ? `<li><strong>Uwagi dyspozytora:</strong> ${escapeHtml(state.dispatcherNote)}</li>` : ''}
+                </ul>
+              </div>
+            `;
+          }
+
+          if (lpbTacticsContainer) {
+            lpbTacticsContainer.innerHTML = `
+              <div class="tactic-block">
+                <h4>Profil LPB: ${escapeHtml(tactics.profileName)}</h4>
+                <p>${escapeHtml(tactics.behavior)}</p>
+              </div>
+              <div class="tactic-block">
+                <h4>Priorytetowe strefy i sektory</h4>
+                <p>${escapeHtml(tactics.zones)}</p>
+              </div>
+              <div class="tactic-block" style="margin-bottom:0;">
+                <h4>Sugerowane zasoby i działania taktyczne</h4>
+                <ul>
+                  ${tactics.resources.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+                </ul>
+              </div>
+            `;
+          }
+
+          renderChecklist();
+
+          if (dispatchTemplateBox) {
+            dispatchTemplateBox.textContent = buildDispatchTemplate(state, evalData, tactics);
+          }
+
+          if (logCounterTab) {
+            logCounterTab.textContent = String(logs.length);
+          }
+
+          renderLogList();
+        }
+
+        function recordAction(actionName) {
+          const evalData = evaluateAssessment(state);
+          const tactics = getLpbTactics(state, evalData);
+          const terrainShort = {
+            las_otwarty: 'Teren otwarty / las (+4)',
+            sciezka_do_lasu: 'Miasto -> DOT w las (+2)',
+            tylko_miasto: 'Tylko miasto (0)'
+          }[state.terrain] || state.terrain;
+
+          const entry = {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            timestamp: new Date().toLocaleString('pl-PL'),
+            action: actionName,
+            score: evalData.score,
+            terrain: terrainShort,
+            lkpStatus: state.lkpStatus === 'jest_lkp' ? 'Jest LKP/DOT' : 'Brak LKP (-5)',
+            age: evalData.validAge !== null ? formatAgeYearsLabel(evalData.validAge) : 'nie podano',
+            sex: state.sex,
+            timeTile: evalData.chosenTile,
+            factors: Array.isArray(state.factors) ? state.factors.slice() : [],
+            lpbProfile: tactics.profileName,
+            caseRef: (state.caseRef || '').trim(),
+            note: (state.dispatcherNote || '').trim()
+          };
+
+          logs.unshift(entry);
+          saveLogs(logs);
+          renderAll();
+
+          const msg = `Zapisano decyzję "${actionName}" (SARi: ${evalData.score} pkt) w dzienniku o ${entry.timestamp}.`;
+          [actionFeedback, cardActionFeedback].forEach((box) => {
+            if (box) {
+              box.textContent = msg;
+              box.classList.add('is-visible');
+            }
+          });
+        }
+
+        function renderLogList() {
+          if (!logListContainer) return;
+          const filter = state.logFilter || 'ALL';
+          const filtered = filter === 'ALL' ? logs : logs.filter((item) => item.action === filter);
+
+          logFilterButtons.forEach((btn) => {
+            const isMatch = btn.getAttribute('data-filter') === filter;
+            btn.className = isMatch ? 'btn-primary-sm' : 'btn-neutral';
+          });
+
+          if (filtered.length === 0) {
+            logListContainer.innerHTML = '<div class="empty-state">Brak wpisów w dzienniku dla wybranego filtra.</div>';
+            return;
+          }
+
+          logListContainer.innerHTML = filtered.map((item) => {
+            const act = escapeHtml(item.action || 'DEC');
+            const factorStr = formatFactorsPolish(item.factors);
+            return `
+              <article class="log-entry">
+                <div class="log-entry-top">
+                  <div>
+                    <span class="log-action-badge act-${act}">${act}</span>
+                    <strong style="margin-left: 8px;">SARi: ${escapeHtml(String(item.score ?? 0))} pkt</strong>
+                  </div>
+                  <span class="log-meta" style="margin-top:0;">${escapeHtml(item.timestamp || '')}</span>
+                </div>
+                <div class="log-meta">
+                  <strong>Teren:</strong> ${escapeHtml(item.terrain || '')} |
+                  <strong>LKP/DOT:</strong> ${escapeHtml(item.lkpStatus || '')} |
+                  <strong>Wiek:</strong> ${escapeHtml(String(item.age))} |
+                  <strong>Płeć:</strong> ${escapeHtml(item.sex || 'Nie podano / Inna')} |
+                  <strong>Czas od kontaktu:</strong> ${escapeHtml(String(item.timeTile || '-'))}h
+                </div>
+                <div class="log-meta">
+                  <strong>Czynniki:</strong> ${escapeHtml(factorStr)} |
+                  <strong>Profil LPB:</strong> ${escapeHtml(item.lpbProfile || '')}
+                  ${item.caseRef ? ` | <strong>Sprawa:</strong> ${escapeHtml(item.caseRef)}` : ''}
+                </div>
+                ${item.note ? `<div class="log-meta"><strong>Uwaga:</strong> ${escapeHtml(item.note)}</div>` : ''}
+                <div style="margin-top: 8px;">
+                  <button type="button" class="btn-neutral btn-delete-entry" data-id="${escapeHtml(item.id)}" style="min-height:36px; padding: 5px 10px; font-size: 0.78rem;">Usuń wpis</button>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          logListContainer.querySelectorAll('.btn-delete-entry').forEach((btn) => {
+            btn.addEventListener('click', function () {
+              const id = this.getAttribute('data-id');
+              logs = logs.filter((entry) => entry.id !== id);
+              saveLogs(logs);
+              renderAll();
+            });
+          });
+        }
+
+        // Podpięcie Kroku 1 (Teren i LKP/DOT)
+        document.querySelectorAll('#terrainOptions input[type="radio"]').forEach((radio) => {
+          radio.addEventListener('change', function () {
+            if (this.checked) {
+              state.terrain = this.value;
+              saveState(state);
+              syncInputsFromState();
+              renderAll();
+            }
+          });
         });
+
+        document.querySelectorAll('#lkpOptions input[type="radio"]').forEach((radio) => {
+          radio.addEventListener('change', function () {
+            if (this.checked) {
+              state.lkpStatus = this.value;
+              saveState(state);
+              syncInputsFromState();
+              renderAll();
+            }
+          });
+        });
+
+        // Podpięcie Kroku 2 (Wiek 1-120, Płeć, Sztywne kafelki czasu, Czynniki, Profil LPB, Uwagi)
+        if (ageSelect) {
+          ageSelect.addEventListener('change', function () {
+            state.age = this.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        if (sexSelect) {
+          sexSelect.addEventListener('change', function () {
+            state.sex = this.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        timeTileButtons.forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const tile = this.getAttribute('data-time');
+            if (tile && TIME_TILES.includes(tile)) {
+              state.timeTile = tile;
+              saveState(state);
+              syncInputsFromState();
+              renderAll();
+            }
+          });
+        });
+
+        document.querySelectorAll('#riskFactorsList input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener('change', function () {
+            const val = this.value;
+            if (this.checked && !state.factors.includes(val)) {
+              state.factors.push(val);
+            } else if (!this.checked) {
+              state.factors = state.factors.filter((f) => f !== val);
+            }
+            saveState(state);
+            syncInputsFromState();
+            renderAll();
+          });
+        });
+
+        if (lpbProfileSelect) {
+          lpbProfileSelect.addEventListener('change', function () {
+            state.lpbProfile = this.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        if (caseRefInput) {
+          caseRefInput.addEventListener('input', function () {
+            state.caseRef = this.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        if (dispatcherNoteInput) {
+          dispatcherNoteInput.addEventListener('input', function () {
+            state.dispatcherNote = this.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        // Przyciski decyzji dyspozytora
+        document.querySelectorAll('.btn-action[data-action]').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const act = this.getAttribute('data-action');
+            if (act) recordAction(act);
+          });
+        });
+
+        if (btnResetForm) {
+          btnResetForm.addEventListener('click', function () {
+            const keepTab = state.activeTab || 'tab-ocena';
+            state = Object.assign({}, DEFAULT_STATE, { activeTab: keepTab, checklistDone: {} });
+            saveState(state);
+            syncInputsFromState();
+            renderAll();
+            [actionFeedback, cardActionFeedback].forEach((box) => {
+              if (box) box.classList.remove('is-visible');
+            });
+          });
+        }
+
+        if (btnCopyTemplate) {
+          btnCopyTemplate.addEventListener('click', function () {
+            const text = dispatchTemplateBox ? dispatchTemplateBox.textContent : '';
+            if (!text) return;
+
+            function showCopyStatus(msg) {
+              if (copyFeedback) {
+                copyFeedback.textContent = msg;
+                copyFeedback.classList.add('is-visible');
+              }
+            }
+
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.focus();
+              ta.select();
+              const copied = document.execCommand('copy');
+              document.body.removeChild(ta);
+              if (copied) {
+                showCopyStatus('Skopiowano komunikat do schowka.');
+                return;
+              }
+            } catch (err) {
+              // Fallback poniżej
+            }
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              navigator.clipboard.writeText(text).then(
+                () => showCopyStatus('Skopiowano komunikat do schowka.'),
+                () => showCopyStatus('Zaznacz treść komunikatu powyżej, aby skopiować.')
+              );
+            } else {
+              showCopyStatus('Zaznacz treść komunikatu powyżej, aby skopiować.');
+            }
+          });
+        }
+
+        if (btnGoToLog) {
+          btnGoToLog.addEventListener('click', function () {
+            setActiveTab('tab-dziennik');
+          });
+        }
+
+        // Dziennik — filtry i eksport
+        logFilterButtons.forEach((btn) => {
+          btn.addEventListener('click', function () {
+            state.logFilter = this.getAttribute('data-filter') || 'ALL';
+            saveState(state);
+            renderLogList();
+          });
+        });
+
+        if (btnExportTxt) {
+          btnExportTxt.addEventListener('click', function () {
+            const lines = logs.map((e, i) =>
+              `#${i + 1} | ${e.timestamp} | DECYZJA: ${e.action} (SARi: ${e.score} pkt) | Teren: ${e.terrain} | LKP: ${e.lkpStatus} | Wiek: ${e.age} | Płeć: ${e.sex} | Czas: ${e.timeTile || '-'}h | LPB: ${e.lpbProfile} | Uwagi: ${e.note || '-'}`
+            );
+            triggerFileDownload('sar-index-ooc-dziennik.txt', lines.join('\n') || 'Brak wpisów.', 'text/plain;charset=utf-8');
+          });
+        }
+
+        if (btnExportJson) {
+          btnExportJson.addEventListener('click', function () {
+            triggerFileDownload('sar-index-ooc-dziennik.json', JSON.stringify(logs, null, 2), 'application/json');
+          });
+        }
+
+        if (btnClearLog) {
+          btnClearLog.addEventListener('click', function () {
+            logs = [];
+            saveLogs(logs);
+            renderAll();
+          });
+        }
+
+        // PWA — podglądy i pobieranie plików
+        const manifestJsonStr = JSON.stringify(createManifestObject(), null, 2);
+        const swCodeStr = createServiceWorkerScript();
+        if (manifestPreview) manifestPreview.textContent = manifestJsonStr;
+        if (swPreview) swPreview.textContent = swCodeStr;
+
+        if (btnDownloadManifest) {
+          btnDownloadManifest.addEventListener('click', function () {
+            triggerFileDownload('manifest.json', manifestJsonStr, 'application/manifest+json');
+          });
+        }
+
+        if (btnDownloadSw) {
+          btnDownloadSw.addEventListener('click', function () {
+            triggerFileDownload('sw.js', swCodeStr, 'application/javascript');
+          });
+        }
+
+        window.addEventListener('online', updateNetworkBadge);
+        window.addEventListener('offline', updateNetworkBadge);
+
+        applyTheme(getInitialTheme());
+        updateNetworkBadge();
+        syncInputsFromState();
+        setActiveTab(state.activeTab || 'tab-ocena');
+        renderAll();
+        registerOfflineServiceWorker(swStatusText);
       });
-
-      /* ======================================================================
-         MOTYW, STATUS SIECI I PLIKI PWA
-         ====================================================================== */
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
-      }
-
-      el.themeToggle.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
-      });
-
-      try {
-        const saved = localStorage.getItem(THEME_KEY);
-        if (saved === 'light' || saved === 'dark') applyTheme(saved);
-      } catch (e) {}
-
-      function updateNetStatus() {
-        const on = navigator.onLine;
-        el.netBadge.className = 'net-badge ' + (on ? 'online' : 'offline');
-        el.netText.textContent = on ? 'Online' : 'Offline';
-      }
-      window.addEventListener('online', updateNetStatus);
-      window.addEventListener('offline', updateNetStatus);
-      updateNetStatus();
-
-      el.dlManifestBtn.addEventListener('click', () => {
-        const manifest = {
-          name: 'SAR-Index OOC — Asystent Dyspozytora (LPB)',
-          short_name: 'SAR-Index LPB',
-          start_url: './index.html',
-          display: 'standalone',
-          background_color: '#090e1a',
-          theme_color: '#0b1120',
-          lang: 'pl'
-        };
-        downloadFile('manifest.json', JSON.stringify(manifest, null, 2), 'application/json');
-        showToast('Pobrano manifest.json');
-      });
-
-      el.dlSwBtn.addEventListener('click', () => {
-        const sw = `const CACHE = 'sar-index-lpb-v2';
-const FILES = ['./', './index.html', './manifest.json'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
-self.addEventListener('fetch', e => {
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
-});`;
-        downloadFile('sw.js', sw, 'application/javascript');
-        showToast('Pobrano sw.js');
-      });
-
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-
-      // Inicjalizacja
-      renderLpbCards();
-      renderDecision();
-      renderLogs();
     })();
   </script>
 </body>
