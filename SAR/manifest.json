@@ -1,0 +1,9 @@
+{
+  "name": "SAR-Index OOC — Asystent Dyspozytora (LPB)",
+  "short_name": "SAR-Index LPB",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090e1a",
+  "theme_color": "#0b1120",
+  "lang": "pl"
+}
