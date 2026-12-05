@@ -1,10 +1,12 @@
 {
-  "name": "SAR-Index OOC – Asystent Dyspozytora (LPB)",
-  "short_name": "SAR-Index LPB",
-  "start_url": "./index.html",
+  "name": "SAR-Index OOC — Asystent Dyspozytora (LPB)",
+  "short_name": "SARi OOC",
+  "description": "Aplikacja wspierająca decyzje dyspozytora OOC w poszukiwaniach osób zaginionych (skala SARi, LPB, tryb offline).",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#090e1a",
-  "theme_color": "#0b1120",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
   "lang": "pl",
   "icons": [
     {
