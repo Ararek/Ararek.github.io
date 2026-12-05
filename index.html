@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl" data-theme="dark">
 <head>
-  
   <meta charset="UTF-8">
   <link rel="manifest" href="./manifest.json">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -503,6 +502,266 @@
     .lpb-hint {
       font-size: 0.75rem;
       color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       KROK 2 NOWY: PODSTAWOWE DANE OSOBY ZAGINIONEJ I PRIORYTETY LPB
+       ========================================================================== */
+    .basic-data-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .basic-data-grid.two-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .num-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .gender-pills, .time-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .time-presets {
+      grid-template-columns: repeat(2, 1fr);
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .time-presets {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pill-btn {
+      padding: 9px 8px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      min-height: 40px;
+    }
+
+    .pill-btn.active {
+      background: var(--chief-soft);
+      border-color: var(--chief-border);
+      color: var(--chief-text);
+    }
+
+    .pill-btn.priority-top.active {
+      background: var(--alarm-soft);
+      border-color: var(--alarm-border);
+      color: var(--alarm-text);
+    }
+
+    .exact-time-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .exact-time-row label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .exact-time-row input {
+      width: 92px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .events-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .event-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .event-tile.active {
+      background: var(--chief-soft);
+      border-color: var(--chief-border);
+    }
+
+    .event-tile.high-prio.active {
+      background: var(--alarm-soft);
+      border-color: var(--alarm-border);
+    }
+
+    .event-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: transparent;
+      background: var(--bg-surface);
+    }
+
+    .event-tile.active .event-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .event-tile.high-prio.active .event-box {
+      background: var(--alarm-bg);
+      border-color: var(--alarm-bg);
+      color: #fff;
+    }
+
+    .event-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event-title-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .event-pts {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .event-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .live-summary-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .live-summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .lpb-auto-badge {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--chief-text);
+      background: var(--chief-soft);
+      border: 1px solid var(--chief-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .prio-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .prio-list li {
+      margin-bottom: 3px;
+    }
+
+    .subject-snapshot {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+    }
+
+    .subject-snapshot strong {
+      color: var(--text-primary);
     }
 
     /* ==========================================================================
@@ -1040,152 +1299,152 @@
       box-shadow: var(--shadow-lg);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 100;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 90;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      max-width: 390px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .modal-box h3 { margin: 0 0 8px; font-size: 1.02rem; }
-    .modal-box p { margin: 0 0 18px; font-size: 0.86rem; color: var(--text-secondary); }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
-  </style>
-</head>
-<body>
-
-  <!-- NAGŁÓWEK -->
-  <header class="app-header">
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <h1>SAR-Index OOC (LPB)</h1>
-          <div class="brand-sub">
-            <span>Asystent Dyspozytora</span>
-            <span id="net-badge" class="net-badge online">
-              <span class="net-dot"></span>
-              <span id="net-text">Online</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <button type="button" id="theme-toggle" class="btn-icon" title="Zmień motyw" aria-label="Zmień motyw">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-        <button type="button" id="reset-btn" class="btn-icon btn-reset">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-          </svg>
-          <span>Nowe</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- NAWIGACJA DESKTOP -->
-    <nav class="desktop-tabs" role="tablist">
-      <button type="button" class="d-tab-btn active" data-tab="assess">1. Ocena zgłoszenia</button>
-      <button type="button" class="d-tab-btn" data-tab="decision">2. Karta Decyzji i LPB</button>
-      <button type="button" class="d-tab-btn" data-tab="log">3. Dziennik <span class="tab-badge log-count-sync">0</span></button>
-      <button type="button" class="d-tab-btn" data-tab="pwa">4. Offline / PWA</button>
-    </nav>
-  </header>
-
-  <main class="container">
-
-    <!-- ========================================================================
-         ZAKŁADKA 1: OCENA ZGŁOSZENIA (4 KROKI)
-         ======================================================================== -->
-    <section id="panel-assess" class="tab-panel active">
-
-      <!-- KROK 1: FILTR TERENOWY -->
-      <div class="card">
-        <div class="card-header">
-          <span class="step-tag tag-terrain">Krok 1 • Filtr Terenowy (Twarda Bramka)</span>
-          <h2 class="card-title">Obszar poszukiwań i ścieżka odejścia (DOT)</h2>
-          <p class="card-desc">Jednostka OOC działa wyłącznie w terenach otwartych/lasach lub przy potwierdzonym kierunku odejścia (DOT) z miasta w teren otwarty.</p>
-        </div>
-
-        <div class="terrain-grid" id="terrain-grid">
-          <button type="button" class="terrain-tile selected-ok" data-terrain="open">
-            <span class="t-title">Teren otwarty / las / trudno dostępny</span>
-            <span class="t-sub">IPP/LKP bezpośrednio w lesie, na polach, bagnach, w górach lub przy akwenie. Kwalifikuje się.</span>
-          </button>
-
-          <button type="button" class="terrain-tile" data-terrain="city_dot">
-            <span class="t-title">Miasto ze ścieżką odejścia (DOT) w las/teren</span>
-            <span class="t-sub">Monitoring, świadek lub pies potwierdza kierunek odejścia w stronę terenów otwartych. Kwalifikuje się.</span>
-          </button>
-
-          <button type="button" class="terrain-tile" data-terrain="city_only">
-            <span class="t-title">Wyłącznie teren miejski / zabudowany</span>
-            <span class="t-sub">Brak ścieżki odejścia w teren otwarty. Natychmiastowe odrzucenie (działania Policji).</span>
-          </button>
-
-          <button type="button" class="terrain-tile" data-terrain="unknown">
-            <span class="t-title">Brak danych o terenie / nieustalone LKP</span>
-            <span class="t-sub">Brak punktu zaczepienia. Wymagany kontakt z Naczelnikiem lub dopytanie Policji.</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- KROK 2: PROFIL LPB -->
+      <!-- KROK 2: PODSTAWOWE DANE I PROFIL LPB -->
       <div class="card" id="step-2-card">
         <div class="card-header">
-          <span class="step-tag tag-lpb">Krok 2 • Lost Person Behavior (R. Koester)</span>
-          <h2 class="card-title">Profil osoby zaginionej</h2>
-          <p class="card-desc">Wybierz profil — automatycznie dobierze wagę punktową oraz podpowiedzi taktyczne LPB w Karcie Decyzji.</p>
+          <span class="step-tag tag-lpb">Krok 2 • Podstawowe dane i Lost Person Behavior</span>
+          <h2 class="card-title">Dane osoby zaginionej i hierarchia priorytetów LPB</h2>
+          <p class="card-desc">Priorytety: 1) czas &lt; 3h, 2) wiek &lt; 18 lat, 3) próby/listy samobójcze/depresja, 4) neurodegeneracja.</p>
         </div>
 
         <div id="step-2-notice" class="override-notice">
           Filtr terenowy (Krok 1) rozstrzygnął już zgłoszenie — zmień obszar w Kroku 1, aby oceniać dalej.
         </div>
 
-        <div class="lpb-grid" id="lpb-grid"></div>
+        <div id="step-2-content">
+          <div class="basic-data-grid two-cols">
+            <!-- Wiek do wpisania -->
+            <div class="form-box">
+              <label for="input-age" class="form-label">1. Wiek osoby zaginionej (lata)</label>
+              <input type="number" id="input-age" class="num-input" min="0" max="110" placeholder="np. 8, 16, 42, 78">
+              <div id="age-hint" class="lpb-hint" style="margin-top:6px;">Wpisz wiek (0–110), aby uwzględnić priorytet &lt;18 lat i zachowanie LPB.</div>
+            </div>
+
+            <!-- Płeć -->
+            <div class="form-box">
+              <div class="form-label">2. Płeć</div>
+              <div class="gender-pills" id="gender-pills">
+                <button type="button" class="pill-btn" data-gender="Kobieta">Kobieta</button>
+                <button type="button" class="pill-btn" data-gender="Mężczyzna">Mężczyzna</button>
+                <button type="button" class="pill-btn active" data-gender="Nieokreślona">Nieokreślona</button>
+              </div>
+              <div class="lpb-hint" style="margin-top:6px;">Informacja trafia do karty decyzji, raportu LPB i komunikatu SMS.</div>
+            </div>
+          </div>
+
+          <!-- Czas od ostatniego kontaktu -->
+          <div class="form-box" style="margin-bottom:14px;">
+            <div class="form-label">3. Czas od ostatniego kontaktu z osobą zaginioną (Priorytet nr 1: &lt; 3h)</div>
+            <div class="time-presets" id="time-presets">
+              <button type="button" class="pill-btn priority-top active" data-time="under_3h" data-pts="7" data-label="Poniżej 3 godzin (< 3h)">
+                &lt; 3 godz. (PRIORYTET +7)
+              </button>
+              <button type="button" class="pill-btn" data-time="3_to_6h" data-pts="4" data-label="3–6 godzin">
+                3–6 godz. (+4)
+              </button>
+              <button type="button" class="pill-btn" data-time="6_to_24h" data-pts="2" data-label="6–24 godziny">
+                6–24 godz. (+2)
+              </button>
+              <button type="button" class="pill-btn" data-time="over_24h" data-pts="1" data-label="Powyżej 24 godzin">
+                &gt; 24 godz. (+1)
+              </button>
+            </div>
+            <div class="exact-time-row">
+              <label for="input-exact-hours">Lub wpisz dokładny czas (godz.):</label>
+              <input type="number" id="input-exact-hours" min="0" max="240" step="0.5" placeholder="np. 1.5">
+              <span id="time-status-hint" class="lpb-hint">Aktywny najwyższy priorytet czasowy (&lt; 3h).</span>
+            </div>
+          </div>
+
+          <!-- Choroby i zdarzenia -->
+          <div class="form-label" style="margin-bottom:6px;">4. Choroby i zdarzenia (wielokrotny wybór)</div>
+          <div class="events-grid" id="events-grid">
+            <button type="button" class="event-tile high-prio" data-event="suicide_note_attempt" data-pts="6" data-prio="3"
+              data-label="List samobójczy / groźba lub próba samobójcza">
+              <span class="event-box">✓</span>
+              <div class="event-meta">
+                <div class="event-title-line">
+                  <span>List samobójczy / groźba lub próba samobójcza</span>
+                  <span class="event-pts">+6 pkt</span>
+                </div>
+                <div class="event-sub">Priorytet 3 • Krytyczne ryzyko życia, możliwa ucieczka/ukrywanie</div>
+              </div>
+            </button>
+
+            <button type="button" class="event-tile high-prio" data-event="depression" data-pts="4" data-prio="3"
+              data-label="Depresja / kryzys psychiczny">
+              <span class="event-box">✓</span>
+              <div class="event-meta">
+                <div class="event-title-line">
+                  <span>Depresja / kryzys psychiczny</span>
+                  <span class="event-pts">+4 pkt</span>
+                </div>
+                <div class="event-sub">Priorytet 3 • Ryzyko zachowań autoagresywnych i wycofania</div>
+              </div>
+            </button>
+
+            <button type="button" class="event-tile" data-event="neurodegeneration" data-pts="5" data-prio="4"
+              data-label="Neurodegeneracja (demencja / choroba Alzheimera)">
+              <span class="event-box">✓</span>
+              <div class="event-meta">
+                <div class="event-title-line">
+                  <span>Neurodegeneracja (demencja / Alzheimer)</span>
+                  <span class="event-pts">+5 pkt</span>
+                </div>
+                <div class="event-sub">Priorytet 4 • Linia najmniejszego oporu, brak reakcji na wołanie</div>
+              </div>
+            </button>
+
+            <button type="button" class="event-tile" data-event="autism" data-pts="5" data-prio="2"
+              data-label="Spektrum autyzmu / niepełnosprawność intelektualna">
+              <span class="event-box">✓</span>
+              <div class="event-meta">
+                <div class="event-title-line">
+                  <span>Autyzm / niepełnosprawność intelektualna</span>
+                  <span class="event-pts">+5 pkt</span>
+                </div>
+                <div class="event-sub">Pociąg do wody/torów, wrażliwość na hałas i światło</div>
+              </div>
+            </button>
+
+            <button type="button" class="event-tile" data-event="chronic_illness" data-pts="3" data-prio="5"
+              data-label="Choroby przewlekłe / brak leków (cukrzyca, serce, padaczka)">
+              <span class="event-box">✓</span>
+              <div class="event-meta">
+                <div class="event-title-line">
+                  <span>Choroby przewlekłe / brak leków</span>
+                  <span class="event-pts">+3 pkt</span>
+                </div>
+                <div class="event-sub">Cukrzyca, serce, padaczka, urazy — szybkie pogorszenie stanu</div>
+              </div>
+            </button>
+
+            <button type="button" class="event-tile" data-event="outdoor_exp" data-pts="1" data-prio="6"
+              data-label="Grzybiarz / turysta / biegacz w terenie">
+              <span class="event-box">✓</span>
+              <div class="event-meta">
+                <div class="event-title-line">
+                  <span>Grzybiarz / turysta / biegacz</span>
+                  <span class="event-pts">+1 pkt</span>
+                </div>
+                <div class="event-sub">Zejście ze szlaku, linie prowadzące, ryzyko urazu kończyn</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Podsumowanie na żywo w kroku 2 -->
+          <div class="live-summary-box" id="live-lpb-summary">
+            <div class="live-summary-top">
+              <span class="lpb-auto-badge" id="live-lpb-category">Kategoria LPB: —</span>
+              <span class="lpb-pts" id="live-lpb-pts">+0 pkt</span>
+            </div>
+            <div class="lpb-hint" id="live-lpb-behavior-short"></div>
+            <ol class="prio-list" id="live-prio-list"></ol>
+          </div>
+
+          <!-- Ukryty kontener zachowany dla kompatybilności klas/logiki przygaszania -->
+          <div id="lpb-grid" style="display:none;"></div>
+        </div>
       </div>
 
       <!-- KROK 3: CZERWONE FLAGI -->
@@ -1229,7 +1488,7 @@
         <div class="card-header">
           <span class="step-tag tag-ops">Krok 4 • Czynniki Operacyjne</span>
           <h2 class="card-title">Skala punktowa pilności</h2>
-          <p class="card-desc">Progi (Profil LPB + Krok 4): ≥11 pkt Alarmowanie • 6–10 pkt Stan Gotowości • 2–5 pkt Naczelnik • 0–1 pkt Odrzucenie.</p>
+          <p class="card-desc">Progi (Krok 2 + Krok 4): ≥13 pkt Alarmowanie • 7–12 pkt Stan Gotowości • 3–6 pkt Naczelnik • ≤2 pkt Odrzucenie.</p>
         </div>
 
         <div id="step-4-notice" class="override-notice">
@@ -1237,25 +1496,6 @@
         </div>
 
         <div id="ops-container">
-          <!-- Czas od LKP -->
-          <div class="score-group" data-cat="time">
-            <div class="score-label">Czas od zaginięcia (LKP)</div>
-            <div class="score-options cols-4">
-              <button type="button" class="opt-btn selected" data-pts="3" data-label="< 2h (Złota godzina / świeży ślad K9)">
-                <span>&lt; 2h (Złota godzina / K9)</span><span class="opt-pts">+3</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="4" data-label="2–6h">
-                <span>2–6 godzin</span><span class="opt-pts">+4</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="2" data-label="6–24h">
-                <span>6–24 godziny</span><span class="opt-pts">+2</span>
-              </button>
-              <button type="button" class="opt-btn" data-pts="1" data-label="> 24h">
-                <span>Powyżej 24h</span><span class="opt-pts">+1</span>
-              </button>
-            </div>
-          </div>
-
           <!-- Pora dnia -->
           <div class="score-group" data-cat="light">
             <div class="score-label">Pora dnia / światło</div>
@@ -1332,6 +1572,9 @@
         </div>
 
         <div class="decision-body">
+          <!-- ZESTAWIENIE DANYCH Z KROKU 2 I AKTYWNYCH PRIORYTETÓW -->
+          <div id="subject-snapshot" class="subject-snapshot"></div>
+
           <!-- PANEL TAKTYCZNY LPB -->
           <div id="lpb-tactical-panel" class="lpb-panel">
             <div class="lpb-panel-title">
@@ -1532,64 +1775,64 @@
           pts: 6,
           hint: 'Linia najmniejszego oporu, nie woła o pomoc, gęstwina/rowy',
           behavior: 'Idzie przed siebie po linii najmniejszego oporu (drogi, dukty). NIE woła o pomoc i często nie reaguje na nawoływanie. Zatrzymuje się dopiero na przeszkodzie terenowej lub w gęstych zaroślach.',
-          zones: 'Pobocza dróg i duktów (pas 20–50 m od drogi), rowy, gęste krzaki, zakrzaczenia przy płotach i ciekach wodnych. Najwyższe ryzyko w promieniu 500 m – 2 km od IPP.',
-          resources: 'Natychmiastowe szybkie trójki wzdłuż dróg/ścieżek + pasy przybrzeżne, psy mantrail (kierunek odejścia) i psy terenowe do gęstwin, dron z termowizją.'
+      const LPB_PROFILES = {
+        child_young: {
+          id: 'child_young',
+          name: 'Dziecko w wieku do 12 lat (LPB: Child 1–12)',
+          hint: 'Mały promień przemieszczania, chowanie się, zagrożenie wodą',
+          behavior: 'Niewielki promień przemieszczania (często 100–500 m od IPP/DOT; starsze dzieci wzdłuż ścieżek i skrótów). Tendencja do chowania się w ciasnych miejscach, krzakach lub budynkach gospodarczych; możliwy brak reakcji na wołanie.',
+          zones: 'Najbliższe otoczenie IPP/DOT, zbiorniki wodne, rowy, studnie, gęste zarośla, ścieżki i skróty terenowe.',
+          resources: 'Natychmiastowe przeszukanie strefy bliskiej i akwenów, psy mantrail (od punktu wyjścia DOT) i psy terenowe, szybkie trójki na ścieżkach.'
         },
-        {
-          id: 'autism',
-          name: 'Spektrum autyzmu / niepełnosprawność int.',
-          pts: 6,
-          hint: 'Silne przyciąganie do wody/torów, może uciekać przed hałasem',
-          behavior: 'Silne przyciąganie do zbiorników wodnych, rzek, torów kolejowych, dróg i jaskrawych punktów. Może ignorować nawoływanie lub uciekać przed światłem latarek, syrenami i hałasem.',
-          zones: 'WSZYSTKIE pobliskie zbiorniki wodne, stawy, rzeki, rowy melioracyjne, tory kolejowe, drogi oraz ciasne kryjówki.',
-          resources: 'PRIORYTET: natychmiastowe sprawdzenie wody! Ciche przeszukanie (bez syren i krzyków), psy terenowe, drony z termowizją.'
+        youth: {
+          id: 'youth',
+          name: 'Osoba nieletnia 13–17 lat (LPB: Youth / Adolecent)',
+          hint: 'Szybsze tempo marszu, celowe unikanie lub kryzys emocjonalny',
+          behavior: 'Większy zasięg przemieszczania niż młodsze dzieci. Możliwe celowe unikanie służb, przemieszczanie się na przełaj lub wzdłuż linii prowadzących (drogi leśne, tory, cieki wodne).',
+          zones: 'Ścieżki leśne, opuszczone obiekty, punkty widokowe, cieki wodne, linie brzegowe i trasy wylotowe w teren otwarty.',
+          resources: 'Szybkie trójki na główne ciągi komunikacyjne, pies mantrail, dron z kamerą/termowizją, wywiad dot. znajomych i nastroju.'
         },
-        {
+        suicidal: {
           id: 'suicidal',
-          name: 'Kryzys suicydalny / depresja',
-          pts: 6,
-          hint: 'Blisko IPP/auta, krawędź lasu, punkty widokowe, unikanie',
-          behavior: 'Często znajduje się stosunkowo blisko IPP lub porzuconego pojazdu. Możliwe aktywne unikanie ratowników. Liczy się każda minuta — wysokie ryzyko bezpośredniej utraty życia.',
-          zones: 'Krawędź lasu, punkty widokowe, mosty, wiadukty, ustronne polany, opuszczone budynki, okolice porzuconego auta.',
-          resources: 'Szybkie zespoły na krawędź lasu i punkty charakterystyczne, dron z termowizją, pies mantrail, zespół z przygotowaniem do KPP/wsparcia kryzysowego.'
+          name: 'Ryzyko samobójcze / kryzys depresyjny (LPB: Despondent / Suicidal)',
+          hint: 'Wysokie ryzyko bezpośredniej utraty życia, bliskość IPP/auta, krawędź lasu',
+          behavior: 'Często przebywa stosunkowo blisko miejsca pozostawienia pojazdu lub punktu wejścia w teren. Możliwe aktywne unikanie ratowników i celowe wybieranie miejsc odludnych.',
+          zones: 'Krawędź lasu, polany, zagajniki, cieki wodne/akweny, mosty/wiadukty, ustronne miejsca w pobliżu IPP/DOT.',
+          resources: 'Natychmiastowe szybkie trójki na krawędź lasu i punkty charakterystyczne, dron z termowizją, pies mantrail, zespół z KPP.'
         },
-        {
-          id: 'psychosis',
-          name: 'Zaburzenia psychiczne / psychoza',
-          pts: 4,
-          hint: 'Nieprzewidywalna trasa, chowanie się, ostrożność zespołu',
-          behavior: 'Nieprzewidywalna trasa poruszania się, możliwe poczucie zagrożenia i celowe ukrywanie się przed służbami. Konieczna ostrożność zespołu przy nawiązywaniu kontaktu.',
-          zones: 'Opuszczone budynki, szałasy, gęste zarośla, tereny odizolowane, rzadziej uczęszczane dukty.',
-          resources: 'Zespoły piesze (min. 3 osoby dla bezpieczeństwa), psy terenowe, dron z termowizją; ścisła współpraca z Policją przy ujęciu/kontakcie.'
+        neurodegeneration: {
+          id: 'neurodegeneration',
+          name: 'Neurodegeneracja / demencja / Alzheimer (LPB: Dementia)',
+          hint: 'Linia najmniejszego oporu, brak reakcji na wołanie, rowy i gęstwina',
+          behavior: 'Porusza się po linii najmniejszego oporu (drogi, dukty, ścieżki). Zazwyczaj NIE woła o pomoc i nie odpowiada na nawoływanie; zatrzymuje się przy przeszkodzie lub w gęstych zaroślach.',
+          zones: 'Pobocza dróg i duktów (pas 20–50 m), rowy przydrożne i melioracyjne, gęste krzaki, zarośla przy płotach i ciekach wodnych.',
+          resources: 'Szybkie trójki wzdłuż dróg/ścieżek i rowów, pies mantrail (kierunek odejścia) oraz psy terenowe do gęstwin, dron z termowizją.'
         },
-        {
-          id: 'hiker',
-          name: 'Grzybiarz / spacerowicz / turysta / biegacz',
-          pts: 2,
-          hint: 'Dezorientacja, zboczenie ze szlaku, ruch w dół zbocza',
-          behavior: 'Dezorientacja w terenie, zboczenie ze szlaku, podążanie w dół zbocza lub wzdłuż linii prowadzących (cieki wodne, linie energetyczne, dukty). Możliwy uraz/złamanie unieruchamiające w terenie.',
-          zones: 'Linie prowadzące (potoki, drogi leśne, linie WN), dna dolin, skrzyżowania szlaków, strome zbocza i wiatrołomy.',
-          resources: 'Szybkie trójki na szlaki i linie prowadzące, zespoły z noszami/KPP (ryzyko urazu), dron z kamerą/termowizją, psy terenowe.'
+        autism: {
+          id: 'autism',
+          name: 'Spektrum autyzmu / niepełnosprawność int. (LPB: Autism)',
+          hint: 'Silne przyciąganie do wody/torów, wrażliwość na hałas i światła',
+          behavior: 'Silne przyciąganie do wody, rowów, torów i jaskrawych obiektów. Może uciekać przed hałasem, syrenami lub ostrym światłem latarek albo ukrywać się w ciasnych przestrzeniach.',
+          zones: 'Wszelkie zbiorniki wodne, stawy, rzeki, rowy, tory, gęste zarośla oraz zaciszne zakamarki w pobliżu trasy.',
+          resources: 'Priorytetowe sprawdzenie wody, ciche przeszukanie bez nadmiernego hałasu/syren, psy terenowe i mantrail, dron z termowizją.'
         },
-        {
-          id: 'intoxicated',
-          name: 'Osoba pod wpływem alkoholu / substancji',
-          pts: 4,
-          hint: 'Upadek przy drodze/rowie, ekstremalne ryzyko hipotermii',
-          behavior: 'Upadek i zaśnięcie w bliskim sąsiedztwie drogi, rowu lub ścieżki powrotnej. Bardzo wysokie ryzyko szybkiej hipotermii nawet przy umiarkowanym chłodzie.',
-          zones: 'Rowy przydrożne, pobocza dróg i skrótów powrotnych do domu, zarośla przy ścieżkach, ławki i wiaty.',
-          resources: 'Szybkie sprawdzenie tras powrotnych i rowów (pas 30–50 m od drogi), termowizja, psy terenowe, pakiety grzewcze / KPP.'
+        outdoor: {
+          id: 'outdoor',
+          name: 'Użytkownik terenu otwartego / lasu (LPB: Hiker / Hunter / Forager)',
+          hint: 'Zejście ze szlaku, linie prowadzące, ryzyko urazu w terenie',
+          behavior: 'Dezorientacja po zejściu ze ścieżki/szlaku, ruch w dół zbocza lub wzdłuż linii prowadzących (cieki wodne, linie energetyczne, dukty). Możliwy uraz kończyn utrudniający marsz.',
+          zones: 'Linie prowadzące (strumienie, dukty, linie WN), doliny, skrzyżowania szlaków, strome zbocza i wiatrołomy.',
+          resources: 'Szybkie trójki na szlaki i linie prowadzące, zespoły piesze z KPP/noszami, dron z termowizją, psy terenowe.'
         },
-        {
-          id: 'unknown',
-          name: 'Inny / profil nieznany',
-          pts: 1,
-          hint: 'Konieczny pilny wywiad o nawykach i celu podróży',
-          behavior: 'Brak jednoznacznego wzorca zachowania — konieczne szybkie zebranie wywiadu od rodziny i Policji o nawykach, ulubionych miejscach i celu wyjścia.',
-          zones: 'Główne drogi odejścia od IPP/DOT, pobliskie linie prowadzące oraz miejsca powiązane z osobą zaginioną.',
-          resources: 'Szybkie trójki na główne kierunki odejścia, pies mantrail na ślad od IPP, równoległy wywiad planisty.'
+        general: {
+          id: 'general',
+          name: 'Profil ogólny / niepełne dane LPB (LPB: General / Unspecified)',
+          hint: 'Wymaga szybkiego doprecyzowania wywiadu i kierunku DOT',
+          behavior: 'Brak jednoznacznych cech szczególnych — konieczne pilne uzupełnienie wywiadu o nawykach, stanie zdrowia oraz punkcie wejścia w teren.',
+          zones: 'Główne ścieżki i dukty od IPP/DOT, pobliskie cieki wodne i krawędzie kompleksów leśnych.',
+          resources: 'Szybkie trójki na główne kierunki odejścia, pies mantrail na ślad od DOT, równoległy wywiad.'
         }
-      ];
+      };
 
       /* ======================================================================
          CHECKLISTY DYSPOZYTORA
@@ -1630,10 +1873,15 @@
 
       const state = {
         terrain: 'open', // open | city_dot | city_only | unknown
-        profileId: 'dementia',
+        age: null,
+        gender: 'Nieokreślona',
+        timeCategory: 'under_3h', // under_3h | 3_to_6h | 6_to_24h | over_24h
+        timePts: 7,
+        timeLabel: 'Poniżej 3 godzin (< 3h)',
+        exactHours: null,
+        events: new Set(),
         redFlags: new Set(),
         ops: {
-          time: { pts: 3, label: '< 2h (Złota godzina / świeży ślad K9)' },
           light: { pts: 0, label: 'Dzień' },
           weather: { pts: 0, label: 'Dobre warunki' },
           comms: { pts: 3, label: 'Brak telefonu / wyłączony' },
@@ -1651,22 +1899,21 @@
          ====================================================================== */
       const el = {
         netBadge: document.getElementById('net-badge'),
-        netText: document.getElementById('net-text'),
-        themeToggle: document.getElementById('theme-toggle'),
-        resetBtn: document.getElementById('reset-btn'),
-
-        allTabBtns: document.querySelectorAll('[data-tab]'),
-        tabPanels: document.querySelectorAll('.tab-panel'),
-        logCountSyncs: document.querySelectorAll('.log-count-sync'),
-
-        terrainTiles: document.querySelectorAll('.terrain-tile'),
-        lpbGrid: document.getElementById('lpb-grid'),
-        flagsGrid: document.getElementById('flags-grid'),
-        flagTiles: document.querySelectorAll('.flag-tile'),
-        opsContainer: document.getElementById('ops-container'),
-        scoreGroups: document.querySelectorAll('.score-group'),
-
+        step2Content: document.getElementById('step-2-content'),
         step2Notice: document.getElementById('step-2-notice'),
+        inputAge: document.getElementById('input-age'),
+        ageHint: document.getElementById('age-hint'),
+        genderPills: document.querySelectorAll('#gender-pills .pill-btn'),
+        timePresets: document.querySelectorAll('#time-presets .pill-btn'),
+        inputExactHours: document.getElementById('input-exact-hours'),
+        timeStatusHint: document.getElementById('time-status-hint'),
+        eventTiles: document.querySelectorAll('#events-grid .event-tile'),
+        liveLpbCategory: document.getElementById('live-lpb-category'),
+        liveLpbPts: document.getElementById('live-lpb-pts'),
+        liveLpbBehaviorShort: document.getElementById('live-lpb-behavior-short'),
+        livePrioList: document.getElementById('live-prio-list'),
+        lpbGrid: document.getElementById('lpb-grid'),
+
         step3Notice: document.getElementById('step-3-notice'),
         step4Notice: document.getElementById('step-4-notice'),
 
@@ -1674,6 +1921,7 @@
         decisionKicker: document.getElementById('decision-kicker'),
         decisionTitle: document.getElementById('decision-title'),
         decisionReason: document.getElementById('decision-reason'),
+        subjectSnapshot: document.getElementById('subject-snapshot'),
 
         lpbTacticalPanel: document.getElementById('lpb-tactical-panel'),
         lpbPanelHeading: document.getElementById('lpb-panel-heading'),
@@ -1779,39 +2027,234 @@
       }
 
       function getSelectedProfile() {
-        return LPB_PROFILES.find((p) => p.id === state.profileId) || LPB_PROFILES[0];
+        return analyzeStep2().profile;
       }
 
       /* ======================================================================
-         RENDEROWANIE LISTY PROFILI LPB
+         ANALIZA KROKU 2: WIEK, PŁEĆ, CZAS <3H, CHOROBY/ZDARZENIA I HIERARCHIA PRIORYTETÓW
+         ====================================================================== */
+      function getEffectiveTimeData() {
+        if (state.exactHours !== null && !Number.isNaN(state.exactHours) && state.exactHours >= 0) {
+          const h = state.exactHours;
+          if (h < 3) {
+            return {
+              category: 'under_3h',
+              pts: 7,
+              isUnder3h: true,
+              label: `${h} godz. (< 3h — priorytet czasowy)`
+            };
+          }
+          if (h <= 6) {
+            return {
+              category: '3_to_6h',
+              pts: 4,
+              isUnder3h: false,
+              label: `${h} godz. (3–6h)`
+            };
+          }
+          if (h <= 24) {
+            return {
+              category: '6_to_24h',
+              pts: 2,
+              isUnder3h: false,
+              label: `${h} godz. (6–24h)`
+            };
+          }
+          return {
+            category: 'over_24h',
+            pts: 1,
+            isUnder3h: false,
+            label: `${h} godz. (> 24h)`
+          };
+        }
+
+        return {
+          category: state.timeCategory,
+          pts: state.timePts,
+          isUnder3h: state.timeCategory === 'under_3h',
+          label: state.timeLabel
+        };
+      }
+
+      function analyzeStep2() {
+        const timeInfo = getEffectiveTimeData();
+        const ageNum = (state.age !== null && !Number.isNaN(state.age) && state.age >= 0) ? state.age : null;
+        const isMinor = ageNum !== null && ageNum < 18;
+        const isYoungChild = ageNum !== null && ageNum <= 12;
+
+        const hasSuicide = state.events.has('suicide_note_attempt') || state.events.has('depression');
+        const hasSuicideNoteOrAttempt = state.events.has('suicide_note_attempt');
+        const hasNeuro = state.events.has('neurodegeneration');
+        const hasAutism = state.events.has('autism');
+        const hasChronic = state.events.has('chronic_illness');
+        const hasOutdoor = state.events.has('outdoor_exp');
+
+        // Punkty za wiek (Priorytet 2: wiek < 18 r.ż.)
+        let agePts = 0;
+        if (ageNum !== null) {
+          if (ageNum <= 6) agePts = 6;
+          else if (ageNum <= 12) agePts = 5;
+          else if (ageNum < 18) agePts = 5;
+          else if (ageNum >= 70) agePts = 2;
+        }
+
+        // Punkty za wybrane zdarzenia/choroby z uwzględnieniem hierarchii:
+        // 3) próby/listy samobójcze/depresja, 4) neurodegeneracja
+        let eventsPts = 0;
+        state.events.forEach((evKey) => {
+          const tile = document.querySelector(`#events-grid .event-tile[data-event="${evKey}"]`);
+          if (tile) eventsPts += parseInt(tile.dataset.pts, 10) || 0;
+        });
+
+        const totalStep2Pts = timeInfo.pts + agePts + eventsPts;
+
+        // Automatyczny wybór dominującego profilu LPB
+        let profile = LPB_PROFILES.general;
+        if (hasSuicideNoteOrAttempt) {
+          profile = LPB_PROFILES.suicidal;
+        } else if (isYoungChild) {
+          profile = LPB_PROFILES.child_young;
+        } else if (isMinor) {
+          profile = LPB_PROFILES.youth;
+        } else if (hasSuicide) {
+          profile = LPB_PROFILES.suicidal;
+        } else if (hasNeuro) {
+          profile = LPB_PROFILES.neurodegeneration;
+        } else if (hasAutism) {
+          profile = LPB_PROFILES.autism;
+        } else if (hasOutdoor) {
+          profile = LPB_PROFILES.outdoor;
+        }
+
+        // Lista aktywnych priorytetów posortowana ściśle według zadanej hierarchii:
+        // rank 1: czas < 3h
+        // rank 2: wiek < 18 r.ż.
+        // rank 3: próby/listy samobójcze/depresja
+        // rank 4: neurodegeneracja
+        // rank 5: pozostałe czynniki (autyzm, choroby przewlekłe, teren)
+        const priorities = [];
+        if (timeInfo.isUnder3h) {
+          priorities.push({
+            rank: 1,
+            label: `PRIORYTET 1 — Czas poniżej 3 godzin (${timeInfo.label})`,
+            weight: `+${timeInfo.pts} pkt`
+          });
+        }
+        if (isMinor) {
+          priorities.push({
+            rank: 2,
+            label: `PRIORYTET 2 — Wiek poniżej 18 r.ż. (wpisany wiek: ${ageNum} lat)`,
+            weight: `+${agePts} pkt`
+          });
+        }
+        if (hasSuicide) {
+          const detail = hasSuicideNoteOrAttempt
+            ? 'list samobójczy / groźba lub próba samobójcza'
+            : 'depresja / kryzys psychiczny';
+          priorities.push({
+            rank: 3,
+            label: `PRIORYTET 3 — Ryzyko samobójcze / depresja (${detail})`,
+            weight: `+${eventsPts} pkt`
+          });
+        }
+        if (hasNeuro) {
+          priorities.push({
+            rank: 4,
+            label: 'PRIORYTET 4 — Neurodegeneracja (demencja / choroba Alzheimera)',
+            weight: 'waga LPB'
+          });
+        }
+        if (hasAutism) {
+          priorities.push({
+            rank: 5,
+            label: 'Czynnik LPB — Spektrum autyzmu / niepełnosprawność intelektualna',
+            weight: 'waga LPB'
+          });
+        }
+        if (hasChronic) {
+          priorities.push({
+            rank: 5,
+            label: 'Czynnik medyczny — Choroby przewlekłe / brak pilnych leków',
+            weight: 'waga LPB'
+          });
+        }
+        if (hasOutdoor) {
+          priorities.push({
+            rank: 6,
+            label: 'Czynnik terenowy — Grzybiarz / turysta / biegacz w terenie',
+            weight: 'waga LPB'
+          });
+        }
+
+        priorities.sort((a, b) => a.rank - b.rank);
+
+        const selectedEventNames = Array.from(state.events).map((evKey) => {
+          const tile = document.querySelector(`#events-grid .event-tile[data-event="${evKey}"]`);
+          return tile ? tile.dataset.label : evKey;
+        });
+
+        return {
+          age: ageNum,
+          gender: state.gender,
+          timeInfo,
+          eventsPts,
+          totalStep2Pts,
+          profile,
+          priorities,
+          selectedEventNames
+        };
+      }
+
+      function renderStep2LiveSummary() {
+        const s2 = analyzeStep2();
+
+        // Podpowiedź wieku
+        if (s2.age === null) {
+          el.ageHint.textContent = 'Wpisz wiek (0–110), aby uwzględnić priorytet <18 lat i zachowanie LPB.';
+        } else if (s2.age < 18) {
+          el.ageHint.textContent = `Wiek ${s2.age} lat — AKTYWNY PRIORYTET NR 2 (osoba nieletnia < 18 r.ż.).`;
+        } else {
+          el.ageHint.textContent = `Wiek ${s2.age} lat — osoba pełnoletnia.`;
+        }
+
+        // Podpowiedź czasu
+        if (s2.timeInfo.isUnder3h) {
+          el.timeStatusHint.textContent = `PRIORYTET NR 1 (< 3h): ${s2.timeInfo.label}.`;
+        } else {
+          el.timeStatusHint.textContent = `Wybrany czas: ${s2.timeInfo.label}.`;
+        }
+
+        el.liveLpbCategory.textContent = `Kategoria LPB: ${s2.profile.name}`;
+        el.liveLpbPts.textContent = `+${s2.totalStep2Pts} pkt`;
+        el.liveLpbBehaviorShort.textContent = `LPB: ${s2.profile.hint}`;
+
+        el.livePrioList.innerHTML = '';
+        if (!s2.priorities.length) {
+          const li = document.createElement('li');
+          li.textContent = `Czas od kontaktu: ${s2.timeInfo.label} (+${s2.timeInfo.pts} pkt). Brak zaznaczonych zdarzeń/chorób z listy.`;
+          el.livePrioList.appendChild(li);
+        } else {
+          s2.priorities.forEach((p) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${escapeHtml(p.label)}</strong> (${escapeHtml(p.weight)})`;
+            el.livePrioList.appendChild(li);
+          });
+        }
+      }
+
+      /* ======================================================================
+         RENDEROWANIE LISTY PROFILI LPB (ZACHOWANE DLA KOMPATYBILNOŚCI)
          ====================================================================== */
       function renderLpbCards() {
-        el.lpbGrid.innerHTML = '';
-        LPB_PROFILES.forEach((p) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'lpb-card' + (p.id === state.profileId ? ' selected' : '');
-          btn.innerHTML = `
-            <div class="lpb-top">
-              <span class="lpb-name">${escapeHtml(p.name)}</span>
-              <span class="lpb-pts">+${p.pts} pkt</span>
-            </div>
-            <div class="lpb-hint">${escapeHtml(p.hint)}</div>
-          `;
-          btn.addEventListener('click', () => {
-            state.profileId = p.id;
-            renderLpbCards();
-            renderDecision();
-          });
-          el.lpbGrid.appendChild(btn);
-        });
+        renderStep2LiveSummary();
       }
 
       /* ======================================================================
          ALGORYTM DECYZYJNY (4 KROKI + LPB)
          ====================================================================== */
       function evaluateDecision() {
-        const profile = getSelectedProfile();
+        const s2 = analyzeStep2();
+        const profile = s2.profile;
 
         // KROK 1: Filtr Terenowy
         if (state.terrain === 'city_only') {
@@ -1866,17 +2309,18 @@
 
         // KROK 2 + KROK 4: Skala punktowa
         const opsPts = Object.values(state.ops).reduce((sum, item) => sum + item.pts, 0);
-        const totalPts = profile.pts + opsPts;
+        const totalPts = s2.totalStep2Pts + opsPts;
 
-        if (totalPts >= 11) {
+        if (totalPts >= 13) {
           return {
             level: 'alarm',
             title: 'NATYCHMIASTOWE ALARMOWANIE',
             shortTitle: 'ALARMOWANIE RATOWNIKÓW',
-            kicker: 'SKALA PUNKTOWA (≥11 PKT)',
-            reason: `Wysoka pilność — łącznie ${totalPts} pkt (Profil LPB „${profile.name}”: +${profile.pts} pkt, Czynniki operacyjne: +${opsPts} pkt).`,
+            kicker: 'SKALA PUNKTOWA (≥13 PKT)',
+            reason: `Wysoka pilność — łącznie ${totalPts} pkt (Krok 2 dane i LPB: +${s2.totalStep2Pts} pkt, Czynniki operacyjne: +${opsPts} pkt).`,
             points: totalPts,
             profile: profile,
+            s2: s2,
             dimStep2: false,
             dimStep3: false,
             dimStep4: false,
@@ -1884,15 +2328,16 @@
           };
         }
 
-        if (totalPts >= 6) {
+        if (totalPts >= 7) {
           return {
             level: 'standby',
             title: 'STAN GOTOWOŚCI',
             shortTitle: 'STAN GOTOWOŚCI',
-            kicker: 'SKALA PUNKTOWA (6–10 PKT)',
-            reason: `Podwyższona pilność — łącznie ${totalPts} pkt (Profil LPB „${profile.name}”: +${profile.pts} pkt, Czynniki operacyjne: +${opsPts} pkt).`,
+            kicker: 'SKALA PUNKTOWA (7–12 PKT)',
+            reason: `Podwyższona pilność — łącznie ${totalPts} pkt (Krok 2 dane i LPB: +${s2.totalStep2Pts} pkt, Czynniki operacyjne: +${opsPts} pkt).`,
             points: totalPts,
             profile: profile,
+            s2: s2,
             dimStep2: false,
             dimStep3: false,
             dimStep4: false,
@@ -1900,15 +2345,16 @@
           };
         }
 
-        if (totalPts >= 2) {
+        if (totalPts >= 3) {
           return {
             level: 'chief',
             title: 'KONTAKT Z NACZELNIKIEM',
             shortTitle: 'KONTAKT Z NACZELNIKIEM',
-            kicker: 'SKALA PUNKTOWA (2–5 PKT)',
-            reason: `Umiarkowana/niska pilność — łącznie ${totalPts} pkt (Profil LPB „${profile.name}”: +${profile.pts} pkt, Czynniki operacyjne: +${opsPts} pkt). Wymagana konsultacja.`,
+            kicker: 'SKALA PUNKTOWA (3–6 PKT)',
+            reason: `Umiarkowana/niska pilność — łącznie ${totalPts} pkt (Krok 2 dane i LPB: +${s2.totalStep2Pts} pkt, Czynniki operacyjne: +${opsPts} pkt). Wymagana konsultacja.`,
             points: totalPts,
             profile: profile,
+            s2: s2,
             dimStep2: false,
             dimStep3: false,
             dimStep4: false,
@@ -1920,10 +2366,11 @@
           level: 'reject',
           title: 'ODRZUĆ ZLECENIE',
           shortTitle: 'ODRZUĆ ZLECENIE',
-          kicker: 'SKALA PUNKTOWA (0–1 PKT)',
+          kicker: 'SKALA PUNKTOWA (≤2 PKT)',
           reason: `Brak przesłanek do uruchomienia zasobów OOC (łącznie ${totalPts} pkt).`,
           points: totalPts,
           profile: profile,
+          s2: s2,
           dimStep2: false,
           dimStep3: false,
           dimStep4: false,
@@ -1940,15 +2387,18 @@
         const note = el.inputNote.value.trim() || '[RYSOPIS / KPP / SZCZEGÓŁY]';
         const nowStr = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
         const dotTag = state.terrain === 'city_dot' ? ' (DOT z miasta w teren otwarty)' : '';
+        const s2 = dec.s2 || analyzeStep2();
+        const ageStr = s2.age !== null ? `${s2.age} l.` : 'brak danych';
+        const eventsStr = s2.selectedEventNames.length ? s2.selectedEventNames.join(', ') : 'brak';
 
         if (dec.level === 'alarm') {
-          return `ALARM POSZUKIWAWCZY OOC (${nowStr})\nStatus: NATYCHMIASTOWE ALARMOWANIE\nZbiórka: ${meetTime} | Miejsce: ${loc}${dotTag}\nProfil LPB: ${dec.profile.name}\nInfo: ${note}\nPriorytet LPB: ${dec.profile.resources}\nPotwierdź wyjazd i czas dotarcia.`;
+          return `ALARM POSZUKIWAWCZY OOC (${nowStr})\nStatus: NATYCHMIASTOWE ALARMOWANIE\nZbiórka: ${meetTime} | Miejsce: ${loc}${dotTag}\nOsoba: ${s2.gender}, wiek: ${ageStr} | Czas od kontaktu: ${s2.timeInfo.label}\nChoroby/zdarzenia: ${eventsStr}\nProfil LPB: ${dec.profile.name}\nInfo: ${note}\nPriorytet LPB: ${dec.profile.resources}\nPotwierdź wyjazd i czas dotarcia.`;
         }
         if (dec.level === 'standby') {
-          return `STAN GOTOWOŚCI OOC (${nowStr})\nStatus: STAN GOTOWOŚCI\nRejon: ${loc}${dotTag} | Przewidywana zbiórka: ${meetTime}\nProfil LPB: ${dec.profile.name} (${dec.points} pkt)\nInfo: ${note}\nOczekuj na potwierdzenie alarmu.`;
+          return `STAN GOTOWOŚCI OOC (${nowStr})\nStatus: STAN GOTOWOŚCI\nRejon: ${loc}${dotTag} | Przewidywana zbiórka: ${meetTime}\nOsoba: ${s2.gender}, wiek: ${ageStr} | Czas: ${s2.timeInfo.label}\nChoroby/zdarzenia: ${eventsStr}\nProfil LPB: ${dec.profile.name} (${dec.points} pkt)\nInfo: ${note}\nOczekuj na potwierdzenie alarmu.`;
         }
         if (dec.level === 'chief') {
-          return `KONSULTACJA Z NACZELNIKIEM (${nowStr})\nZgłoszenie: ${loc}\nInfo: ${note}\nPowód: ${dec.reason}\nProszę o pilny kontakt zwrotny.`;
+          return `KONSULTACJA Z NACZELNIKIEM (${nowStr})\nZgłoszenie: ${loc}\nOsoba: ${s2.gender}, wiek: ${ageStr} | Czas: ${s2.timeInfo.label}\nChoroby/zdarzenia: ${eventsStr}\nInfo: ${note}\nPowód: ${dec.reason}\nProszę o pilny kontakt zwrotny.`;
         }
         return `NOTATKA DYSPOZYTORSKA (${nowStr})\nDecyzja: ODRZUCENIE ZLECENIA\nRejon: ${loc}\nPowód: ${dec.reason}\nUwagi: ${note}`;
       }
@@ -1960,9 +2410,10 @@
         const prevLevel = currentDecision ? currentDecision.level : null;
         const dec = evaluateDecision();
         currentDecision = dec;
+        const s2 = dec.s2 || analyzeStep2();
 
         // Przygaszanie kroków przy twardej decyzji
-        el.lpbGrid.classList.toggle('layer-dimmed', dec.dimStep2);
+        el.step2Content.classList.toggle('layer-dimmed', dec.dimStep2);
         el.step2Notice.style.display = dec.dimStep2 ? 'block' : 'none';
 
         el.flagsGrid.classList.toggle('layer-dimmed', dec.dimStep3);
@@ -1976,6 +2427,19 @@
         el.decisionKicker.textContent = dec.kicker;
         el.decisionTitle.textContent = dec.title;
         el.decisionReason.textContent = dec.reason;
+
+        // Zestawienie wpisanych danych i priorytetów w Karcie Decyzji
+        const ageText = s2.age !== null ? `${s2.age} lat` : 'nie wpisano';
+        const eventsText = s2.selectedEventNames.length ? s2.selectedEventNames.join(', ') : 'brak zaznaczonych';
+        const prioText = s2.priorities.length
+          ? s2.priorities.map((p) => p.label).join(' → ')
+          : `Czas od kontaktu: ${s2.timeInfo.label}`;
+
+        el.subjectSnapshot.innerHTML = `
+          <div><strong>Wpisane dane:</strong> Wiek: ${escapeHtml(ageText)} • Płeć: ${escapeHtml(s2.gender)} • Czas od kontaktu: ${escapeHtml(s2.timeInfo.label)}</div>
+          <div style="margin-top:4px;"><strong>Choroby i zdarzenia:</strong> ${escapeHtml(eventsText)}</div>
+          <div style="margin-top:4px;"><strong>Aktywne priorytety (wg hierarchii):</strong> ${escapeHtml(prioText)}</div>
+        `;
 
         // Panel Taktyczny LPB
         el.lpbTacticalPanel.style.display = dec.showLpbPanel ? 'block' : 'none';
@@ -2047,6 +2511,73 @@
 
       el.jumpDecisionBtn.addEventListener('click', () => switchTab('decision'));
 
+      // Krok 2: Wiek
+      el.inputAge.addEventListener('input', () => {
+        const raw = el.inputAge.value.trim();
+        if (raw === '') {
+          state.age = null;
+        } else {
+          const parsed = parseInt(raw, 10);
+          state.age = Number.isNaN(parsed) ? null : Math.max(0, Math.min(110, parsed));
+        }
+        renderStep2LiveSummary();
+        renderDecision();
+      });
+
+      // Krok 2: Płeć
+      el.genderPills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.gender = btn.dataset.gender;
+          el.genderPills.forEach((b) => b.classList.toggle('active', b === btn));
+          renderStep2LiveSummary();
+          renderDecision();
+        });
+      });
+
+      // Krok 2: Czas od ostatniego kontaktu (szybkie przyciski)
+      el.timePresets.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.exactHours = null;
+          el.inputExactHours.value = '';
+          state.timeCategory = btn.dataset.time;
+          state.timePts = parseInt(btn.dataset.pts, 10) || 0;
+          state.timeLabel = btn.dataset.label;
+          el.timePresets.forEach((b) => b.classList.toggle('active', b === btn));
+          renderStep2LiveSummary();
+          renderDecision();
+        });
+      });
+
+      // Krok 2: Czas od ostatniego kontaktu (dokładne godziny)
+      el.inputExactHours.addEventListener('input', () => {
+        const raw = el.inputExactHours.value.trim();
+        if (raw === '') {
+          state.exactHours = null;
+        } else {
+          const parsed = parseFloat(raw);
+          state.exactHours = Number.isNaN(parsed) ? null : Math.max(0, parsed);
+          el.timePresets.forEach((b) => b.classList.remove('active'));
+        }
+        renderStep2LiveSummary();
+        renderDecision();
+      });
+
+      // Krok 2: Choroby i zdarzenia (wielokrotny wybór)
+      el.eventTiles.forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const evKey = tile.dataset.event;
+          if (state.events.has(evKey)) {
+            state.events.delete(evKey);
+            tile.classList.remove('active');
+          } else {
+            state.events.add(evKey);
+            tile.classList.add('active');
+          }
+          renderStep2LiveSummary();
+          renderDecision();
+        });
+      });
+
       // Krok 1: Filtr Terenowy
       el.terrainTiles.forEach((tile) => {
         tile.addEventListener('click', () => {
@@ -2110,8 +2641,19 @@
             t.classList.remove('selected-ok', 'selected-reject', 'selected-chief');
             if (i === 0) t.classList.add('selected-ok');
           });
-          state.profileId = 'dementia';
-          renderLpbCards();
+          state.age = null;
+          el.inputAge.value = '';
+          state.gender = 'Nieokreślona';
+          el.genderPills.forEach((b) => b.classList.toggle('active', b.dataset.gender === 'Nieokreślona'));
+          state.exactHours = null;
+          el.inputExactHours.value = '';
+          state.timeCategory = 'under_3h';
+          state.timePts = 7;
+          state.timeLabel = 'Poniżej 3 godzin (< 3h)';
+          el.timePresets.forEach((b, i) => b.classList.toggle('active', i === 0));
+          state.events.clear();
+          el.eventTiles.forEach((t) => t.classList.remove('active'));
+          renderStep2LiveSummary();
           state.redFlags.clear();
           el.flagTiles.forEach((t) => t.classList.remove('active'));
           el.scoreGroups.forEach((group) => {
