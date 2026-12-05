@@ -847,6 +847,17 @@
       border-radius: var(--radius-md);
       padding: 14px;
       background: var(--bg-card);
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .log-entry:hover {
+      border-color: var(--accent);
+    }
+
+    .log-entry.is-expanded {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
     }
 
     .log-entry-top {
@@ -891,17 +902,69 @@
       margin-top: 4px;
     }
 
-    /* Komunikaty statusu */
-    .feedback-banner {
-      display: none;
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: var(--success);
-      font-size: 0.85rem;
+    .log-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .log-toggle-hint {
+      font-size: 0.78rem;
       font-weight: 700;
+      color: var(--accent);
+    }
+
+    .log-details {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .log-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .log-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .log-detail-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.81rem;
+      color: var(--text-main);
+    }
+
+    .log-detail-box h5 {
+      margin: 0 0 4px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+    }
+
+    .log-sari-list {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .log-sari-list li {
+      margin-bottom: 3px;
     }
 
     .feedback-banner.is-visible {
@@ -1627,6 +1690,26 @@
         niepelnosprawnosc_intelektualna: 'Niepełnosprawność intelektualna'
       };
 
+      const TERRAIN_LABELS = {
+        las_otwarty: 'Teren otwarty / las / nieużytki / rejon trudno dostępny',
+        sciezka_do_lasu: 'Zgłoszenie z miasta z potwierdzoną ścieżką odejścia (DOT) w teren otwarty / las',
+        tylko_miasto: 'Wyłącznie teren miejski / zabudowa bez ścieżki odejścia'
+      };
+
+      const LKP_LABELS = {
+        jest_lkp: 'Wskazany rejon LKP lub kierunek/ścieżka odejścia (DOT)',
+        brak_lkp: 'Brak danych o LKP oraz brak ścieżki odejścia'
+      };
+
+      const LPB_PROFILE_LABELS = {
+        grzybiarz: 'Grzybiarz / spacerowicz w terenie leśnym',
+        dziecko: 'Dziecko / młodzież w terenie otwartym lub leśnym',
+        demencja: 'Osoba z demencją / wędrująca bez celu',
+        kryzys: 'Osoba w kryzysie / zaburzeniach psychicznych lub suicydalnym',
+        autyzm_niepelnosprawnosc: 'Osoba w spektrum autyzmu lub z niepełnosprawnością intelektualną',
+        inne: 'Inny profil terenowy'
+      };
+
       const DEFAULT_STATE = {
         terrain: 'las_otwarty',       // 'las_otwarty' | 'sciezka_do_lasu' | 'tylko_miasto'
         lkpStatus: 'jest_lkp',        // 'jest_lkp' | 'brak_lkp'
@@ -2063,6 +2146,7 @@
 
       let state = loadState();
       let logs = loadLogs();
+      const expandedLogIds = new Set();
 
       function showBanner(el, message) {
         if (!el) return;
@@ -2262,8 +2346,72 @@
 
         els.logListContainer.innerHTML = '';
         filtered.forEach((entry) => {
+          const entryId = String(entry.id);
+          const isExpanded = expandedLogIds.has(entryId);
+          const d = entry.details || null;
+
           const div = document.createElement('div');
-          div.className = 'log-entry';
+          div.className = `log-entry${isExpanded ? ' is-expanded' : ''}`;
+          div.setAttribute('role', 'button');
+          div.setAttribute('tabindex', '0');
+          div.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+
+          let detailsHtml = '';
+          if (isExpanded) {
+            if (d) {
+              const factorsHtml = Array.isArray(d.factors) && d.factors.length
+                ? escapeHtml(d.factors.join(', '))
+                : 'Brak zaznaczonych';
+              const overridesHtml = Array.isArray(d.overrides) && d.overrides.length
+                ? `<div class="log-detail-box" style="border-color: var(--warning-border); background: var(--warning-bg);">
+                     <h5>Aktywne reguły nadpisania</h5>
+                     <div>${d.overrides.map((o) => escapeHtml(o)).join('<br>')}</div>
+                   </div>`
+                : '';
+              const sariItemsHtml = Array.isArray(d.sariDetails) && d.sariDetails.length
+                ? `<ul class="log-sari-list">
+                     <li><strong>Wiek:</strong> ${escapeHtml(d.agePts)} pkt (${escapeHtml(d.ageGroup || 'brak danych')})</li>
+                     ${d.sariDetails.map((c) => `<li><strong>${escapeHtml(c.title)}:</strong> ${escapeHtml(c.points)} pkt — ${escapeHtml(c.label)}</li>`).join('')}
+                   </ul>`
+                : '<div>Brak szczegółowego rozbicia kategorii.</div>';
+
+              detailsHtml = `
+                <div class="log-details">
+                  ${overridesHtml}
+                  <div class="log-detail-grid">
+                    <div class="log-detail-box">
+                      <h5>Krok 1 • Obszar i LKP</h5>
+                      <div><strong>Obszar:</strong> ${escapeHtml(d.terrainLabel || 'Brak danych')}</div>
+                      <div style="margin-top:4px;"><strong>LKP / DOT:</strong> ${escapeHtml(d.lkpLabel || 'Brak danych')}</div>
+                    </div>
+                    <div class="log-detail-box">
+                      <h5>Krok 2 • Osoba, czas i profil LPB</h5>
+                      <div><strong>Płeć / wiek:</strong> ${escapeHtml(d.sex || 'Nie podano')}, ${escapeHtml(d.ageText || 'wiek nieznany')}</div>
+                      <div style="margin-top:4px;"><strong>Czas od kontaktu:</strong> ${escapeHtml(entry.timeTile)} h</div>
+                      <div style="margin-top:4px;"><strong>Profil LPB:</strong> ${escapeHtml(d.lpbProfileLabel || 'Brak danych')}</div>
+                      <div style="margin-top:4px;"><strong>Choroby / zdarzenia:</strong> ${factorsHtml}</div>
+                    </div>
+                  </div>
+                  <div class="log-detail-box">
+                    <h5>Krok 3 • Rozbicie punktów SARi (łącznie: ${escapeHtml(entry.score)} pkt)</h5>
+                    ${sariItemsHtml}
+                  </div>
+                  ${d.explanation ? `<div class="log-detail-box"><h5>Uzasadnienie oceny</h5><div>${escapeHtml(d.explanation)}</div></div>` : ''}
+                  ${d.dispatchMessage ? `<div class="log-detail-box"><h5>Wygenerowany komunikat (SMS / Radio)</h5><div class="template-box" style="margin:6px 0 0;">${escapeHtml(d.dispatchMessage)}</div></div>` : ''}
+                </div>
+              `;
+            } else {
+              detailsHtml = `
+                <div class="log-details">
+                  <div class="log-detail-box">
+                    <h5>Szczegóły wpisu</h5>
+                    <div>Ten rekord został zapisany przed włączeniem rozszerzonego zapisu danych.</div>
+                  </div>
+                </div>
+              `;
+            }
+          }
+
           div.innerHTML = `
             <div class="log-entry-top">
               <div>
@@ -2275,17 +2423,44 @@
             <div class="log-meta"><strong>Rekomendacja systemu:</strong> ${escapeHtml(entry.recommendation)} — ${escapeHtml(entry.headline)}</div>
             <div class="log-meta"><strong>Sprawa / Rejon:</strong> ${escapeHtml(entry.caseRef || 'Nie podano')} | <strong>Osoba:</strong> ${escapeHtml(entry.personSummary)} | <strong>Czas:</strong> ${escapeHtml(entry.timeTile)} h</div>
             ${entry.note ? `<div class="log-meta"><strong>Uwaga:</strong> ${escapeHtml(entry.note)}</div>` : ''}
-            <div style="margin-top:10px;">
+            ${detailsHtml}
+            <div class="log-footer-bar">
+              <span class="log-toggle-hint">${isExpanded ? 'Zwiń pełne dane ▴' : 'Kliknij rekord, aby podejrzeć wszystkie dane ▾'}</span>
               <button type="button" class="btn-neutral" data-del-log="${escapeHtml(entry.id)}" style="min-height:36px; padding:6px 10px; font-size:0.78rem;">Usuń wpis</button>
             </div>
           `;
+
+          const toggleExpand = () => {
+            if (expandedLogIds.has(entryId)) {
+              expandedLogIds.delete(entryId);
+            } else {
+              expandedLogIds.add(entryId);
+            }
+            renderLogs();
+          };
+
+          div.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            toggleExpand();
+          });
+
+          div.addEventListener('keydown', (e) => {
+            if (e.target.closest('button')) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleExpand();
+            }
+          });
+
           els.logListContainer.appendChild(div);
         });
 
         els.logListContainer.querySelectorAll('button[data-del-log]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.dataset.delLog;
-            logs = logs.filter((item) => String(item.id) !== String(id));
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = String(btn.dataset.delLog);
+            expandedLogIds.delete(id);
+            logs = logs.filter((item) => String(item.id) !== id);
             saveLogs(logs);
             renderLogs();
           });
@@ -2377,7 +2552,23 @@
 
       function recordAction(actionName, sourceFeedbackEl) {
         const ev = evaluateAssessment(state);
-        const ageText = ev.validAge !== null ? `${ev.validAge} l.` : 'wiek nieznany';
+        const ageText = ev.validAge !== null ? formatAgeYearsLabel(ev.validAge) : 'wiek nieznany';
+        const ageShort = ev.validAge !== null ? `${ev.validAge} l.` : 'wiek nieznany';
+        const cats = Object.assign({}, DEFAULT_STATE.sariCategories, state.sariCategories || {});
+        const sariDetails = Object.keys(SARI_CATEGORIES).map((key) => {
+          const catDef = SARI_CATEGORIES[key];
+          const pts = Number(cats[key]) || 2;
+          return {
+            key,
+            title: catDef.title,
+            points: pts,
+            label: catDef.options[pts] || ''
+          };
+        });
+        const overrides = ev.breakdown
+          .filter((item) => item.code === 'NADPISANIE')
+          .map((item) => `${item.title}: ${item.detail}`);
+
         const entry = {
           id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
           timestamp: new Date().toLocaleString('pl-PL'),
@@ -2387,8 +2578,27 @@
           headline: ev.headline,
           caseRef: state.caseRef.trim(),
           note: state.dispatcherNote.trim(),
-          personSummary: `${state.sex}, ${ageText}`,
-          timeTile: ev.chosenTile
+          personSummary: `${state.sex}, ${ageShort}`,
+          timeTile: ev.chosenTile,
+          details: {
+            terrain: state.terrain,
+            terrainLabel: TERRAIN_LABELS[state.terrain] || state.terrain,
+            lkpStatus: state.lkpStatus,
+            lkpLabel: LKP_LABELS[state.lkpStatus] || state.lkpStatus,
+            sex: state.sex,
+            age: ev.validAge,
+            ageText,
+            ageGroup: getAgeGroupLabel(ev.validAge),
+            agePts: ev.agePts,
+            timeTile: ev.chosenTile,
+            factors: ev.activeFactors.map((k) => FACTOR_LABELS[k]),
+            lpbProfile: state.lpbProfile,
+            lpbProfileLabel: LPB_PROFILE_LABELS[state.lpbProfile] || state.lpbProfile,
+            sariDetails,
+            overrides,
+            explanation: ev.explanation,
+            dispatchMessage: buildDispatchMessage(state, ev)
+          }
         };
         logs.unshift(entry);
         saveLogs(logs);
@@ -2612,7 +2822,13 @@
         els.actionButtons.forEach((btn) => {
           btn.addEventListener('click', () => {
             const inCard = Boolean(btn.closest('#tab-decyzja'));
-            recordAction(btn.dataset.action, inCard ? els.cardActionFeedback : els.actionFeedback);
+            if (!inCard) {
+              recordAction(btn.dataset.action, els.cardActionFeedback);
+              setActiveTab('tab-decyzja');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              recordAction(btn.dataset.action, els.cardActionFeedback);
+            }
           });
         });
 
@@ -2641,9 +2857,26 @@
         if (els.btnExportTxt) {
           els.btnExportTxt.addEventListener('click', () => {
             if (!logs.length) return;
-            const txt = logs.map((l, i) =>
-              `#${i + 1} [${l.timestamp}] DECYZJA: ${l.action} | REKOMENDACJA: ${l.recommendation} | SARi: ${l.score} pkt\nSprawa/Rejon: ${l.caseRef || 'brak'}\nOsoba: ${l.personSummary} | Czas: ${l.timeTile} h\nUwaga: ${l.note || 'brak'}\n----------------------------------------`
-            ).join('\n');
+            const txt = logs.map((l, i) => {
+              const d = l.details;
+              const lines = [
+                `#${i + 1} [${l.timestamp}] DECYZJA: ${l.action} | REKOMENDACJA: ${l.recommendation} | SARi: ${l.score} pkt`,
+                `Sprawa/Rejon: ${l.caseRef || 'brak'}`,
+                `Osoba: ${l.personSummary} | Czas od kontaktu: ${l.timeTile} h`,
+                `Uwaga: ${l.note || 'brak'}`
+              ];
+              if (d) {
+                lines.push(`Obszar: ${d.terrainLabel || 'brak'} | LKP: ${d.lkpLabel || 'brak'}`);
+                lines.push(`Profil LPB: ${d.lpbProfileLabel || 'brak'}`);
+                lines.push(`Choroby/zdarzenia: ${(d.factors && d.factors.length) ? d.factors.join(', ') : 'brak'}`);
+                if (Array.isArray(d.sariDetails) && d.sariDetails.length) {
+                  lines.push(`Rozbicie SARi: Wiek (${d.agePts} pkt), ` + d.sariDetails.map((c) => `${c.title} (${c.points} pkt)`).join(', '));
+                }
+                if (d.explanation) lines.push(`Uzasadnienie: ${d.explanation}`);
+              }
+              lines.push('----------------------------------------');
+              return lines.join('\n');
+            }).join('\n');
             triggerDownload('sar-index-ooc-dziennik.txt', txt, 'text/plain;charset=utf-8');
           });
         }
