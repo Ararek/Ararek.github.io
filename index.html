@@ -2,7 +2,6 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <link rel="manifest" href="./manifest.json">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta id="metaThemeColor" name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -994,7 +993,7 @@
                 <label class="option-card is-selected" data-terrain="las_otwarty">
                   <input type="radio" name="terrain" value="las_otwarty" checked>
                   <div class="option-body">
-                    <span class="option-title">Teren otwarty / las / nieużytki / rejon trudno dostępny <span class="prio-pill prio-4">+4 pkt SARi</span></span>
+                    <span class="option-title">Teren otwarty / las / nieużytki / rejon trudno dostępny</span>
                     <span class="option-sub">Kwalifikuje się do oceny poszukiwań terenowych OOC (lasy, łąki, mokradła, zadrzewienia).</span>
                   </div>
                 </label>
@@ -1002,7 +1001,7 @@
                 <label class="option-card" data-terrain="sciezka_do_lasu">
                   <input type="radio" name="terrain" value="sciezka_do_lasu">
                   <div class="option-body">
-                    <span class="option-title">Zgłoszenie z miasta, ale z potwierdzoną ścieżką odejścia (DOT) w teren otwarty / las <span class="prio-pill prio-4">+2 pkt SARi</span></span>
+                    <span class="option-title">Zgłoszenie z miasta, ale z potwierdzoną ścieżką odejścia (DOT) w teren otwarty / las</span>
                     <span class="option-sub">Np. monitoring miejski, świadek lub ślad wskazuje, że osoba idzie w stronę lasu lub terenów otwartych.</span>
                   </div>
                 </label>
@@ -1010,8 +1009,8 @@
                 <label class="option-card" data-terrain="tylko_miasto">
                   <input type="radio" name="terrain" value="tylko_miasto">
                   <div class="option-body">
-                    <span class="option-title">Wyłącznie teren miejski / zabudowa bez ścieżki odejścia w teren otwarty / las <span class="prio-pill prio-1">ZERUJE SARi</span></span>
-                    <span class="option-sub">Poza zakresem terenowym OOC — zeruje wynik SARi (0 pkt) i sugeruje odrzucenie zlecenia.</span>
+                    <span class="option-title">Wyłącznie teren miejski / zabudowa bez ścieżki odejścia w teren otwarty / las <span class="prio-pill prio-1">ODRZUCENIE</span></span>
+                    <span class="option-sub">Poza zakresem terenowym OOC — automatycznie zaleca odrzucenie zlecenia niezależnie od wyniku SARi.</span>
                   </div>
                 </label>
               </div>
@@ -1023,7 +1022,7 @@
                 <label class="option-card is-selected" data-lkp="jest_lkp">
                   <input type="radio" name="lkpStatus" value="jest_lkp" checked>
                   <div class="option-body">
-                    <span class="option-title">Jest wskazany rejon LKP lub kierunek/ścieżka odejścia (DOT) <span class="prio-pill prio-std">0 pkt</span></span>
+                    <span class="option-title">Jest wskazany rejon LKP lub kierunek/ścieżka odejścia (DOT)</span>
                     <span class="option-sub">Znany punkt ostatniego kontaktu, punkt wejścia w las/teren lub kierunek przemieszczania.</span>
                   </div>
                 </label>
@@ -1031,8 +1030,8 @@
                 <label class="option-card" data-lkp="brak_lkp">
                   <input type="radio" name="lkpStatus" value="brak_lkp">
                   <div class="option-body">
-                    <span class="option-title">Brak jakichkolwiek danych o LKP oraz brak ścieżki odejścia <span class="prio-pill prio-1">-5 pkt SARi</span></span>
-                    <span class="option-sub">Brak punktu zaczepienia odejmuje 5 punktów od skali SARi.</span>
+                    <span class="option-title">Brak jakichkolwiek danych o LKP oraz brak ścieżki odejścia <span class="prio-pill prio-4">NACZELNIK</span></span>
+                    <span class="option-sub">Automatycznie zaleca kontakt z Naczelnikiem Służby Ratowniczej niezależnie od wyniku SARi.</span>
                   </div>
                 </label>
               </div>
@@ -1043,10 +1042,10 @@
           <section class="card" aria-labelledby="step2Heading">
             <div class="card-header">
               <div>
-                <span class="step-tag">Krok 2 • Skala punktowa SARi i profil LPB</span>
+                <span class="step-tag">Krok 2 • Podstawowe dane i profil LPB</span>
                 <h2 id="step2Heading" class="card-title">Dane osoby zaginionej, czas i czynniki LPB</h2>
                 <p class="card-desc">
-                  Punktacja SARi: teren otwarty (+4) / ścieżka odejścia (+2) / miasto (zeruje), brak LKP (-5), wiek &le;15 lub 65+ (+2), czas od kontaktu (+8 do +0).
+                  Odwrócona skala SARi (7–22 pkt — im mniej punktów, tym wyższy priorytet). W tym kroku punktowany jest wyłącznie wiek (do 17 lat i 65+: 1 pkt, pozostały wiek: 2 pkt).
                 </p>
               </div>
             </div>
@@ -1055,7 +1054,7 @@
               <div class="field-group" style="margin-bottom: 0;">
                 <label for="ageSelect" class="field-label">
                   Wiek (lista 1–120 lat)
-                  <span class="prio-pill prio-4">&le;15 lub 65+: +2 pkt</span>
+                  <span class="prio-pill prio-4">&le;17 lub 65+: 1 pkt • 18–64: 2 pkt</span>
                 </label>
                 <select id="ageSelect" class="select-control">
                   <option value="">-- Wybierz wiek (1–120 lat) --</option>
@@ -1073,50 +1072,46 @@
             </div>
 
             <div id="derivedAgeGroup" class="derived-line" style="margin-top: 12px; margin-bottom: 14px;">
-              Grupa wiekowa LPB: <strong>Nie wybrano wieku</strong> • Punkty SARi za wiek: <strong>+0 pkt</strong>
+              Grupa wiekowa LPB: <strong>Nie wybrano wieku</strong> • Punkty SARi za wiek: <strong>2 pkt</strong>
             </div>
 
             <div class="field-group">
               <div class="field-label">
-                Czas od ostatniego kontaktu z osobą zaginioną (punkty SARi)
-                <span class="prio-pill prio-1">od +8 do +0 pkt</span>
+                Czas od ostatniego kontaktu z osobą zaginioną
+                <span class="prio-pill prio-1">&lt;1, 1, 2 h: ALARMUJ</span>
+                <span class="prio-pill prio-4">48&lt; h: NACZELNIK</span>
               </div>
               <div id="timeTilesContainer" class="time-tiles-grid" role="group" aria-label="Czas od ostatniego kontaktu w godzinach">
                 <button type="button" class="time-tile-btn" data-time="<1">
-                  <span>&lt;1h</span>
-                  <span class="time-tile-sub">+8 pkt</span>
+                  <span>&lt;1 h</span>
+                  <span class="time-tile-sub">ALARMUJ</span>
                 </button>
                 <button type="button" class="time-tile-btn" data-time="1">
-                  <span>1h</span>
-                  <span class="time-tile-sub">+6 pkt</span>
+                  <span>1 h</span>
+                  <span class="time-tile-sub">ALARMUJ</span>
                 </button>
                 <button type="button" class="time-tile-btn" data-time="2">
-                  <span>2h</span>
-                  <span class="time-tile-sub">+5 pkt</span>
+                  <span>2 h</span>
+                  <span class="time-tile-sub">ALARMUJ</span>
                 </button>
                 <button type="button" class="time-tile-btn" data-time="3">
-                  <span>3h</span>
-                  <span class="time-tile-sub">+4 pkt</span>
+                  <span>3 h</span>
                 </button>
                 <button type="button" class="time-tile-btn" data-time="<6">
-                  <span>&lt;6h</span>
-                  <span class="time-tile-sub">+3 pkt</span>
+                  <span>&lt;6 h</span>
                 </button>
                 <button type="button" class="time-tile-btn" data-time="<12">
-                  <span>&lt;12h</span>
-                  <span class="time-tile-sub">+3 pkt</span>
+                  <span>&lt;12 h</span>
                 </button>
                 <button type="button" class="time-tile-btn" data-time="<24">
-                  <span>&lt;24h</span>
-                  <span class="time-tile-sub">+2 pkt</span>
+                  <span>&lt;24 h</span>
                 </button>
                 <button type="button" class="time-tile-btn" data-time="<48">
-                  <span>&lt;48h</span>
-                  <span class="time-tile-sub">+1 pkt</span>
+                  <span>&lt;48 h</span>
                 </button>
                 <button type="button" class="time-tile-btn" data-time="48<">
-                  <span>48h&lt;</span>
-                  <span class="time-tile-sub">+0 pkt</span>
+                  <span>48&lt; h</span>
+                  <span class="time-tile-sub">NACZELNIK</span>
                 </button>
               </div>
             </div>
@@ -1201,6 +1196,175 @@
               <div class="field-group" style="margin-bottom: 0;">
                 <label for="dispatcherNoteInput" class="field-label">Krótka uwaga dyspozytora</label>
                 <input id="dispatcherNoteInput" type="text" class="input-control" placeholder="np. kamery na skraju lasu">
+              </div>
+            </div>
+          </section>
+
+          <!-- KROK 3: KATEGORIE OCENY SARi -->
+          <section class="card" aria-labelledby="step3Heading">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">Krok 3 • Kategorie oceny SARi</span>
+                <h2 id="step3Heading" class="card-title">Kategorie oceny osoby zaginionej</h2>
+                <p class="card-desc">
+                  Wybierz po jednej opcji w każdej kategorii. Im mniejsza suma punktów SARi (7–22 pkt), tym wyższy priorytet działań.
+                </p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">STAN ZDROWIA</div>
+              <div class="option-list" data-sari-cat="stanZdrowia">
+                <label class="option-card" data-val="1">
+                  <input type="radio" name="sari_stanZdrowia" value="1">
+                  <div class="option-body">
+                    <span class="option-title">Stwierdzona choroba wymagająca stałego przyjmowania leków (np. cukrzyca, choroby serca), choroba albo zaburzenia psychiczne / poznawcze, zaburzenie wzroku <span class="prio-pill prio-1">1 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card is-selected" data-val="2">
+                  <input type="radio" name="sari_stanZdrowia" value="2" checked>
+                  <div class="option-body">
+                    <span class="option-title">Stwierdzone lub podejrzewane urazy/choroby przewlekłe nie wymagające stałego przyjmowania leków <span class="prio-pill prio-4">2 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card" data-val="3">
+                  <input type="radio" name="sari_stanZdrowia" value="3">
+                  <div class="option-body">
+                    <span class="option-title">Osoba zdrowa (stwierdzone lub przypuszczalne) <span class="prio-pill prio-std">3 pkt</span></span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">PUNKTUALNOŚĆ</div>
+              <div class="option-list" data-sari-cat="punktualnosc">
+                <label class="option-card" data-val="1">
+                  <input type="radio" name="sari_punktualnosc" value="1">
+                  <div class="option-body">
+                    <span class="option-title">Osoba rzetelna i punktualna (spóźnienie jest całkowicie nietypowe dla jej zachowania) <span class="prio-pill prio-1">1 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card is-selected" data-val="2">
+                  <input type="radio" name="sari_punktualnosc" value="2" checked>
+                  <div class="option-body">
+                    <span class="option-title">Zazwyczaj rzetelna i punktualna <span class="prio-pill prio-4">2 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card" data-val="3">
+                  <input type="radio" name="sari_punktualnosc" value="3">
+                  <div class="option-body">
+                    <span class="option-title">Osoba całkowicie niepunktualna / nieprzewidywalna czasowo <span class="prio-pill prio-std">3 pkt</span></span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">OKOLICZNOŚCI ZAGINIĘCIA</div>
+              <div class="option-list" data-sari-cat="okolicznosci">
+                <label class="option-card" data-val="1">
+                  <input type="radio" name="sari_okolicznosci" value="1">
+                  <div class="option-body">
+                    <span class="option-title">Wysokie ryzyko zagrożenia życia lub zdrowia (z jakiegokolwiek powodu) <span class="prio-pill prio-1">1 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card is-selected" data-val="2">
+                  <input type="radio" name="sari_okolicznosci" value="2" checked>
+                  <div class="option-body">
+                    <span class="option-title">Niskie ryzyko zagrożenia życia lub zdrowia <span class="prio-pill prio-4">2 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card" data-val="3">
+                  <input type="radio" name="sari_okolicznosci" value="3">
+                  <div class="option-body">
+                    <span class="option-title">Informacje wątpliwe / niepełne <span class="prio-pill prio-std">3 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card" data-val="4">
+                  <input type="radio" name="sari_okolicznosci" value="4">
+                  <div class="option-body">
+                    <span class="option-title">Wysokie prawdopodobieństwo, że osoba nie przebywa w rejonie poszukiwań <span class="prio-pill prio-std">4 pkt</span></span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">PROFIL DOŚWIADCZENIA</div>
+              <div class="option-list" data-sari-cat="doswiadczenie">
+                <label class="option-card" data-val="1">
+                  <input type="radio" name="sari_doswiadczenie" value="1">
+                  <div class="option-body">
+                    <span class="option-title">Brak doświadczenia terenowego / nie zna okolicy <span class="prio-pill prio-1">1 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card is-selected" data-val="2">
+                  <input type="radio" name="sari_doswiadczenie" value="2" checked>
+                  <div class="option-body">
+                    <span class="option-title">Brak doświadczenia terenowego / zna okolicę <span class="prio-pill prio-4">2 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card" data-val="3">
+                  <input type="radio" name="sari_doswiadczenie" value="3">
+                  <div class="option-body">
+                    <span class="option-title">Posiada doświadczenie terenowe / nie zna okolicy <span class="prio-pill prio-std">3 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card" data-val="4">
+                  <input type="radio" name="sari_doswiadczenie" value="4">
+                  <div class="option-body">
+                    <span class="option-title">Posiada doświadczenie terenowe / zna okolicę <span class="prio-pill prio-std">4 pkt</span></span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">KONDYCJA FIZYCZNA</div>
+              <div class="option-list" data-sari-cat="kondycja">
+                <label class="option-card" data-val="1">
+                  <input type="radio" name="sari_kondycja" value="1">
+                  <div class="option-body">
+                    <span class="option-title">Słaba kondycja fizyczna <span class="prio-pill prio-1">1 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card is-selected" data-val="2">
+                  <input type="radio" name="sari_kondycja" value="2" checked>
+                  <div class="option-body">
+                    <span class="option-title">Przeciętna kondycja fizyczna <span class="prio-pill prio-4">2 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card" data-val="3">
+                  <input type="radio" name="sari_kondycja" value="3">
+                  <div class="option-body">
+                    <span class="option-title">Bardzo dobra kondycja fizyczna <span class="prio-pill prio-std">3 pkt</span></span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 0;">
+              <div class="field-label">UBIÓR</div>
+              <div class="option-list" data-sari-cat="ubior">
+                <label class="option-card" data-val="1">
+                  <input type="radio" name="sari_ubior" value="1">
+                  <div class="option-body">
+                    <span class="option-title">Ubiór nieodpowiedni lub niewystarczający do warunków <span class="prio-pill prio-1">1 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card is-selected" data-val="2">
+                  <input type="radio" name="sari_ubior" value="2" checked>
+                  <div class="option-body">
+                    <span class="option-title">Ubiór odpowiedni lub wystarczający <span class="prio-pill prio-4">2 pkt</span></span>
+                  </div>
+                </label>
+                <label class="option-card" data-val="3">
+                  <input type="radio" name="sari_ubior" value="3">
+                  <div class="option-body">
+                    <span class="option-title">Ubiór bardzo dobry (pełna ochrona przed warunkami) <span class="prio-pill prio-std">3 pkt</span></span>
+                  </div>
+                </label>
               </div>
             </div>
           </section>
@@ -1396,21 +1560,63 @@
       'use strict';
 
       const TIME_TILES = ['<1', '1', '2', '3', '<6', '<12', '<24', '<48', '48<'];
-      const TIME_TILE_POINTS = {
-        '<1': 8,
-        '1': 6,
-        '2': 5,
-        '3': 4,
-        '<6': 3,
-        '<12': 3,
-        '<24': 2,
-        '<48': 1,
-        '48<': 0
-      };
       const UNDER_3H_TILES = new Set(['<1', '1', '2', '3']);
-      const STORAGE_STATE_KEY = 'sar_index_ooc_state_v3';
+      const STORAGE_STATE_KEY = 'sar_index_ooc_state_v4';
       const STORAGE_LOG_KEY = 'sar_index_ooc_logs_v3';
       const STORAGE_THEME_KEY = 'sar_index_ooc_theme_v1';
+
+      const SARI_CATEGORIES = {
+        stanZdrowia: {
+          title: 'Stan zdrowia',
+          options: {
+            1: 'Choroba wymagająca stałych leków / zaburzenia psychiczne lub poznawcze / zaburzenie wzroku',
+            2: 'Urazy lub choroby przewlekłe bez stałych leków',
+            3: 'Osoba zdrowa (stwierdzone lub przypuszczalne)'
+          }
+        },
+        punktualnosc: {
+          title: 'Punktualność',
+          options: {
+            1: 'Osoba rzetelna i punktualna (spóźnienie całkowicie nietypowe)',
+            2: 'Zazwyczaj rzetelna i punktualna',
+            3: 'Osoba całkowicie niepunktualna / nieprzewidywalna czasowo'
+          }
+        },
+        okolicznosci: {
+          title: 'Okoliczności zaginięcia',
+          options: {
+            1: 'Wysokie ryzyko zagrożenia życia lub zdrowia',
+            2: 'Niskie ryzyko zagrożenia życia lub zdrowia',
+            3: 'Informacje wątpliwe / niepełne',
+            4: 'Wysokie prawdopodobieństwo, że osoba nie przebywa w rejonie poszukiwań'
+          }
+        },
+        doswiadczenie: {
+          title: 'Profil doświadczenia',
+          options: {
+            1: 'Brak doświadczenia terenowego / nie zna okolicy',
+            2: 'Brak doświadczenia terenowego / zna okolicę',
+            3: 'Posiada doświadczenie terenowe / nie zna okolicy',
+            4: 'Posiada doświadczenie terenowe / zna okolicę'
+          }
+        },
+        kondycja: {
+          title: 'Kondycja fizyczna',
+          options: {
+            1: 'Słaba kondycja fizyczna',
+            2: 'Przeciętna kondycja fizyczna',
+            3: 'Bardzo dobra kondycja fizyczna'
+          }
+        },
+        ubior: {
+          title: 'Ubiór',
+          options: {
+            1: 'Ubiór nieodpowiedni lub niewystarczający do warunków',
+            2: 'Ubiór odpowiedni lub wystarczający',
+            3: 'Ubiór bardzo dobry (pełna ochrona przed warunkami)'
+          }
+        }
+      };
 
       const FACTOR_LABELS = {
         suicidal: 'Potencjalna próba samobójcza',
@@ -1427,9 +1633,17 @@
         sex: 'Nie podano / Inna',     // 'Nie podano / Inna' | 'Kobieta' | 'Mężczyzna'
         timeTile: '1',                // '<1' | '1' | '2' | '3' | '<6' | '<12' | '<24' | '<48' | '48<'
         factors: [],                  // klucze z FACTOR_LABELS
-        lpbProfile: 'grzybiarz',        // 'grzybiarz' | 'dziecko' | 'demencja' | 'kryzys' | 'autyzm_niepelnosprawnosc' | 'inne'
+        lpbProfile: 'grzybiarz',      // 'grzybiarz' | 'dziecko' | 'demencja' | 'kryzys' | 'autyzm_niepelnosprawnosc' | 'inne'
         caseRef: '',
         dispatcherNote: '',
+        sariCategories: {
+          stanZdrowia: 2,
+          punktualnosc: 2,
+          okolicznosci: 2,
+          doswiadczenie: 2,
+          kondycja: 2,
+          ubior: 2
+        },
         activeTab: 'tab-ocena',
         logFilter: 'ALL',
         checklistDone: {}
@@ -1447,13 +1661,18 @@
       function loadState() {
         try {
           const saved = safeParseJson(localStorage.getItem(STORAGE_STATE_KEY), null);
-          if (!saved || typeof saved !== 'object') return Object.assign({}, DEFAULT_STATE);
+          if (!saved || typeof saved !== 'object') return Object.assign({}, DEFAULT_STATE, {
+            sariCategories: Object.assign({}, DEFAULT_STATE.sariCategories)
+          });
           return Object.assign({}, DEFAULT_STATE, saved, {
             factors: Array.isArray(saved.factors) ? saved.factors.slice() : [],
+            sariCategories: Object.assign({}, DEFAULT_STATE.sariCategories, (saved.sariCategories && typeof saved.sariCategories === 'object') ? saved.sariCategories : {}),
             checklistDone: (saved.checklistDone && typeof saved.checklistDone === 'object') ? saved.checklistDone : {}
           });
         } catch (err) {
-          return Object.assign({}, DEFAULT_STATE);
+          return Object.assign({}, DEFAULT_STATE, {
+            sariCategories: Object.assign({}, DEFAULT_STATE.sariCategories)
+          });
         }
       }
 
@@ -1493,8 +1712,8 @@
 
       function getAgeGroupLabel(ageNum) {
         if (ageNum === null || Number.isNaN(ageNum)) return 'Nie wybrano wieku';
-        if (ageNum <= 15) return 'Dziecko (1–15 lat)';
-        if (ageNum <= 64) return 'Dorosły / młodzież (16–64 lata)';
+        if (ageNum <= 17) return 'Dziecko / nieletni (1–17 lat)';
+        if (ageNum <= 64) return 'Dorosły (18–64 lata)';
         return 'Senior (65–120 lat)';
       }
 
@@ -1509,960 +1728,964 @@
       }
 
       /**
-       * Silnik skali punktowej SARi:
-       * - Wyłącznie teren miejski: zeruje SARi (= 0 pkt)
-       * - Teren otwarty / las: +4 pkt
-       * - Potwierdzona ścieżka odejścia (DOT) w teren otwarty: +2 pkt
-       * - Brak LKP: -5 pkt
-       * - Wiek: dzieci do 15 lat (+2 pkt), seniorzy 65+ (+2 pkt)
-       * - Czas od kontaktu: <1 (+8), 1 (+6), 2 (+5), 3 (+4), <6 (+3), <12 (+3), <24 (+2), <48 (+1), 48< (+0)
+       * Silnik odwróconej skali punktowej SARi (7–22 pkt, im mniej tym wyższy priorytet):
+       * Reguły twarde (bez punktacji SARi, nadpisują rekomendację):
+       * - Krok 1: Wyłącznie teren miejski -> automatycznie zaleca ODRZUCENIE
+       * - Krok 1: Brak LKP oraz brak ścieżki odejścia -> automatycznie zaleca KONTAKT Z NACZELNIKIEM
+       * - Krok 2: Czas od ostatniego kontaktu <1h, 1h, 2h -> automatycznie zaleca ALARMOWANIE
+       * - Krok 2: Czas od ostatniego kontaktu 48<h -> automatycznie zaleca KONTAKT Z NACZELNIKIEM
+       *
+       * Punktacja SARi (7–22 pkt):
+       * - Wiek: do 17 lat lub 65+ -> 1 pkt, pozostały wiek (18–64 lub brak danych) -> 2 pkt
+       * - Krok 3 (6 kategorii oceny):
+       *   Stan zdrowia (1–3), Punktualność (1–3), Okoliczności zaginięcia (1–4),
+       *   Profil doświadczenia (1–4), Kondycja fizyczna (1–3), Ubiór (1–3)
        *
        * Progi decyzyjne SARi:
-       * - <= 2 pkt (poniżej 3 pkt): Odrzucenie
-       * - 3 – 9 pkt: Kontakt z Naczelnikiem
-       * - 10 – 11 pkt: Stan gotowości
-       * - >= 12 pkt: Natychmiastowe alarmowanie
+       * - 7–11 pkt: Natychmiastowe alarmowanie
+       * - 12–16 pkt: Stan gotowości
+       * - 17–22 pkt: Kontakt z Naczelnikiem
        */
       function evaluateAssessment(st) {
         const isCityOnly = st.terrain === 'tylko_miasto';
-        const isOpenTerrain = st.terrain === 'las_otwarty';
-        const isDotToOpen = st.terrain === 'sciezka_do_lasu';
         const isMissingLkp = st.lkpStatus === 'brak_lkp';
 
         const ageNum = st.age === '' || st.age === null || st.age === undefined ? null : Number(st.age);
         const validAge = ageNum !== null && !Number.isNaN(ageNum) && ageNum >= 1 && ageNum <= 120 ? ageNum : null;
-        const isChildUnder15 = validAge !== null && validAge <= 15;
-        const isSenior65Plus = validAge !== null && validAge >= 65;
-        const agePts = (isChildUnder15 || isSenior65Plus) ? 2 : 0;
+        const isPriorityAge = validAge !== null && (validAge <= 17 || validAge >= 65);
+        const agePts = isPriorityAge ? 1 : 2;
 
         const chosenTile = TIME_TILES.includes(st.timeTile) ? st.timeTile : '1';
-        const timePts = Object.prototype.hasOwnProperty.call(TIME_TILE_POINTS, chosenTile)
-          ? TIME_TILE_POINTS[chosenTile]
-          : 0;
         const isUnder3h = UNDER_3H_TILES.has(chosenTile);
+        const isImmediateAlarmTime = chosenTile === '<1' || chosenTile === '1' || chosenTile === '2';
+        const isOver48hTime = chosenTile === '48<';
 
-        const terrainPts = isCityOnly ? 0 : (isOpenTerrain ? 4 : (isDotToOpen ? 2 : 0));
-        const lkpPts = isMissingLkp ? -5 : 0;
+        const cats = Object.assign({}, DEFAULT_STATE.sariCategories, st.sariCategories || {});
+        const catKeys = Object.keys(SARI_CATEGORIES);
+        let categoriesSum = 0;
 
-        const factors = Array.isArray(st.factors) ? st.factors : [];
-        const hasSuicidalAttempt = factors.includes('suicidal');
-        const hasDemencja = factors.includes('demencja');
-        const hasPsych = factors.includes('zaburzenia_psychiczne');
-        const hasAutism = factors.includes('autyzm');
-        const hasIntellectual = factors.includes('niepelnosprawnosc_intelektualna');
+        const breakdown = [];
 
-        const score = isCityOnly ? 0 : (terrainPts + lkpPts + agePts + timePts);
-
-        const breakdown = [
-          {
-            code: isCityOnly ? '0 pkt (ZERUJE)' : `+${terrainPts} pkt`,
-            title: 'Obszar / ścieżka odejścia (DOT)',
-            active: !isCityOnly,
-            detail: isCityOnly
-              ? 'Wyłącznie teren miejski — zeruje skalę SARi (0 pkt).'
-              : (isOpenTerrain
-                ? 'Teren otwarty / las / trudno dostępny (+4 pkt).'
-                : 'Potwierdzona ścieżka odejścia (DOT) w teren otwarty (+2 pkt).')
-          },
-          {
-            code: isMissingLkp ? '-5 pkt' : '0 pkt',
-            title: 'Dostępność LKP / punktu zaczepienia',
-            active: isMissingLkp,
-            detail: isMissingLkp
-              ? 'Brak LKP oraz ścieżki odejścia (-5 pkt).'
-              : 'Wskazany rejon LKP lub kierunek odejścia (0 pkt).'
-          },
-          {
-            code: `+${agePts} pkt`,
-            title: 'Wiek osoby zaginionej',
-            active: agePts > 0,
-            detail: validAge === null
-              ? 'Nie wybrano wieku (+0 pkt).'
-              : (isChildUnder15
-                ? `${formatAgeYearsLabel(validAge)} — dziecko do 15 lat (+2 pkt).`
-                : (isSenior65Plus
-                  ? `${formatAgeYearsLabel(validAge)} — senior 65+ (+2 pkt).`
-                  : `${formatAgeYearsLabel(validAge)} — przedział 16–64 lata (+0 pkt).`))
-          },
-          {
-            code: `+${timePts} pkt`,
-            title: 'Czas od ostatniego kontaktu',
-            active: timePts > 0,
-            detail: `Wybrany kafel: ${chosenTile} godz. (+${timePts} pkt).`
-          },
-          {
-            code: `SUMA: ${score} pkt`,
-            title: 'Progi decyzyjne SARi',
+        if (isCityOnly) {
+          breakdown.push({
+            code: 'NADPISANIE',
+            title: 'Krok 1: Wyłącznie teren miejski',
             active: true,
-            detail: '≤2 pkt (poniżej 3 pkt): Odrzucenie • 3–9 pkt: Kontakt z Naczelnikiem • 10–11 pkt: Stan gotowości • ≥12 pkt: Natychmiastowe alarmowanie.'
-          }
-        ];
+            detail: 'Automatycznie zaleca odrzucenie zlecenia niezależnie od wyniku SARi.'
+          });
+        } else if (isMissingLkp) {
+          breakdown.push({
+            code: 'NADPISANIE',
+            title: 'Krok 1: Brak LKP / ścieżki odejścia',
+            active: true,
+            detail: 'Automatycznie zaleca kontakt z Naczelnikiem niezależnie od wyniku SARi.'
+          });
+        } else if (isImmediateAlarmTime) {
+          breakdown.push({
+            code: 'NADPISANIE',
+            title: `Krok 2: Czas od kontaktu (${chosenTile} h)`,
+            active: true,
+            detail: 'Czas <1 h, 1 h lub 2 h automatycznie zaleca natychmiastowe alarmowanie niezależnie od wyniku SARi.'
+          });
+        } else if (isOver48hTime) {
+          breakdown.push({
+            code: 'NADPISANIE',
+            title: 'Krok 2: Czas od kontaktu (48< h)',
+            active: true,
+            detail: 'Czas powyżej 48 h automatycznie zaleca kontakt z Naczelnikiem niezależnie od wyniku SARi.'
+          });
+        }
 
-        let recommendation = 'ODRZUCENIE';
-        let headline = 'Odrzucenie zlecenia';
+        breakdown.push({
+          code: `${agePts} pkt`,
+          title: 'Wiek osoby zaginionej',
+          active: isPriorityAge,
+          detail: validAge !== null
+            ? `${formatAgeYearsLabel(validAge)} — ${getAgeGroupLabel(validAge)}`
+            : 'Nie wybrano wieku (domyślnie 2 pkt)'
+        });
+
+        catKeys.forEach((key) => {
+          const catDef = SARI_CATEGORIES[key];
+          const val = Number(cats[key]) || 2;
+          categoriesSum += val;
+          breakdown.push({
+            code: `${val} pkt`,
+            title: catDef.title,
+            active: val === 1,
+            detail: catDef.options[val] || ''
+          });
+        });
+
+        const score = agePts + categoriesSum;
+
+        let recommendation = 'NACZELNIK';
+        let headline = '';
         let explanation = '';
 
         if (isCityOnly) {
           recommendation = 'ODRZUCENIE';
-          headline = 'Odrzucenie zlecenia — wyłącznie teren miejski (SARi = 0 pkt)';
-          explanation = 'Wyłącznie teren miejski bez ścieżki odejścia (DOT) zeruje skalę SARi. Zlecenie poza zakresem działań terenowych OOC.';
-        } else if (score >= 12) {
+          headline = 'Odrzucenie zlecenia — wyłącznie teren miejski';
+          explanation = `Wyłącznie teren miejski bez ścieżki odejścia (DOT) automatycznie zaleca odrzucenie niezależnie od wyniku SARi (${score} pkt).`;
+        } else if (isMissingLkp) {
+          recommendation = 'NACZELNIK';
+          headline = 'Kontakt z Naczelnikiem — brak LKP / ścieżki odejścia';
+          explanation = `Brak danych o LKP oraz brak ścieżki odejścia (DOT) automatycznie zaleca kontakt z Naczelnikiem niezależnie od wyniku SARi (${score} pkt).`;
+        } else if (isImmediateAlarmTime) {
+          recommendation = 'ALARM';
+          headline = `Natychmiastowe alarmowanie — czas od kontaktu (${chosenTile} h)`;
+          explanation = `Czas od ostatniego kontaktu (${chosenTile} h) automatycznie zaleca natychmiastowe alarmowanie ratowników niezależnie od wyniku SARi (${score} pkt).`;
+        } else if (isOver48hTime) {
+          recommendation = 'NACZELNIK';
+          headline = 'Kontakt z Naczelnikiem — czas od kontaktu powyżej 48 h';
+          explanation = `Czas od ostatniego kontaktu (48< h) automatycznie zaleca kontakt z Naczelnikiem Służby Ratowniczej niezależnie od wyniku SARi (${score} pkt).`;
+        } else if (score <= 11) {
           recommendation = 'ALARM';
           headline = 'Natychmiastowe uruchomienie alarmowania ratowników';
-          explanation = `Wynik SARi wynosi ${score} pkt (próg ≥12 pkt) — natychmiastowe alarmowanie zasobów OOC.`;
-        } else if (score >= 10) {
+          explanation = `Wynik SARi wynosi ${score} pkt (przedział 7–11 pkt) — najwyższy priorytet, uruchom alarmowanie zasobów OOC.`;
+        } else if (score <= 16) {
           recommendation = 'GOTOWOŚĆ';
           headline = 'Natychmiastowe wywołanie stanu gotowości sił i środków';
-          explanation = `Wynik SARi wynosi ${score} pkt (próg 10–11 pkt) — wywołaj stan gotowości i przygotuj zespoły.`;
-        } else if (score >= 3) {
+          explanation = `Wynik SARi wynosi ${score} pkt (przedział 12–16 pkt) — wywołaj stan gotowości i przygotuj zespoły.`;
+        } else {
           recommendation = 'NACZELNIK';
           headline = 'Kontakt z Naczelnikiem Służby Ratowniczej';
-          explanation = `Wynik SARi wynosi ${score} pkt (próg 3–9 pkt) — skonsultuj zgłoszenie z Naczelnikiem Służby Ratowniczej.`;
-        } else {
-          recommendation = 'ODRZUCENIE';
-          headline = 'Odrzucenie zlecenia';
-          explanation = `Wynik SARi wynosi ${score} pkt (poniżej progu 3 pkt) — brak przesłanek do uruchomienia działań OOC.`;
+          explanation = `Wynik SARi wynosi ${score} pkt (przedział 17–22 pkt) — skonsultuj zgłoszenie z Naczelnikiem Służby Ratowniczej.`;
         }
 
+        const activeFactors = (Array.isArray(st.factors) ? st.factors : [])
+          .filter((f) => Boolean(FACTOR_LABELS[f]));
+
         return {
-          validAge,
-          ageGroup: getAgeGroupLabel(validAge),
+          score,
           agePts,
-          isChildUnder15,
-          isSenior65Plus,
+          categoriesSum,
+          validAge,
           chosenTile,
           isUnder3h,
-          hasSuicidalAttempt,
-          hasDemencja,
-          hasPsych,
-          hasAutism,
-          hasIntellectual,
-          priorities: breakdown,
-          score,
+          isCityOnly,
+          isMissingLkp,
+          isImmediateAlarmTime,
+          isOver48hTime,
           recommendation,
           headline,
-          explanation
+          explanation,
+          breakdown,
+          activeFactors
         };
       }
 
-      function getLpbTactics(st, evalData) {
+      function getLpbTactics(st, evaluation) {
+        const blocks = [];
         const profile = st.lpbProfile || 'grzybiarz';
-        const hasDotFromCity = st.terrain === 'sciezka_do_lasu';
 
-        const baseByProfile = {
+        const profileMap = {
           grzybiarz: {
-            name: 'Grzybiarz / spacerowicz w terenie leśnym',
-            behavior: 'Często schodzi ze ścieżki w poszukiwaniu runa lub skrótu, traci orientację i podąża w dół stoku lub wzdłuż cieków wodnych/linii prowadzących.',
-            zones: 'Szlaki, dukty leśne, skraje młodników, strumienie, doliny oraz punkty wyjścia z lasu.',
-            resources: ['Zespoły piesze (patrole liniowe i szybkie trójki)', 'Dron z kamerą dzienną / termowizyjną nad polanami i młodnikami', 'Przewodnik z psem tropiącym (mantrail/terenowy)']
+            title: 'Profil LPB: Grzybiarz / spacerowicz w terenie leśnym',
+            behavior: 'Zwykle dezorientacja w terenie, podążanie w dół zbocza lub wzdłuż linii prowadzących (cieki wodne, dukty, linie energetyczne). Możliwy uraz kończyny.',
+            zones: 'Linie prowadzące, dna dolin, skrzyżowania dróg leśnych, wiatrołomy i gęste młodniki.',
+            resources: 'Szybkie trójki na główne dukty, dron z termowizją, psy terenowe oraz zespół z wyposażeniem KPP/noszami.'
           },
           dziecko: {
-            name: 'Dziecko / młodzież w terenie otwartym lub leśnym',
-            behavior: 'Może przemieszczać się na krótszym dystansie lub reagować impulsem; w sytuacjach stresowych bywa trudne do zauważenia i może nie odpowiadać na wołanie.',
-            zones: 'Okolice punktu ostatniego kontaktu (LKP/DOT), rowy, zbiorniki wodne, gęste zarośla, zwalone drzewa.',
-            resources: ['Natychmiastowe przeszukanie strefy bliskiej wokół LKP/DOT', 'Psy ratownicze (mantrail oraz terenowe)', 'Zabezpieczenie cieków wodnych i akwenów']
+            title: 'Profil LPB: Dziecko / młodzież w terenie otwartym lub leśnym',
+            behavior: 'Młodsze dzieci mają krótki promień odejścia i często chowają się w ciasnych miejscach; starsze korzystają ze ścieżek i skrótów.',
+            zones: 'Najbliższe otoczenie LKP, rowy, studnie, zbiorniki wodne, zabudowania gospodarcze, ścieżki leśne.',
+            resources: 'Szczelne sprawdzenie strefy bliskiej i wszelkich akwenów, szybkie trójki na ścieżki, psy mantrail i terenowe.'
           },
           demencja: {
-            name: 'Osoba z demencją / wędrująca bez celu',
-            behavior: 'Porusza się po linii najmniejszego oporu (drogi, ścieżki, rowy), może nie reagować na wołanie ani na swoje imię, ryzyko szybkiego wychłodzenia.',
-            zones: 'Ścieżki, drogi leśne/polne, rowy przydrożne, gęste zarośla zatrzymujące marsz.',
-            resources: ['Szybkie sprawdzenie dróg, ścieżek i rowów w kierunku odejścia', 'Pies mantrail na świeżym śladzie oraz dron termowizyjny', 'Zespoły medyczne / KPP pod kątem hipotermii']
+            title: 'Profil LPB: Osoba z demencją',
+            behavior: 'Porusza się po linii najmniejszego oporu (drogi, ścieżki), często nie woła o pomoc i nie odpowiada na nawoływanie. Zatrzymuje się na przeszkodzie lub w gęstwinie.',
+            zones: 'Pobocza dróg i duktów (pas 20–50 m), rowy przydrożne, zarośla, ogrodzenia, strefa 500 m – 2 km od LKP.',
+            resources: 'Szybkie trójki wzdłuż dróg i pasów przydrożnych, pies mantrail od LKP/DOT, psy terenowe do gęstwin, termowizja.'
           },
           kryzys: {
-            name: 'Osoba w kryzysie / zaburzeniach psychicznych lub suicydalnym',
-            behavior: 'Może unikać kontaktu z ludźmi, wybierać miejsca odludne, zacienione, skraje lasu, cieki wodne lub tereny o utrudnionym dostępie.',
-            zones: 'Odludne fragmenty lasu, linie brzegowe, skarpy, gęste zadrzewienia, miejsca wskazane w śladach.',
-            resources: ['Dyskretne i szybkie przeszukanie miejsc odludnych oraz wód', 'Dron termowizyjny i zespoły piesze', 'Ścisła koordynacja z Policją i ZRM']
+            title: 'Profil LPB: Osoba w kryzysie / zaburzeniach psychicznych lub suicydalnym',
+            behavior: 'Często przebywa blisko LKP lub porzuconego pojazdu; możliwe celowe unikanie służb i ukrywanie się.',
+            zones: 'Krawędź lasu, punkty widokowe, wiadukty, opuszczone budynki, polany i miejsca odosobnione.',
+            resources: 'Szybkie zespoły na krawędź lasu i punkty charakterystyczne, termowizja, mantrail, ścisła współpraca z Policją.'
           },
           autyzm_niepelnosprawnosc: {
-            name: 'Osoba w spektrum autyzmu lub z niepełnosprawnością intelektualną',
-            behavior: 'Może reagować silnie na bodźce słuchowe/wzrokowe, nie odpowiadać na nawoływanie lub kierować się w stronę wody, światła, ogrodzeń lub zamkniętych przestrzeni terenowych.',
-            zones: 'Zbiorniki i cieki wodne, gęste zarośla, wykopy, budynki gospodarcze na skraju lasu, drogi i ścieżki w pobliżu DOT.',
-            resources: ['Przeszukanie wód, rowów i gęstych zarośli w promieniu od LKP/DOT', 'Ograniczenie hałasu i syren w rejonie czułym na bodźce, wsparcie K9 i drona', 'Współpraca z opiekunami znającymi upodobania osoby']
+            title: 'Profil LPB: Autyzm lub niepełnosprawność intelektualna',
+            behavior: 'Silne przyciąganie do wody, torów, świateł lub ruchomych obiektów. Możliwy brak reakcji na wołanie oraz ucieczka przed hałasem i syrenami.',
+            zones: 'WSZYSTKIE pobliskie zbiorniki wodne, rowy melioracyjne, rzeki, tory kolejowe, ciasne kryjówki.',
+            resources: 'PRIORYTET: natychmiastowe sprawdzenie wody. Ciche przeszukanie bez syren, psy terenowe, drony z termowizją.'
           },
           inne: {
-            name: 'Ogólny profil terenowy LPB',
-            behavior: 'Zależny od kondycji fizycznej, pogody oraz znajomości terenu; ruch często wzdłuż wyraźnych linii prowadzących.',
-            zones: 'Główne ścieżki, dukty, skrzyżowania szlaków i cieki wodne w promieniu od LKP/DOT.',
-            resources: ['Zespoły piesze z łącznością radiową', 'Wsparcie dronowe / K9 w zależności od dostępności']
+            title: 'Profil LPB: Inny profil terenowy',
+            behavior: 'Brak jednoznacznego wzorca — kluczowy szybki wywiad z rodziną i Policją o nawykach i celu wyjścia.',
+            zones: 'Główne kierunki odejścia od LKP/DOT oraz pobliskie linie prowadzące.',
+            resources: 'Szybkie trójki na główne ciągi komunikacyjne, pies mantrail od LKP, równoległy wywiad planisty.'
           }
         };
 
-        const chosen = baseByProfile[profile] || baseByProfile.inne;
-        const resources = chosen.resources.slice();
+        const base = profileMap[profile] || profileMap.inne;
+        blocks.push(base);
 
-        if (evalData.hasSuicidalAttempt) {
-          resources.unshift('UWAGA LPB (Próba samobójcza): Priorytetowe sprawdzenie krawędzi lasu, punktów widokowych, mostów i miejsc odludnych blisko LKP');
-        }
-        if (evalData.hasAutism) {
-          resources.unshift('UWAGA LPB (Autyzm): Natychmiastowe sprawdzenie wszelkich zbiorników/cieków wodnych i ciche przeszukanie bez nadmiernego hałasu');
-        }
-        if (hasDotFromCity) {
-          resources.unshift('Weryfikacja i zabezpieczenie punktu wejścia (DOT) z miasta w teren otwarty/las (monitoring / świadek / ślad)');
-        }
-        if (evalData.isUnder3h) {
-          resources.unshift('Priorytet czasu (≤3h): natychmiastowe wyznaczenie punktów blokadowych i sprawdzenie najbliższych kierunków odejścia');
+        if (st.terrain === 'sciezka_do_lasu') {
+          blocks.push({
+            title: 'Wskazówka DOT (Miasto → Teren otwarty / las)',
+            behavior: 'Potwierdzona ścieżka odejścia pozwala zawęzić początkowy sektor działań.',
+            zones: 'Punkt wejścia w teren z monitoringu lub relacji świadka oraz pierwsze skrzyżowania duktów.',
+            resources: 'Zabezpiecz punkt wejścia dla psa mantrail, skieruj szybkie trójki w głąb kierunku odejścia.'
+          });
         }
 
-        return {
-          profileName: chosen.name,
-          behavior: chosen.behavior,
-          zones: chosen.zones,
-          resources
-        };
+        if (evaluation.activeFactors.length > 0) {
+          blocks.push({
+            title: 'Uwzględnione choroby i zdarzenia',
+            behavior: evaluation.activeFactors.map((k) => FACTOR_LABELS[k]).join(', '),
+            zones: 'Dostosuj strefy priorytetowe do stanu psychofizycznego osoby (woda, pobocza, krawędź lasu).',
+            resources: 'Przekaż informację o stanie zdrowia/zdarzeniach zespołom terenowym przed wyjściem w sektor.'
+          });
+        }
+
+        return blocks;
       }
 
-      const CHECKLIST_ITEMS = [
-        'Zweryfikowano, że zgłoszenie dotyczy terenu otwartego/lasu lub posiada ścieżkę odejścia (DOT) w taki teren.',
-        'Ustalono i zanotowano punkt LKP / kierunek odejścia (DOT) oraz kontakt do dyżurnego Policji.',
-        'Zweryfikowano punktację SARi (teren, LKP, wiek ≤15 lub 65+, czas od ostatniego kontaktu) oraz czynniki LPB.',
-        'Wybrano właściwą akcję dyspozytorską (Alarmowanie / Gotowość / Kontakt z Naczelnikiem / Odrzucenie) i zapisano wpis w dzienniku.',
-        'Przekazano jasny komunikat z rejonem koncentracji, profilem LPB oraz zasadami bezpieczeństwa.'
-      ];
-
-      function formatFactorsPolish(factors) {
-        if (!Array.isArray(factors) || factors.length === 0) return 'brak zaznaczonych';
-        return factors.map((key) => FACTOR_LABELS[key] || key).join(', ');
-      }
-
-      function buildDispatchTemplate(st, evalData, tactics) {
-        const ageText = evalData.validAge !== null ? formatAgeYearsLabel(evalData.validAge) : 'brak danych';
-        const timeText = `${evalData.chosenTile} godz.`;
-        const terrainLabel = {
-          las_otwarty: 'Teren otwarty / las / trudno dostępny (+4)',
-          sciezka_do_lasu: 'Miasto -> potwierdzona ścieżka odejścia (DOT) w teren otwarty/las (+2)',
-          tylko_miasto: 'Wyłącznie miasto (zeruje SARi)'
-        }[st.terrain] || st.terrain;
-
-        const factorsText = formatFactorsPolish(st.factors);
-
-        const lines = [
-          `[SARi OOC] DECYZJA: ${evalData.recommendation} (SARi: ${evalData.score} pkt)`,
-          `Obszar/DOT: ${terrainLabel} | LKP: ${st.lkpStatus === 'jest_lkp' ? 'Jest' : 'Brak (-5)'}`,
-          `Osoba: wiek ${ageText}, płeć: ${st.sex}, czas od kontaktu: ${timeText}`,
-          `Czynniki LPB: ${factorsText}`,
-          `Profil LPB: ${tactics.profileName}`
-        ];
-
-        if (st.caseRef) lines.push(`Sprawa/Rejon: ${st.caseRef}`);
-        if (st.dispatcherNote) lines.push(`Uwagi: ${st.dispatcherNote}`);
-        lines.push(`Strefy LPB: ${tactics.zones}`);
-
-        return lines.join('\n');
-      }
-
-      function createManifestObject() {
-        return {
-          name: 'SAR-Index OOC — Asystent Dyspozytora (LPB)',
-          short_name: 'SARi OOC',
-          description: 'Aplikacja wspierająca decyzje dyspozytora OOC w poszukiwaniach osób zaginionych (skala SARi, LPB, tryb offline).',
-          start_url: './',
-          scope: './',
-          display: 'standalone',
-          background_color: '#f8fafc',
-          theme_color: '#0f172a',
-          lang: 'pl',
-          icons: [
-            {
-              src: './icon-192.png',
-              sizes: '192x192',
-              type: 'image/png'
-            },
-            {
-              src: './icon-512.png',
-              sizes: '512x512',
-              type: 'image/png'
-            }
-          ]
-        };
-      }
-
-      function createServiceWorkerScript() {
+      function getChecklistItems(rec) {
+        if (rec === 'ALARM') {
+          return [
+            'Uruchom natychmiastowe alarmowanie ratowników OOC.',
+            'Powiadom Naczelnika Służby Ratowniczej o alarmie i wyniku SARi.',
+            'Potwierdź z Dyżurnym Policji dokładny punkt LKP/DOT oraz osobę do kontaktu.',
+            'Zabezpiecz kluczowe zasoby pod profil LPB (K9, drony z termowizją, szybkie trójki).',
+            'Zapisz decyzję w dzienniku operacyjnym.'
+          ];
+        }
+        if (rec === 'GOTOWOŚĆ') {
+          return [
+            'Wyślij komunikat o STANIE GOTOWOŚCI do ratowników z przewidywanym czasem wyjazdu.',
+            'Skonsultuj gotowość zasobów (K9, drony, zespoły) z Naczelnikiem.',
+            'Ustal z Policją postęp weryfikacji (monitoring, logowanie BTS, wywiad).',
+            'Przygotuj mapy obszaru wokół LKP/DOT i zapisz decyzję w dzienniku.'
+          ];
+        }
+        if (rec === 'NACZELNIK') {
+          return [
+            'Skontaktuj się telefonicznie z Naczelnikiem Służby Ratowniczej.',
+            'Dopytaj Policję o brakujące dane (LKP, kierunek odejścia DOT, stan zdrowia).',
+            'Wstrzymaj masowe alarmowanie do decyzji Naczelnika.',
+            'Zaktualizuj ocenę po napływie nowych informacji i zapisz wpis w dzienniku.'
+          ];
+        }
         return [
-          "const CACHE_NAME = 'sar-index-ooc-cache-v3';",
-          "const CORE_ASSETS = ['./', './index.html', './manifest.json'];",
-          "",
-          "self.addEventListener('install', (event) => {",
-          "  event.waitUntil(",
-          "    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})",
-          "  );",
-          "  self.skipWaiting();",
-          "});",
-          "",
-          "self.addEventListener('activate', (event) => {",
-          "  event.waitUntil(",
-          "    caches.keys().then((keys) => Promise.all(",
-          "      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))",
-          "    ))",
-          "  );",
-          "  self.clients.claim();",
-          "});",
-          "",
-          "self.addEventListener('fetch', (event) => {",
-          "  if (event.request.method !== 'GET') return;",
-          "  event.respondWith(",
-          "    caches.match(event.request).then((cached) => cached || fetch(event.request).catch(() => caches.match('./index.html')))",
-          "  );",
-          "});"
+          'Poinformuj zgłaszającego / Policję o odrzuceniu zlecenia (wyłącznie teren miejski bez DOT).',
+          'Zaznacz gotowość ponownej oceny, jeśli pojawi się potwierdzona ścieżka odejścia w teren otwarty/las.',
+          'Zapisz odmowę wraz z uzasadnieniem w dzienniku dyspozytorskim.'
+        ];
+      }
+
+      function buildDispatchMessage(st, ev) {
+        const nowStr = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+        const ref = st.caseRef.trim() || 'brak nr sprawy';
+        const note = st.dispatcherNote.trim() || 'brak uwag';
+        const ageText = ev.validAge !== null ? `${ev.validAge} l.` : 'wiek nieznany';
+        const terrainMap = {
+          las_otwarty: 'teren otwarty / las',
+          sciezka_do_lasu: 'miasto z DOT w teren otwarty / las',
+          tylko_miasto: 'wyłącznie teren miejski'
+        };
+        const factorsText = ev.activeFactors.length
+          ? ev.activeFactors.map((k) => FACTOR_LABELS[k]).join(', ')
+          : 'brak zaznaczonych';
+
+        let header = 'KOMUNIKAT DYSPOZYTORA OOC';
+        if (ev.recommendation === 'ALARM') header = 'ALARM POSZUKIWAWCZY OOC — NATYCHMIASTOWE ALARMOWANIE';
+        else if (ev.recommendation === 'GOTOWOŚĆ') header = 'STAN GOTOWOŚCI OOC';
+        else if (ev.recommendation === 'NACZELNIK') header = 'KONSULTACJA Z NACZELNIKIEM SŁUŻBY RATOWNICZEJ';
+        else if (ev.recommendation === 'ODRZUCENIE') header = 'NOTATKA DYSPOZYTORSKA — ODRZUCENIE ZLECENIA';
+
+        return [
+          `${header} (${nowStr})`,
+          `Sprawa / Rejon: ${ref}`,
+          `Rekomendacja: ${ev.recommendation} | SARi: ${ev.score} pkt`,
+          `Obszar: ${terrainMap[st.terrain] || st.terrain} | LKP: ${st.lkpStatus === 'jest_lkp' ? 'wskazane' : 'brak'}`,
+          `Osoba: ${st.sex}, ${ageText} | Czas od kontaktu: ${ev.chosenTile} h`,
+          `Choroby/zdarzenia: ${factorsText}`,
+          `Uwagi: ${note}`
         ].join('\n');
       }
 
-      function triggerFileDownload(filename, content, mimeType) {
+      // Referencje DOM
+      const els = {
+        metaThemeColor: document.getElementById('metaThemeColor'),
+        netStatusPill: document.getElementById('netStatusPill'),
+        netStatusText: document.getElementById('netStatusText'),
+        btnThemeToggle: document.getElementById('btnThemeToggle'),
+        btnResetForm: document.getElementById('btnResetForm'),
+        tabButtons: document.querySelectorAll('.tab-btn'),
+        tabPanels: document.querySelectorAll('.tab-panel'),
+        logCounterTab: document.getElementById('logCounterTab'),
+
+        terrainOptions: document.getElementById('terrainOptions'),
+        lkpOptions: document.getElementById('lkpOptions'),
+        ageSelect: document.getElementById('ageSelect'),
+        sexSelect: document.getElementById('sexSelect'),
+        derivedAgeGroup: document.getElementById('derivedAgeGroup'),
+        timeTilesContainer: document.getElementById('timeTilesContainer'),
+        riskFactorsList: document.getElementById('riskFactorsList'),
+        lpbProfileSelect: document.getElementById('lpbProfileSelect'),
+        caseRefInput: document.getElementById('caseRefInput'),
+        dispatcherNoteInput: document.getElementById('dispatcherNoteInput'),
+        sariLists: document.querySelectorAll('[data-sari-cat]'),
+
+        recommendationBox: document.getElementById('recommendationBox'),
+        recBadge: document.getElementById('recBadge'),
+        recScorePill: document.getElementById('recScorePill'),
+        recHeadline: document.getElementById('recHeadline'),
+        recExplanation: document.getElementById('recExplanation'),
+        prioritySummaryList: document.getElementById('prioritySummaryList'),
+        actionButtons: document.querySelectorAll('.btn-action[data-action]'),
+        actionFeedback: document.getElementById('actionFeedback'),
+        cardActionFeedback: document.getElementById('cardActionFeedback'),
+
+        cardDecisionSummary: document.getElementById('cardDecisionSummary'),
+        lpbTacticsContainer: document.getElementById('lpbTacticsContainer'),
+        dispatcherChecklist: document.getElementById('dispatcherChecklist'),
+        dispatchTemplateBox: document.getElementById('dispatchTemplateBox'),
+        btnCopyTemplate: document.getElementById('btnCopyTemplate'),
+        btnGoToLog: document.getElementById('btnGoToLog'),
+        copyFeedback: document.getElementById('copyFeedback'),
+
+        logFilterButtons: document.getElementById('logFilterButtons'),
+        btnExportTxt: document.getElementById('btnExportTxt'),
+        btnExportJson: document.getElementById('btnExportJson'),
+        btnClearLog: document.getElementById('btnClearLog'),
+        logListContainer: document.getElementById('logListContainer'),
+
+        swStatusText: document.getElementById('swStatusText'),
+        btnDownloadManifest: document.getElementById('btnDownloadManifest'),
+        btnDownloadSw: document.getElementById('btnDownloadSw'),
+        manifestPreview: document.getElementById('manifestPreview'),
+        swPreview: document.getElementById('swPreview')
+      };
+
+      let state = loadState();
+      let logs = loadLogs();
+
+      function showBanner(el, message) {
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add('is-visible');
+        clearTimeout(el._hideTimer);
+        el._hideTimer = setTimeout(() => {
+          el.classList.remove('is-visible');
+        }, 3200);
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (els.metaThemeColor) {
+          els.metaThemeColor.setAttribute('content', isDark ? '#090e1a' : '#0f172a');
+        }
+        if (els.btnThemeToggle) {
+          els.btnThemeToggle.textContent = isDark ? '☀️ Tryb jasny' : '🌙 Tryb ciemny';
+        }
         try {
-          const blob = new Blob([content], { type: mimeType });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = filename;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
         } catch (err) {
-          // Bezpieczny fallback
+          // Ignoruj
         }
       }
 
-      function registerOfflineServiceWorker(statusEl) {
-        if (!('serviceWorker' in navigator)) {
-          if (statusEl) statusEl.textContent = 'Przeglądarka nie wspiera Service Workerów (dane lokalne w localStorage nadal działają).';
-          return;
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(STORAGE_THEME_KEY);
+        } catch (err) {
+          saved = null;
         }
-
-        const swCode = createServiceWorkerScript();
-        const isHttpContext = window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-
-        if (isHttpContext) {
-          navigator.serviceWorker.register('./sw.js').then(
-            () => {
-              if (statusEl) statusEl.textContent = 'Service Worker zarejestrowany (./sw.js) — gotowość do pracy offline.';
-            },
-            () => {
-              try {
-                const blobUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
-                navigator.serviceWorker.register(blobUrl).then(
-                  () => {
-                    if (statusEl) statusEl.textContent = 'Aktywny roboczy Service Worker w pamięci sesji (pobierz sw.js dla hostingu produkcyjnego).';
-                  },
-                  () => {
-                    if (statusEl) statusEl.textContent = 'Tryb lokalny aktywny (localStorage zapisuje stan i dziennik bez internetu).';
-                  }
-                );
-              } catch (err) {
-                if (statusEl) statusEl.textContent = 'Tryb lokalny aktywny.';
-              }
-            }
-          );
-        } else if (statusEl) {
-          statusEl.textContent = 'Uruchomiono z pliku lokalnego — pełna obsługa formularza i dziennika offline (dla pełnego PWA zalecany serwer HTTPS).';
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          applyTheme('dark');
+        } else {
+          applyTheme('light');
         }
       }
 
-      document.addEventListener('DOMContentLoaded', function () {
-        let state = loadState();
-        let logs = loadLogs();
-
-        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
-        const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
-        const netStatusPill = document.getElementById('netStatusPill');
-        const netStatusText = document.getElementById('netStatusText');
-        const btnThemeToggle = document.getElementById('btnThemeToggle');
-        const metaThemeColor = document.getElementById('metaThemeColor');
-        const btnResetForm = document.getElementById('btnResetForm');
-        const logCounterTab = document.getElementById('logCounterTab');
-
-        const ageSelect = document.getElementById('ageSelect');
-        const sexSelect = document.getElementById('sexSelect');
-        const derivedAgeGroup = document.getElementById('derivedAgeGroup');
-        const timeTileButtons = Array.from(document.querySelectorAll('.time-tile-btn'));
-        const lpbProfileSelect = document.getElementById('lpbProfileSelect');
-        const caseRefInput = document.getElementById('caseRefInput');
-        const dispatcherNoteInput = document.getElementById('dispatcherNoteInput');
-
-        const recommendationBox = document.getElementById('recommendationBox');
-        const recBadge = document.getElementById('recBadge');
-        const recScorePill = document.getElementById('recScorePill');
-        const recHeadline = document.getElementById('recHeadline');
-        const recExplanation = document.getElementById('recExplanation');
-        const actionFeedback = document.getElementById('actionFeedback');
-        const prioritySummaryList = document.getElementById('prioritySummaryList');
-
-        const cardDecisionSummary = document.getElementById('cardDecisionSummary');
-        const cardActionFeedback = document.getElementById('cardActionFeedback');
-        const lpbTacticsContainer = document.getElementById('lpbTacticsContainer');
-        const dispatcherChecklist = document.getElementById('dispatcherChecklist');
-        const dispatchTemplateBox = document.getElementById('dispatchTemplateBox');
-        const btnCopyTemplate = document.getElementById('btnCopyTemplate');
-        const btnGoToLog = document.getElementById('btnGoToLog');
-        const copyFeedback = document.getElementById('copyFeedback');
-
-        const logFilterButtons = Array.from(document.querySelectorAll('#logFilterButtons button'));
-        const btnExportTxt = document.getElementById('btnExportTxt');
-        const btnExportJson = document.getElementById('btnExportJson');
-        const btnClearLog = document.getElementById('btnClearLog');
-        const logListContainer = document.getElementById('logListContainer');
-
-        const swStatusText = document.getElementById('swStatusText');
-        const btnDownloadManifest = document.getElementById('btnDownloadManifest');
-        const btnDownloadSw = document.getElementById('btnDownloadSw');
-        const manifestPreview = document.getElementById('manifestPreview');
-        const swPreview = document.getElementById('swPreview');
-
-        // Wypełnienie listy wieku od 1 roku do 120 lat
-        function populateAgeSelect() {
-          if (!ageSelect) return;
-          const frag = document.createDocumentFragment();
-          for (let i = 1; i <= 120; i++) {
-            const opt = document.createElement('option');
-            opt.value = String(i);
-            opt.textContent = formatAgeYearsLabel(i);
-            frag.appendChild(opt);
-          }
-          ageSelect.appendChild(frag);
+      function updateNetworkBadge() {
+        const online = navigator.onLine !== false;
+        if (els.netStatusPill) {
+          els.netStatusPill.classList.toggle('is-offline', !online);
         }
-        populateAgeSelect();
-
-        function applyTheme(theme) {
-          const isDark = theme === 'dark';
-          if (isDark) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-          } else {
-            document.documentElement.removeAttribute('data-theme');
-          }
-          if (metaThemeColor) {
-            metaThemeColor.setAttribute('content', isDark ? '#090e1a' : '#0f172a');
-          }
-          if (btnThemeToggle) {
-            btnThemeToggle.textContent = isDark ? '☀️ Tryb jasny' : '🌙 Tryb ciemny';
-            btnThemeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-          }
+        if (els.netStatusText) {
+          els.netStatusText.textContent = online ? 'Online' : 'Offline';
         }
+      }
 
-        function getInitialTheme() {
-          try {
-            const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
-            if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
-          } catch (err) {
-            // Ignoruj brak dostępu do localStorage
-          }
-          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return 'dark';
-          }
-          return 'light';
+      function populateAgeSelect() {
+        if (!els.ageSelect) return;
+        els.ageSelect.innerHTML = '<option value="">-- Wybierz wiek (1–120 lat) --</option>';
+        for (let i = 1; i <= 120; i++) {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = formatAgeYearsLabel(i);
+          els.ageSelect.appendChild(opt);
         }
+      }
 
-        if (btnThemeToggle) {
-          btnThemeToggle.addEventListener('click', function () {
-            const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            const nextTheme = isCurrentlyDark ? 'light' : 'dark';
-            applyTheme(nextTheme);
-            try {
-              localStorage.setItem(STORAGE_THEME_KEY, nextTheme);
-            } catch (err) {
-              // Bezpieczny fallback
-            }
-          });
-        }
-
-        function updateNetworkBadge() {
-          const online = typeof navigator !== 'undefined' ? navigator.onLine : true;
-          if (netStatusPill) {
-            netStatusPill.classList.toggle('is-offline', !online);
-          }
-          if (netStatusText) {
-            netStatusText.textContent = online ? 'Online' : 'Offline';
-          }
-        }
-
-        function setActiveTab(tabId) {
-          const validIds = tabPanels.map((p) => p.id);
-          const target = validIds.includes(tabId) ? tabId : 'tab-ocena';
-          state.activeTab = target;
-          saveState(state);
-
-          tabButtons.forEach((btn) => {
-            const active = btn.getAttribute('data-tab') === target;
-            btn.classList.toggle('is-active', active);
-            btn.setAttribute('aria-selected', active ? 'true' : 'false');
-          });
-
-          tabPanels.forEach((panel) => {
-            panel.classList.toggle('is-active', panel.id === target);
-          });
-        }
-
-        tabButtons.forEach((btn) => {
-          btn.addEventListener('click', function () {
-            const target = this.getAttribute('data-tab');
-            if (target) setActiveTab(target);
-          });
+      function setActiveTab(tabId) {
+        state.activeTab = tabId;
+        saveState(state);
+        els.tabButtons.forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+        els.tabPanels.forEach((panel) => {
+          panel.classList.toggle('is-active', panel.id === tabId);
+        });
+      }
 
-        function syncInputsFromState() {
-          document.querySelectorAll('#terrainOptions .option-card').forEach((card) => {
+      function syncInputsFromState() {
+        // Teren
+        if (els.terrainOptions) {
+          els.terrainOptions.querySelectorAll('.option-card').forEach((card) => {
             const radio = card.querySelector('input[type="radio"]');
             const selected = radio && radio.value === state.terrain;
-            if (radio) radio.checked = Boolean(selected);
+            if (radio) radio.checked = selected;
             card.classList.toggle('is-selected', Boolean(selected));
           });
+        }
 
-          document.querySelectorAll('#lkpOptions .option-card').forEach((card) => {
+        // LKP
+        if (els.lkpOptions) {
+          els.lkpOptions.querySelectorAll('.option-card').forEach((card) => {
             const radio = card.querySelector('input[type="radio"]');
             const selected = radio && radio.value === state.lkpStatus;
-            if (radio) radio.checked = Boolean(selected);
+            if (radio) radio.checked = selected;
             card.classList.toggle('is-selected', Boolean(selected));
           });
+        }
 
-          if (ageSelect) ageSelect.value = state.age != null ? String(state.age) : '';
-          if (sexSelect) sexSelect.value = state.sex || 'Nie podano / Inna';
+        // Wiek, płeć, profil, uwagi
+        if (els.ageSelect) els.ageSelect.value = state.age || '';
+        if (els.sexSelect) els.sexSelect.value = state.sex || 'Nie podano / Inna';
+        if (els.lpbProfileSelect) els.lpbProfileSelect.value = state.lpbProfile || 'grzybiarz';
+        if (els.caseRefInput) els.caseRefInput.value = state.caseRef || '';
+        if (els.dispatcherNoteInput) els.dispatcherNoteInput.value = state.dispatcherNote || '';
 
-          timeTileButtons.forEach((btn) => {
-            const tile = btn.getAttribute('data-time');
-            btn.classList.toggle('is-selected', tile === state.timeTile);
+        // Kafelki czasu
+        if (els.timeTilesContainer) {
+          els.timeTilesContainer.querySelectorAll('.time-tile-btn').forEach((btn) => {
+            btn.classList.toggle('is-selected', btn.dataset.time === state.timeTile);
           });
+        }
 
-          document.querySelectorAll('#riskFactorsList .option-card').forEach((card) => {
+        // Choroby / zdarzenia
+        if (els.riskFactorsList) {
+          els.riskFactorsList.querySelectorAll('.option-card').forEach((card) => {
             const cb = card.querySelector('input[type="checkbox"]');
-            const checked = cb && Array.isArray(state.factors) && state.factors.includes(cb.value);
+            const checked = cb && state.factors.includes(cb.value);
             if (cb) cb.checked = Boolean(checked);
             card.classList.toggle('is-selected', Boolean(checked));
           });
-
-          if (lpbProfileSelect) lpbProfileSelect.value = state.lpbProfile || 'grzybiarz';
-          if (caseRefInput) caseRefInput.value = state.caseRef || '';
-          if (dispatcherNoteInput) dispatcherNoteInput.value = state.dispatcherNote || '';
         }
 
-        function renderChecklist() {
-          if (!dispatcherChecklist) return;
-          dispatcherChecklist.innerHTML = CHECKLIST_ITEMS.map((itemText, idx) => {
-            const done = Boolean(state.checklistDone && state.checklistDone[idx]);
-            return `
-              <label class="check-row">
-                <input type="checkbox" data-check-idx="${idx}" ${done ? 'checked' : ''}>
-                <span style="${done ? 'text-decoration: line-through; opacity: 0.72;' : ''}">${escapeHtml(itemText)}</span>
-              </label>
-            `;
-          }).join('');
+        // Krok 3: kategorie SARi
+        els.sariLists.forEach((list) => {
+          const cat = list.dataset.sariCat;
+          const currentVal = String((state.sariCategories && state.sariCategories[cat]) || 2);
+          list.querySelectorAll('.option-card').forEach((card) => {
+            const radio = card.querySelector('input[type="radio"]');
+            const selected = radio && radio.value === currentVal;
+            if (radio) radio.checked = Boolean(selected);
+            card.classList.toggle('is-selected', Boolean(selected));
+          });
+        });
+      }
 
-          dispatcherChecklist.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
-            cb.addEventListener('change', function () {
-              const idx = this.getAttribute('data-check-idx');
-              if (!state.checklistDone || typeof state.checklistDone !== 'object') {
-                state.checklistDone = {};
-              }
-              state.checklistDone[idx] = this.checked;
-              saveState(state);
-              renderChecklist();
-            });
+      function renderChecklist(rec) {
+        if (!els.dispatcherChecklist) return;
+        const items = getChecklistItems(rec);
+        els.dispatcherChecklist.innerHTML = '';
+
+        items.forEach((text, idx) => {
+          const key = `${rec}_${idx}`;
+          const checked = Boolean(state.checklistDone && state.checklistDone[key]);
+          const label = document.createElement('label');
+          label.className = 'check-row';
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.addEventListener('change', () => {
+            if (!state.checklistDone || typeof state.checklistDone !== 'object') {
+              state.checklistDone = {};
+            }
+            state.checklistDone[key] = cb.checked;
+            saveState(state);
+          });
+
+          const span = document.createElement('span');
+          span.textContent = text;
+          if (checked) {
+            span.style.textDecoration = 'line-through';
+            span.style.opacity = '0.7';
+          }
+          cb.addEventListener('change', () => {
+            span.style.textDecoration = cb.checked ? 'line-through' : 'none';
+            span.style.opacity = cb.checked ? '0.7' : '1';
+          });
+
+          label.appendChild(cb);
+          label.appendChild(span);
+          els.dispatcherChecklist.appendChild(label);
+        });
+      }
+
+      function renderLogs() {
+        if (els.logCounterTab) {
+          els.logCounterTab.textContent = String(logs.length);
+        }
+        if (!els.logListContainer) return;
+
+        // Aktualizuj wygląd przycisków filtra
+        if (els.logFilterButtons) {
+          els.logFilterButtons.querySelectorAll('button[data-filter]').forEach((btn) => {
+            const isAct = btn.dataset.filter === state.logFilter;
+            btn.className = isAct ? 'btn-primary-sm' : 'btn-neutral';
           });
         }
 
-        function renderAll() {
-          const evalData = evaluateAssessment(state);
-          const tactics = getLpbTactics(state, evalData);
+        const filtered = state.logFilter === 'ALL'
+          ? logs
+          : logs.filter((entry) => entry.action === state.logFilter);
 
-          if (derivedAgeGroup) {
-            derivedAgeGroup.innerHTML = `Grupa wiekowa LPB: <strong>${escapeHtml(evalData.ageGroup)}</strong> • Punkty SARi za wiek: <strong>+${evalData.agePts} pkt</strong>`;
-          }
+        if (filtered.length === 0) {
+          els.logListContainer.innerHTML = '<div class="empty-state">Brak zapisanych decyzji dla wybranego filtra.</div>';
+          return;
+        }
 
-          if (recommendationBox) {
-            recommendationBox.classList.remove('rec-alarm', 'rec-standby', 'rec-chief', 'rec-reject');
-            const recClassMap = {
-              ALARM: 'rec-alarm',
-              GOTOWOŚĆ: 'rec-standby',
-              NACZELNIK: 'rec-chief',
-              ODRZUCENIE: 'rec-reject'
-            };
-            recommendationBox.classList.add(recClassMap[evalData.recommendation] || 'rec-reject');
-          }
-
-          if (recBadge) recBadge.textContent = `REKOMENDACJA: ${evalData.recommendation}`;
-          if (recScorePill) recScorePill.textContent = `SARi: ${evalData.score} pkt`;
-          if (recHeadline) recHeadline.textContent = evalData.headline;
-          if (recExplanation) recExplanation.textContent = evalData.explanation;
-
-          if (prioritySummaryList) {
-            prioritySummaryList.innerHTML = evalData.priorities.map((p) => `
-              <li class="priority-item ${p.active ? 'is-active' : ''}">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:2px;">
-                  <strong>${escapeHtml(p.title)}</strong>
-                  <span class="prio-pill ${p.active ? 'prio-4' : 'prio-std'}">${escapeHtml(p.code)}</span>
-                </div>
-                <div style="color:var(--text-muted); font-size:0.82rem;">${escapeHtml(p.detail)}</div>
-              </li>
-            `).join('');
-          }
-
-          if (cardDecisionSummary) {
-            const ageStr = evalData.validAge !== null ? formatAgeYearsLabel(evalData.validAge) : 'nie podano';
-            const terrainDesc = {
-              las_otwarty: 'Teren otwarty / las / trudno dostępny (+4 pkt)',
-              sciezka_do_lasu: 'Miasto ze ścieżką odejścia (DOT) w teren otwarty/las (+2 pkt)',
-              tylko_miasto: 'Wyłącznie teren miejski (zeruje SARi)'
-            }[state.terrain] || state.terrain;
-
-            cardDecisionSummary.innerHTML = `
-              <div class="tactic-block" style="margin-bottom:0;">
-                <h4>${escapeHtml(evalData.headline)} (SARi: ${evalData.score} pkt)</h4>
-                <p style="margin-bottom:8px;">${escapeHtml(evalData.explanation)}</p>
-                <ul>
-                  <li><strong>Obszar / DOT:</strong> ${escapeHtml(terrainDesc)}</li>
-                  <li><strong>LKP:</strong> ${state.lkpStatus === 'jest_lkp' ? 'Wskazany rejon LKP lub DOT (0 pkt)' : 'Brak LKP oraz ścieżki odejścia (-5 pkt)'}</li>
-                  <li><strong>Osoba zaginiona:</strong> wiek ${escapeHtml(ageStr)}, płeć: ${escapeHtml(state.sex)}, czas od kontaktu: ${escapeHtml(evalData.chosenTile)} godz.</li>
-                  <li><strong>Choroby i zdarzenia:</strong> ${escapeHtml(formatFactorsPolish(state.factors))}</li>
-                  ${state.caseRef ? `<li><strong>Nr sprawy / rejon:</strong> ${escapeHtml(state.caseRef)}</li>` : ''}
-                  ${state.dispatcherNote ? `<li><strong>Uwagi dyspozytora:</strong> ${escapeHtml(state.dispatcherNote)}</li>` : ''}
-                </ul>
+        els.logListContainer.innerHTML = '';
+        filtered.forEach((entry) => {
+          const div = document.createElement('div');
+          div.className = 'log-entry';
+          div.innerHTML = `
+            <div class="log-entry-top">
+              <div>
+                <span class="log-action-badge act-${escapeHtml(entry.action)}">${escapeHtml(entry.action)}</span>
+                <strong style="margin-left:8px;">SARi: ${escapeHtml(entry.score)} pkt</strong>
               </div>
-            `;
-          }
-
-          if (lpbTacticsContainer) {
-            lpbTacticsContainer.innerHTML = `
-              <div class="tactic-block">
-                <h4>Profil LPB: ${escapeHtml(tactics.profileName)}</h4>
-                <p>${escapeHtml(tactics.behavior)}</p>
-              </div>
-              <div class="tactic-block">
-                <h4>Priorytetowe strefy i sektory</h4>
-                <p>${escapeHtml(tactics.zones)}</p>
-              </div>
-              <div class="tactic-block" style="margin-bottom:0;">
-                <h4>Sugerowane zasoby i działania taktyczne</h4>
-                <ul>
-                  ${tactics.resources.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
-                </ul>
-              </div>
-            `;
-          }
-
-          renderChecklist();
-
-          if (dispatchTemplateBox) {
-            dispatchTemplateBox.textContent = buildDispatchTemplate(state, evalData, tactics);
-          }
-
-          if (logCounterTab) {
-            logCounterTab.textContent = String(logs.length);
-          }
-
-          renderLogList();
-        }
-
-        function recordAction(actionName) {
-          const evalData = evaluateAssessment(state);
-          const tactics = getLpbTactics(state, evalData);
-          const terrainShort = {
-            las_otwarty: 'Teren otwarty / las (+4)',
-            sciezka_do_lasu: 'Miasto -> DOT w las (+2)',
-            tylko_miasto: 'Tylko miasto (0)'
-          }[state.terrain] || state.terrain;
-
-          const entry = {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            timestamp: new Date().toLocaleString('pl-PL'),
-            action: actionName,
-            score: evalData.score,
-            terrain: terrainShort,
-            lkpStatus: state.lkpStatus === 'jest_lkp' ? 'Jest LKP/DOT' : 'Brak LKP (-5)',
-            age: evalData.validAge !== null ? formatAgeYearsLabel(evalData.validAge) : 'nie podano',
-            sex: state.sex,
-            timeTile: evalData.chosenTile,
-            factors: Array.isArray(state.factors) ? state.factors.slice() : [],
-            lpbProfile: tactics.profileName,
-            caseRef: (state.caseRef || '').trim(),
-            note: (state.dispatcherNote || '').trim()
-          };
-
-          logs.unshift(entry);
-          saveLogs(logs);
-          renderAll();
-
-          const msg = `Zapisano decyzję "${actionName}" (SARi: ${evalData.score} pkt) w dzienniku o ${entry.timestamp}.`;
-          [actionFeedback, cardActionFeedback].forEach((box) => {
-            if (box) {
-              box.textContent = msg;
-              box.classList.add('is-visible');
-            }
-          });
-        }
-
-        function renderLogList() {
-          if (!logListContainer) return;
-          const filter = state.logFilter || 'ALL';
-          const filtered = filter === 'ALL' ? logs : logs.filter((item) => item.action === filter);
-
-          logFilterButtons.forEach((btn) => {
-            const isMatch = btn.getAttribute('data-filter') === filter;
-            btn.className = isMatch ? 'btn-primary-sm' : 'btn-neutral';
-          });
-
-          if (filtered.length === 0) {
-            logListContainer.innerHTML = '<div class="empty-state">Brak wpisów w dzienniku dla wybranego filtra.</div>';
-            return;
-          }
-
-          logListContainer.innerHTML = filtered.map((item) => {
-            const act = escapeHtml(item.action || 'DEC');
-            const factorStr = formatFactorsPolish(item.factors);
-            return `
-              <article class="log-entry">
-                <div class="log-entry-top">
-                  <div>
-                    <span class="log-action-badge act-${act}">${act}</span>
-                    <strong style="margin-left: 8px;">SARi: ${escapeHtml(String(item.score ?? 0))} pkt</strong>
-                  </div>
-                  <span class="log-meta" style="margin-top:0;">${escapeHtml(item.timestamp || '')}</span>
-                </div>
-                <div class="log-meta">
-                  <strong>Teren:</strong> ${escapeHtml(item.terrain || '')} |
-                  <strong>LKP/DOT:</strong> ${escapeHtml(item.lkpStatus || '')} |
-                  <strong>Wiek:</strong> ${escapeHtml(String(item.age))} |
-                  <strong>Płeć:</strong> ${escapeHtml(item.sex || 'Nie podano / Inna')} |
-                  <strong>Czas od kontaktu:</strong> ${escapeHtml(String(item.timeTile || '-'))}h
-                </div>
-                <div class="log-meta">
-                  <strong>Czynniki:</strong> ${escapeHtml(factorStr)} |
-                  <strong>Profil LPB:</strong> ${escapeHtml(item.lpbProfile || '')}
-                  ${item.caseRef ? ` | <strong>Sprawa:</strong> ${escapeHtml(item.caseRef)}` : ''}
-                </div>
-                ${item.note ? `<div class="log-meta"><strong>Uwaga:</strong> ${escapeHtml(item.note)}</div>` : ''}
-                <div style="margin-top: 8px;">
-                  <button type="button" class="btn-neutral btn-delete-entry" data-id="${escapeHtml(item.id)}" style="min-height:36px; padding: 5px 10px; font-size: 0.78rem;">Usuń wpis</button>
-                </div>
-              </article>
-            `;
-          }).join('');
-
-          logListContainer.querySelectorAll('.btn-delete-entry').forEach((btn) => {
-            btn.addEventListener('click', function () {
-              const id = this.getAttribute('data-id');
-              logs = logs.filter((entry) => entry.id !== id);
-              saveLogs(logs);
-              renderAll();
-            });
-          });
-        }
-
-        // Podpięcie Kroku 1 (Teren i LKP/DOT)
-        document.querySelectorAll('#terrainOptions input[type="radio"]').forEach((radio) => {
-          radio.addEventListener('change', function () {
-            if (this.checked) {
-              state.terrain = this.value;
-              saveState(state);
-              syncInputsFromState();
-              renderAll();
-            }
-          });
+              <span style="font-size:0.78rem; color:var(--text-soft);">${escapeHtml(entry.timestamp)}</span>
+            </div>
+            <div class="log-meta"><strong>Rekomendacja systemu:</strong> ${escapeHtml(entry.recommendation)} — ${escapeHtml(entry.headline)}</div>
+            <div class="log-meta"><strong>Sprawa / Rejon:</strong> ${escapeHtml(entry.caseRef || 'Nie podano')} | <strong>Osoba:</strong> ${escapeHtml(entry.personSummary)} | <strong>Czas:</strong> ${escapeHtml(entry.timeTile)} h</div>
+            ${entry.note ? `<div class="log-meta"><strong>Uwaga:</strong> ${escapeHtml(entry.note)}</div>` : ''}
+            <div style="margin-top:10px;">
+              <button type="button" class="btn-neutral" data-del-log="${escapeHtml(entry.id)}" style="min-height:36px; padding:6px 10px; font-size:0.78rem;">Usuń wpis</button>
+            </div>
+          `;
+          els.logListContainer.appendChild(div);
         });
 
-        document.querySelectorAll('#lkpOptions input[type="radio"]').forEach((radio) => {
-          radio.addEventListener('change', function () {
-            if (this.checked) {
-              state.lkpStatus = this.value;
-              saveState(state);
-              syncInputsFromState();
-              renderAll();
-            }
-          });
-        });
-
-        // Podpięcie Kroku 2 (Wiek 1-120, Płeć, Sztywne kafelki czasu, Czynniki, Profil LPB, Uwagi)
-        if (ageSelect) {
-          ageSelect.addEventListener('change', function () {
-            state.age = this.value;
-            saveState(state);
-            renderAll();
-          });
-        }
-
-        if (sexSelect) {
-          sexSelect.addEventListener('change', function () {
-            state.sex = this.value;
-            saveState(state);
-            renderAll();
-          });
-        }
-
-        timeTileButtons.forEach((btn) => {
-          btn.addEventListener('click', function () {
-            const tile = this.getAttribute('data-time');
-            if (tile && TIME_TILES.includes(tile)) {
-              state.timeTile = tile;
-              saveState(state);
-              syncInputsFromState();
-              renderAll();
-            }
-          });
-        });
-
-        document.querySelectorAll('#riskFactorsList input[type="checkbox"]').forEach((cb) => {
-          cb.addEventListener('change', function () {
-            const val = this.value;
-            if (this.checked && !state.factors.includes(val)) {
-              state.factors.push(val);
-            } else if (!this.checked) {
-              state.factors = state.factors.filter((f) => f !== val);
-            }
-            saveState(state);
-            syncInputsFromState();
-            renderAll();
-          });
-        });
-
-        if (lpbProfileSelect) {
-          lpbProfileSelect.addEventListener('change', function () {
-            state.lpbProfile = this.value;
-            saveState(state);
-            renderAll();
-          });
-        }
-
-        if (caseRefInput) {
-          caseRefInput.addEventListener('input', function () {
-            state.caseRef = this.value;
-            saveState(state);
-            renderAll();
-          });
-        }
-
-        if (dispatcherNoteInput) {
-          dispatcherNoteInput.addEventListener('input', function () {
-            state.dispatcherNote = this.value;
-            saveState(state);
-            renderAll();
-          });
-        }
-
-        // Przyciski decyzji dyspozytora
-        document.querySelectorAll('.btn-action[data-action]').forEach((btn) => {
-          btn.addEventListener('click', function () {
-            const act = this.getAttribute('data-action');
-            if (act) recordAction(act);
-          });
-        });
-
-        if (btnResetForm) {
-          btnResetForm.addEventListener('click', function () {
-            const keepTab = state.activeTab || 'tab-ocena';
-            state = Object.assign({}, DEFAULT_STATE, { activeTab: keepTab, checklistDone: {} });
-            saveState(state);
-            syncInputsFromState();
-            renderAll();
-            [actionFeedback, cardActionFeedback].forEach((box) => {
-              if (box) box.classList.remove('is-visible');
-            });
-          });
-        }
-
-        if (btnCopyTemplate) {
-          btnCopyTemplate.addEventListener('click', function () {
-            const text = dispatchTemplateBox ? dispatchTemplateBox.textContent : '';
-            if (!text) return;
-
-            function showCopyStatus(msg) {
-              if (copyFeedback) {
-                copyFeedback.textContent = msg;
-                copyFeedback.classList.add('is-visible');
-              }
-            }
-
-            try {
-              const ta = document.createElement('textarea');
-              ta.value = text;
-              ta.style.position = 'fixed';
-              ta.style.opacity = '0';
-              document.body.appendChild(ta);
-              ta.focus();
-              ta.select();
-              const copied = document.execCommand('copy');
-              document.body.removeChild(ta);
-              if (copied) {
-                showCopyStatus('Skopiowano komunikat do schowka.');
-                return;
-              }
-            } catch (err) {
-              // Fallback poniżej
-            }
-
-            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-              navigator.clipboard.writeText(text).then(
-                () => showCopyStatus('Skopiowano komunikat do schowka.'),
-                () => showCopyStatus('Zaznacz treść komunikatu powyżej, aby skopiować.')
-              );
-            } else {
-              showCopyStatus('Zaznacz treść komunikatu powyżej, aby skopiować.');
-            }
-          });
-        }
-
-        if (btnGoToLog) {
-          btnGoToLog.addEventListener('click', function () {
-            setActiveTab('tab-dziennik');
-          });
-        }
-
-        // Dziennik — filtry i eksport
-        logFilterButtons.forEach((btn) => {
-          btn.addEventListener('click', function () {
-            state.logFilter = this.getAttribute('data-filter') || 'ALL';
-            saveState(state);
-            renderLogList();
-          });
-        });
-
-        if (btnExportTxt) {
-          btnExportTxt.addEventListener('click', function () {
-            const lines = logs.map((e, i) =>
-              `#${i + 1} | ${e.timestamp} | DECYZJA: ${e.action} (SARi: ${e.score} pkt) | Teren: ${e.terrain} | LKP: ${e.lkpStatus} | Wiek: ${e.age} | Płeć: ${e.sex} | Czas: ${e.timeTile || '-'}h | LPB: ${e.lpbProfile} | Uwagi: ${e.note || '-'}`
-            );
-            triggerFileDownload('sar-index-ooc-dziennik.txt', lines.join('\n') || 'Brak wpisów.', 'text/plain;charset=utf-8');
-          });
-        }
-
-        if (btnExportJson) {
-          btnExportJson.addEventListener('click', function () {
-            triggerFileDownload('sar-index-ooc-dziennik.json', JSON.stringify(logs, null, 2), 'application/json');
-          });
-        }
-
-        if (btnClearLog) {
-          btnClearLog.addEventListener('click', function () {
-            logs = [];
+        els.logListContainer.querySelectorAll('button[data-del-log]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delLog;
+            logs = logs.filter((item) => String(item.id) !== String(id));
             saveLogs(logs);
-            renderAll();
+            renderLogs();
+          });
+        });
+      }
+
+      function renderAll() {
+        const ev = evaluateAssessment(state);
+
+        // Linia wieku
+        if (els.derivedAgeGroup) {
+          els.derivedAgeGroup.innerHTML = `Grupa wiekowa LPB: <strong>${escapeHtml(getAgeGroupLabel(ev.validAge))}</strong> • Punkty SARi za wiek: <strong>${ev.agePts} pkt</strong>`;
+        }
+
+        // Karta rekomendacji (Zakładka 1)
+        const recClassMap = {
+          ALARM: 'rec-alarm',
+          GOTOWOŚĆ: 'rec-standby',
+          NACZELNIK: 'rec-chief',
+          ODRZUCENIE: 'rec-reject'
+        };
+        if (els.recommendationBox) {
+          els.recommendationBox.className = `recommendation-box ${recClassMap[ev.recommendation] || 'rec-chief'}`;
+        }
+        if (els.recBadge) {
+          els.recBadge.textContent = `REKOMENDACJA: ${ev.recommendation}`;
+        }
+        if (els.recScorePill) {
+          els.recScorePill.textContent = `SARi: ${ev.score} pkt`;
+        }
+        if (els.recHeadline) {
+          els.recHeadline.textContent = ev.headline;
+        }
+        if (els.recExplanation) {
+          els.recExplanation.textContent = ev.explanation;
+        }
+
+        // Rozbicie punktów SARi
+        if (els.prioritySummaryList) {
+          els.prioritySummaryList.innerHTML = '';
+          ev.breakdown.forEach((row) => {
+            const li = document.createElement('li');
+            li.className = `priority-item${row.active ? ' is-active' : ''}`;
+            li.innerHTML = `<strong>[${escapeHtml(row.code)}] ${escapeHtml(row.title)}</strong><br><span style="color:var(--text-muted);">${escapeHtml(row.detail)}</span>`;
+            els.prioritySummaryList.appendChild(li);
+          });
+
+          const legend = document.createElement('li');
+          legend.className = 'priority-item';
+          legend.innerHTML = `<strong>Progi odwróconej skali SARi (7–22 pkt):</strong><br><span style="color:var(--text-muted);">7–11 pkt: Alarmowanie • 12–16 pkt: Stan gotowości • 17–22 pkt: Kontakt z Naczelnikiem</span>`;
+          els.prioritySummaryList.appendChild(legend);
+        }
+
+        // Zakładka 2: Podsumowanie
+        if (els.cardDecisionSummary) {
+          els.cardDecisionSummary.innerHTML = `
+            <div class="recommendation-box ${recClassMap[ev.recommendation] || 'rec-chief'}" style="margin-bottom:0;">
+              <div class="rec-top">
+                <span class="rec-badge">REKOMENDACJA: ${escapeHtml(ev.recommendation)}</span>
+                <span class="score-pill">SARi: ${ev.score} pkt</span>
+              </div>
+              <h3 class="rec-headline">${escapeHtml(ev.headline)}</h3>
+              <p class="rec-explanation">${escapeHtml(ev.explanation)}</p>
+            </div>
+          `;
+        }
+
+        // Zakładka 2: Taktyka LPB
+        if (els.lpbTacticsContainer) {
+          const blocks = getLpbTactics(state, ev);
+          els.lpbTacticsContainer.innerHTML = blocks.map((b) => `
+            <div class="tactic-block">
+              <h4>${escapeHtml(b.title)}</h4>
+              <p><strong>Zachowanie:</strong> ${escapeHtml(b.behavior)}</p>
+              <p style="margin-top:4px;"><strong>Strefy priorytetowe:</strong> ${escapeHtml(b.zones)}</p>
+              <p style="margin-top:4px;"><strong>Sugerowane zasoby:</strong> ${escapeHtml(b.resources)}</p>
+            </div>
+          `).join('');
+        }
+
+        // Zakładka 2: Checklista i Szablon SMS
+        renderChecklist(ev.recommendation);
+        if (els.dispatchTemplateBox) {
+          els.dispatchTemplateBox.textContent = buildDispatchMessage(state, ev);
+        }
+
+        renderLogs();
+      }
+
+      function recordAction(actionName, sourceFeedbackEl) {
+        const ev = evaluateAssessment(state);
+        const ageText = ev.validAge !== null ? `${ev.validAge} l.` : 'wiek nieznany';
+        const entry = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          timestamp: new Date().toLocaleString('pl-PL'),
+          action: actionName,
+          recommendation: ev.recommendation,
+          score: ev.score,
+          headline: ev.headline,
+          caseRef: state.caseRef.trim(),
+          note: state.dispatcherNote.trim(),
+          personSummary: `${state.sex}, ${ageText}`,
+          timeTile: ev.chosenTile
+        };
+        logs.unshift(entry);
+        saveLogs(logs);
+        renderLogs();
+        showBanner(sourceFeedbackEl || els.actionFeedback, `Zapisano decyzję „${actionName}” w dzienniku (SARi: ${ev.score} pkt).`);
+      }
+
+      function copyTextFallback(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function initPwaSection() {
+        const manifestObj = {
+          name: 'SAR-Index OOC — Asystent Dyspozytora (LPB)',
+          short_name: 'SARi OOC',
+          start_url: './sar-index-ooc.html',
+          display: 'standalone',
+          background_color: '#090e1a',
+          theme_color: '#0f172a',
+          lang: 'pl'
+        };
+        const manifestStr = JSON.stringify(manifestObj, null, 2);
+        const swStr = [
+          "const CACHE_NAME = 'sar-index-ooc-v4';",
+          "const ASSETS = ['./', './sar-index-ooc.html', './manifest.json'];",
+          "self.addEventListener('install', (e) => {",
+          "  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));",
+          "});",
+          "self.addEventListener('fetch', (e) => {",
+          "  if (e.request.method !== 'GET') return;",
+          "  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));",
+          "});"
+        ].join('\n');
+
+        if (els.manifestPreview) els.manifestPreview.textContent = manifestStr;
+        if (els.swPreview) els.swPreview.textContent = swStr;
+
+        if (els.btnDownloadManifest) {
+          els.btnDownloadManifest.addEventListener('click', () => {
+            triggerDownload('manifest.json', manifestStr, 'application/json;charset=utf-8');
+          });
+        }
+        if (els.btnDownloadSw) {
+          els.btnDownloadSw.addEventListener('click', () => {
+            triggerDownload('sw.js', swStr, 'application/javascript;charset=utf-8');
           });
         }
 
-        // PWA — podglądy i pobieranie plików
-        const manifestJsonStr = JSON.stringify(createManifestObject(), null, 2);
-        const swCodeStr = createServiceWorkerScript();
-        if (manifestPreview) manifestPreview.textContent = manifestJsonStr;
-        if (swPreview) swPreview.textContent = swCodeStr;
-
-        if (btnDownloadManifest) {
-          btnDownloadManifest.addEventListener('click', function () {
-            triggerFileDownload('manifest.json', manifestJsonStr, 'application/manifest+json');
-          });
+        if (!('serviceWorker' in navigator)) {
+          if (els.swStatusText) els.swStatusText.textContent = 'Przeglądarka nie obsługuje Service Workera.';
+          return;
         }
-
-        if (btnDownloadSw) {
-          btnDownloadSw.addEventListener('click', function () {
-            triggerFileDownload('sw.js', swCodeStr, 'application/javascript');
-          });
+        if (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+          navigator.serviceWorker.register('./sw.js')
+            .then(() => {
+              if (els.swStatusText) els.swStatusText.textContent = 'Service Worker zarejestrowany — aplikacja gotowa do pracy offline.';
+            })
+            .catch(() => {
+              if (els.swStatusText) els.swStatusText.textContent = 'Plik sw.js nie jest jeszcze udostępniony na serwerze (pobierz go poniżej).';
+            });
+        } else if (els.swStatusText) {
+          els.swStatusText.textContent = 'Tryb lokalny / podgląd — do instalacji PWA umieść pliki na hostingu HTTPS lub localhost.';
         }
+      }
 
+      function bindEvents() {
         window.addEventListener('online', updateNetworkBadge);
         window.addEventListener('offline', updateNetworkBadge);
 
-        applyTheme(getInitialTheme());
-        updateNetworkBadge();
-        syncInputsFromState();
-        setActiveTab(state.activeTab || 'tab-ocena');
-        renderAll();
-        registerOfflineServiceWorker(swStatusText);
-      });
+        if (els.btnThemeToggle) {
+          els.btnThemeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+          });
+        }
+
+        if (els.btnResetForm) {
+          els.btnResetForm.addEventListener('click', () => {
+            const activeTab = state.activeTab;
+            const logFilter = state.logFilter;
+            state = Object.assign({}, DEFAULT_STATE, {
+              factors: [],
+              sariCategories: Object.assign({}, DEFAULT_STATE.sariCategories),
+              checklistDone: {},
+              activeTab,
+              logFilter
+            });
+            saveState(state);
+            syncInputsFromState();
+            renderAll();
+            showBanner(els.actionFeedback, 'Wyczyszczono formularz bieżącego zgłoszenia.');
+          });
+        }
+
+        els.tabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+        });
+
+        if (els.terrainOptions) {
+          els.terrainOptions.addEventListener('change', (e) => {
+            if (e.target && e.target.name === 'terrain') {
+              state.terrain = e.target.value;
+              saveState(state);
+              syncInputsFromState();
+              renderAll();
+            }
+          });
+        }
+
+        if (els.lkpOptions) {
+          els.lkpOptions.addEventListener('change', (e) => {
+            if (e.target && e.target.name === 'lkpStatus') {
+              state.lkpStatus = e.target.value;
+              saveState(state);
+              syncInputsFromState();
+              renderAll();
+            }
+          });
+        }
+
+        if (els.ageSelect) {
+          els.ageSelect.addEventListener('change', () => {
+            state.age = els.ageSelect.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        if (els.sexSelect) {
+          els.sexSelect.addEventListener('change', () => {
+            state.sex = els.sexSelect.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        if (els.timeTilesContainer) {
+          els.timeTilesContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.time-tile-btn');
+            if (!btn || !btn.dataset.time) return;
+            state.timeTile = btn.dataset.time;
+            saveState(state);
+            syncInputsFromState();
+            renderAll();
+          });
+        }
+
+        if (els.riskFactorsList) {
+          els.riskFactorsList.addEventListener('change', () => {
+            const selected = [];
+            els.riskFactorsList.querySelectorAll('input[type="checkbox"]:checked').forEach((cb) => {
+              selected.push(cb.value);
+            });
+            state.factors = selected;
+            saveState(state);
+            syncInputsFromState();
+            renderAll();
+          });
+        }
+
+        if (els.lpbProfileSelect) {
+          els.lpbProfileSelect.addEventListener('change', () => {
+            state.lpbProfile = els.lpbProfileSelect.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        if (els.caseRefInput) {
+          els.caseRefInput.addEventListener('input', () => {
+            state.caseRef = els.caseRefInput.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        if (els.dispatcherNoteInput) {
+          els.dispatcherNoteInput.addEventListener('input', () => {
+            state.dispatcherNote = els.dispatcherNoteInput.value;
+            saveState(state);
+            renderAll();
+          });
+        }
+
+        els.sariLists.forEach((list) => {
+          list.addEventListener('change', (e) => {
+            if (!e.target || e.target.type !== 'radio') return;
+            const cat = list.dataset.sariCat;
+            state.sariCategories[cat] = Number(e.target.value) || 2;
+            saveState(state);
+            syncInputsFromState();
+            renderAll();
+          });
+        });
+
+        els.actionButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const inCard = Boolean(btn.closest('#tab-decyzja'));
+            recordAction(btn.dataset.action, inCard ? els.cardActionFeedback : els.actionFeedback);
+          });
+        });
+
+        if (els.btnCopyTemplate) {
+          els.btnCopyTemplate.addEventListener('click', () => {
+            const text = els.dispatchTemplateBox ? els.dispatchTemplateBox.textContent : '';
+            const ok = copyTextFallback(text);
+            showBanner(els.copyFeedback, ok ? 'Skopiowano komunikat do schowka.' : 'Nie udało się skopiować — zaznacz tekst ręcznie.');
+          });
+        }
+
+        if (els.btnGoToLog) {
+          els.btnGoToLog.addEventListener('click', () => setActiveTab('tab-dziennik'));
+        }
+
+        if (els.logFilterButtons) {
+          els.logFilterButtons.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-filter]');
+            if (!btn) return;
+            state.logFilter = btn.dataset.filter;
+            saveState(state);
+            renderLogs();
+          });
+        }
+
+        if (els.btnExportTxt) {
+          els.btnExportTxt.addEventListener('click', () => {
+            if (!logs.length) return;
+            const txt = logs.map((l, i) =>
+              `#${i + 1} [${l.timestamp}] DECYZJA: ${l.action} | REKOMENDACJA: ${l.recommendation} | SARi: ${l.score} pkt\nSprawa/Rejon: ${l.caseRef || 'brak'}\nOsoba: ${l.personSummary} | Czas: ${l.timeTile} h\nUwaga: ${l.note || 'brak'}\n----------------------------------------`
+            ).join('\n');
+            triggerDownload('sar-index-ooc-dziennik.txt', txt, 'text/plain;charset=utf-8');
+          });
+        }
+
+        if (els.btnExportJson) {
+          els.btnExportJson.addEventListener('click', () => {
+            if (!logs.length) return;
+            triggerDownload('sar-index-ooc-dziennik.json', JSON.stringify(logs, null, 2), 'application/json;charset=utf-8');
+          });
+        }
+
+        if (els.btnClearLog) {
+          els.btnClearLog.addEventListener('click', () => {
+            if (!logs.length) return;
+            if (els.btnClearLog.dataset.confirmPending === 'true') {
+              logs = [];
+              saveLogs(logs);
+              els.btnClearLog.dataset.confirmPending = 'false';
+              els.btnClearLog.textContent = 'Wyczyść dziennik';
+              renderLogs();
+            } else {
+              els.btnClearLog.dataset.confirmPending = 'true';
+              els.btnClearLog.textContent = 'Kliknij ponownie, aby potwierdzić';
+              setTimeout(() => {
+                if (els.btnClearLog.dataset.confirmPending === 'true') {
+                  els.btnClearLog.dataset.confirmPending = 'false';
+                  els.btnClearLog.textContent = 'Wyczyść dziennik';
+                }
+              }, 4000);
+            }
+          });
+        }
+      }
+
+      // Inicjalizacja aplikacji
+      initTheme();
+      populateAgeSelect();
+      updateNetworkBadge();
+      syncInputsFromState();
+      setActiveTab(state.activeTab || 'tab-ocena');
+      bindEvents();
+      initPwaSection();
+      renderAll();
     })();
   </script>
 </body>
