@@ -245,13 +245,19 @@
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">Krok 3 • Kalkulator tras i azymutów</span>
                 <h2 class="text-base font-extrabold">Dystanse między punktami</h2>
               </div>
-              <!-- Przełącznik profilu routingu -->
-              <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
-                <button type="button" data-route-profile="driving" class="route-profile-btn px-2.5 py-1.5 rounded-lg bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm cursor-pointer">
-                  🚗 Drogi (Auto)
-                </button>
-                <button type="button" data-route-profile="foot" class="route-profile-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer">
-                  🥾 Pieszo / Szlaki
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Przełącznik profilu routingu (domyślnie Pieszo) -->
+                <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
+                  <button type="button" data-route-profile="foot" class="route-profile-btn px-2.5 py-1.5 rounded-lg bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm cursor-pointer">
+                    🥾 Pieszo / Szlaki
+                  </button>
+                  <button type="button" data-route-profile="driving" class="route-profile-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer">
+                    🚗 Drogi (Auto)
+                  </button>
+                </div>
+                <!-- Zsynchronizowany przycisk ukrywania/odkrywania wszystkich tras -->
+                <button id="btnToggleAllRoutesPanel" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer">
+                  Ukryj wszystkie trasy
                 </button>
               </div>
             </div>
@@ -278,24 +284,27 @@
         <div class="lg:col-span-7 space-y-3">
           <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm">
 
-            <!-- Wyszukiwarka miejscowości / współrzędnych GPS + przełącznik podkładów -->
-            <div class="flex flex-col sm:flex-row gap-2 mb-3">
-              <form id="searchForm" class="flex-1 flex gap-2">
-                <input id="mapSearchInput" type="text" placeholder="Szukaj miejscowości, adresu lub wpisz GPS (np. 50.09, 19.91)..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <!-- Wyszukiwarka miejscowości / współrzędnych GPS -->
+            <div class="relative mb-3">
+              <form id="searchForm" class="flex gap-2">
+                <input id="mapSearchInput" type="text" placeholder="Szukaj miejscowości, adresu lub wpisz GPS (np. 50.09, 19.91)..." class="flex-1 min-w-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-blue-600 text-white text-sm font-bold hover:opacity-90 transition cursor-pointer shrink-0">
                   Szukaj
                 </button>
               </form>
+              <div id="searchResultsBox" class="hidden mt-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg divide-y divide-slate-100 dark:divide-slate-800 max-h-56 overflow-y-auto z-30 relative"></div>
             </div>
 
-            <!-- Wyniki wyszukiwania Nominatim -->
-            <div id="searchResultsBox" class="hidden mb-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-2 space-y-1 max-h-44 overflow-y-auto text-sm"></div>
-
-            <!-- Pasek aktywnego trybu + szybki wybór warstwy mapy -->
+            <!-- Pasek aktywnego trybu + ukrywanie tras + szybki wybór warstwy mapy -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
-              <div id="activeModeHint" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800 font-bold">
-                <span>Aktywna pinezka:</span>
-                <span id="activeModeName">Miejsce wyjścia (W)</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <div id="activeModeHint" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800 font-bold">
+                  <span>Aktywna pinezka:</span>
+                  <span id="activeModeName">Miejsce wyjścia (W)</span>
+                </div>
+                <button id="btnToggleAllRoutesMap" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold transition cursor-pointer shadow-sm">
+                  Ukryj wszystkie trasy
+                </button>
               </div>
 
               <div class="inline-flex flex-wrap gap-1">
@@ -315,8 +324,11 @@
             <div class="relative rounded-xl overflow-hidden border border-slate-300 dark:border-slate-700">
               <div id="sarMap" class="h-[52vh] min-h-[370px] lg:h-[640px] bg-slate-200 dark:bg-slate-800"></div>
               <div id="routingSpinner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[400] bg-slate-900/90 text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-lg">
-                Obliczanie trasy po drogach OSM...
+                Obliczanie tras po drogach i szlakach OSM...
               </div>
+              <button id="routesHiddenBanner" type="button" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-[400] items-center gap-2 bg-slate-900/90 hover:bg-slate-900 text-white dark:bg-blue-600/95 dark:hover:bg-blue-600 text-xs font-bold px-4 py-2 rounded-full shadow-lg transition cursor-pointer">
+                <span>Trasy ukryte — kliknij, aby pokazać</span>
+              </button>
             </div>
 
             <!-- LEGENDA MAPY -->
@@ -349,7 +361,7 @@
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">Komunikat operacyjny</span>
           <h2 class="text-lg font-extrabold mb-1">Gotowy raport (SMS / WhatsApp / Radio)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Zawiera dane poszukiwanego, dokładne współrzędne GPS, linki do map oraz dystanse w linii prostej i po drogach.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Zawiera dane poszukiwanego, dokładne współrzędne GPS, linki do map oraz dystanse w linii prostej i po drogach/szlakach.</p>
 
           <pre id="dispatchReportBox" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-4 text-xs sm:text-sm font-mono whitespace-pre-wrap break-words text-slate-800 dark:text-slate-200 mb-4"></pre>
 
@@ -481,7 +493,7 @@
       const STORAGE_SAVED_KEY = 'sar_mapa_ooc_saved_v1';
       const STORAGE_THEME_KEY = 'sar_mapa_ooc_theme_v1';
 
-      // Domyślny widok: okolice Krakowa / Małopolski (użytkownik może przesunąć lub użyć GPS)
+      // Domyślny widok: okolice Krakowa (użytkownik może przesunąć lub użyć GPS)
       const DEFAULT_CENTER = [50.0647, 19.9450];
       const DEFAULT_ZOOM = 12;
 
@@ -581,8 +593,9 @@
         sex: 'Nie podano',
         notes: '',
         activePinMode: 'departure', // 'departure' | 'lkp' | 'team'
-        routeProfile: 'driving',    // 'driving' | 'foot'
+        routeProfile: 'foot',       // ZAWSZE domyślnie piesza ('foot' | 'driving')
         mapLayer: 'topo',           // 'topo' | 'osm' | 'sat'
+        showAllRoutes: true,        // Globalna widoczność wszystkich linii tras na mapie
         showStraightLines: true,
         pins: {
           departure: null,          // { lat, lng }
@@ -593,17 +606,21 @@
 
       let state = loadState();
       let savedCases = loadSavedCases();
-      let routeResults = {};        // { pairId: { straightMeters, bearingDeg, roadMeters, roadDurationSec, geometry, status } }
+      let routeResults = {};
+      let routeRequestVersion = 0;
+
+      // Stan widoczności i wyróżnienia 3 wariantów pieszych PLS → LKP
+      let visibleFootRoutes = { main: true, alt1: true, alt2: true };
+      let activeFootRouteKey = null;
+
+      // Obiekty mapy Leaflet
       let map = null;
       let tileLayers = {};
       let activeTileLayer = null;
       let markers = { departure: null, lkp: null, team: null };
       let straightPolylines = {};
       let roadPolylines = {};
-      let footVariantLayers = {};   // { main|alt1|alt2: L.Polyline }
-      let visibleFootRoutes = { main: true, alt1: true, alt2: true };
-      let activeFootRouteKey = null;
-      let routeRequestVersion = 0;
+      let footVariantLayers = {};
 
       /* ======================================================================
          REFERENCJE DOM
@@ -627,15 +644,16 @@
         pinModeBtns: document.querySelectorAll('.pin-mode-btn'),
         clearPinBtns: document.querySelectorAll('[data-clear-pin]'),
         statusPinDeparture: document.getElementById('statusPinDeparture'),
-        coordsPinDeparture: document.getElementById('coordsPinDeparture'),
         statusPinLkp: document.getElementById('statusPinLkp'),
-        coordsPinLkp: document.getElementById('coordsPinLkp'),
         statusPinTeam: document.getElementById('statusPinTeam'),
+        coordsPinDeparture: document.getElementById('coordsPinDeparture'),
+        coordsPinLkp: document.getElementById('coordsPinLkp'),
         coordsPinTeam: document.getElementById('coordsPinTeam'),
 
         btnLocateTeamGps: document.getElementById('btnLocateTeamGps'),
         btnFitAllPins: document.getElementById('btnFitAllPins'),
         routeProfileBtns: document.querySelectorAll('.route-profile-btn'),
+        btnToggleAllRoutesPanel: document.getElementById('btnToggleAllRoutesPanel'),
         distancesContainer: document.getElementById('distancesContainer'),
         btnQuickSaveCase: document.getElementById('btnQuickSaveCase'),
         btnGoToReport: document.getElementById('btnGoToReport'),
@@ -645,20 +663,22 @@
         searchResultsBox: document.getElementById('searchResultsBox'),
         activeModeHint: document.getElementById('activeModeHint'),
         activeModeName: document.getElementById('activeModeName'),
+        btnToggleAllRoutesMap: document.getElementById('btnToggleAllRoutesMap'),
+        routesHiddenBanner: document.getElementById('routesHiddenBanner'),
         mapLayerBtns: document.querySelectorAll('.map-layer-btn'),
         routingSpinner: document.getElementById('routingSpinner'),
         toggleStraightLines: document.getElementById('toggleStraightLines'),
         footAltLegend: document.getElementById('footAltLegend'),
 
         dispatchReportBox: document.getElementById('dispatchReportBox'),
-        externalLinksBox: document.getElementById('externalLinksBox'),
         btnCopyReport: document.getElementById('btnCopyReport'),
         btnExportGpx: document.getElementById('btnExportGpx'),
         btnSaveFromReport: document.getElementById('btnSaveFromReport'),
+        externalLinksBox: document.getElementById('externalLinksBox'),
 
-        savedCasesList: document.getElementById('savedCasesList'),
         btnExportAllJson: document.getElementById('btnExportAllJson'),
         btnClearAllSaved: document.getElementById('btnClearAllSaved'),
+        savedCasesList: document.getElementById('savedCasesList'),
 
         btnDlManifest: document.getElementById('btnDlManifest'),
         btnDlSw: document.getElementById('btnDlSw'),
@@ -667,38 +687,55 @@
       };
 
       /* ======================================================================
-         POMOCNICZE FUNKCJE (STORAGE, TOAST, MATEMATYKA GEO)
+         NARZĘDZIA POMOCNICZE I PAMIĘĆ LOKALNA
          ====================================================================== */
+      function structuredCloneState(src) {
+        return {
+          firstName: src.firstName || '',
+          lastName: src.lastName || '',
+          age: src.age || '',
+          sex: src.sex || 'Nie podano',
+          notes: src.notes || '',
+          activePinMode: src.activePinMode || 'departure',
+          routeProfile: 'foot',
+          mapLayer: src.mapLayer || 'topo',
+          showAllRoutes: src.showAllRoutes !== false,
+          showStraightLines: src.showStraightLines !== false,
+          pins: {
+            departure: src.pins && src.pins.departure ? { lat: Number(src.pins.departure.lat), lng: Number(src.pins.departure.lng) } : null,
+            lkp: src.pins && src.pins.lkp ? { lat: Number(src.pins.lkp.lat), lng: Number(src.pins.lkp.lng) } : null,
+            team: src.pins && src.pins.team ? { lat: Number(src.pins.team.lat), lng: Number(src.pins.team.lng) } : null
+          }
+        };
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_STATE_KEY);
           if (!raw) return structuredCloneState(DEFAULT_STATE);
           const parsed = JSON.parse(raw);
-          return Object.assign(structuredCloneState(DEFAULT_STATE), parsed, {
-            pins: Object.assign({ departure: null, lkp: null, team: null }, parsed.pins || {})
-          });
+          const merged = structuredCloneState(Object.assign({}, DEFAULT_STATE, parsed));
+          // Domyślna trasa przy uruchomieniu aplikacji zawsze jest piesza
+          merged.routeProfile = 'foot';
+          return merged;
         } catch (err) {
           return structuredCloneState(DEFAULT_STATE);
         }
-      }
-
-      function structuredCloneState(obj) {
-        return JSON.parse(JSON.stringify(obj));
       }
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
         } catch (err) {
-          // Ignoruj ograniczenia pamięci w trybie prywatnym
+          // Ignoruj błędy w trybie prywatnym
         }
       }
 
       function loadSavedCases() {
         try {
           const raw = localStorage.getItem(STORAGE_SAVED_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
         } catch (err) {
           return [];
         }
@@ -712,6 +749,19 @@
         }
       }
 
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escapeXml(str) {
+        return escapeHtml(str);
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         if (!els.toastBox) return;
@@ -723,94 +773,6 @@
           els.toastBox.classList.remove('opacity-100');
           els.toastBox.classList.add('opacity-0');
         }, 2800);
-      }
-
-      function escapeHtml(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      // Wzór Haversine: dystans w linii prostej w metrach
-      function haversineMeters(p1, p2) {
-        const R = 6371000;
-        const toRad = (deg) => (deg * Math.PI) / 180;
-        const dLat = toRad(p2.lat - p1.lat);
-        const dLng = toRad(p2.lng - p1.lng);
-        const a = Math.sin(dLat / 2) ** 2 +
-                  Math.cos(toRad(p1.lat)) * Math.cos(toRad(p2.lat)) * Math.sin(dLng / 2) ** 2;
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      }
-
-      // Azymut (kierunek w stopniach 0-359)
-      function calcBearing(p1, p2) {
-        const toRad = (deg) => (deg * Math.PI) / 180;
-        const toDeg = (rad) => (rad * 180) / Math.PI;
-        const lat1 = toRad(p1.lat);
-        const lat2 = toRad(p2.lat);
-        const dLng = toRad(p2.lng - p1.lng);
-        const y = Math.sin(dLng) * Math.cos(lat2);
-        const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
-        return (Math.round(toDeg(Math.atan2(y, x))) + 360) % 360;
-      }
-
-      function bearingToCompass(deg) {
-        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-        return dirs[Math.round(deg / 45) % 8];
-      }
-
-      // Wyliczenie punktu przesuniętego o podany dystans [m] i azymut [deg] (wzór sferyczny)
-      function offsetPoint(origin, distMeters, bearingDeg) {
-        const R = 6371000;
-        const toRad = (deg) => (deg * Math.PI) / 180;
-        const toDeg = (rad) => (rad * 180) / Math.PI;
-        const lat1 = toRad(origin.lat);
-        const lng1 = toRad(origin.lng);
-        const brng = toRad(bearingDeg);
-        const dr = distMeters / R;
-        const lat2 = Math.asin(
-          Math.sin(lat1) * Math.cos(dr) + Math.cos(lat1) * Math.sin(dr) * Math.cos(brng)
-        );
-        const lng2 = lng1 + Math.atan2(
-          Math.sin(brng) * Math.sin(dr) * Math.cos(lat1),
-          Math.cos(dr) - Math.sin(lat1) * Math.sin(lat2)
-        );
-        return { lat: toDeg(lat2), lng: toDeg(lng2) };
-      }
-
-      // Formatowanie różnicy dystansu i czasu względem trasy głównej
-      function formatSignedDelta(deltaMeters, deltaDurationSec) {
-        const sign = deltaMeters >= 0 ? '+' : '-';
-        const absDist = Math.abs(deltaMeters);
-        const distPart = absDist < 1000 ? `${sign}${Math.round(absDist)} m` : `${sign}${(absDist / 1000).toFixed(2)} km`;
-        if (deltaDurationSec == null || Number.isNaN(deltaDurationSec)) return distPart;
-        const mins = Math.round(deltaDurationSec / 60);
-        const minSign = mins >= 0 ? '+' : '';
-        return `${distPart} / ${minSign}${mins} min`;
-      }
-
-      function formatDistance(meters) {
-        if (meters == null || Number.isNaN(meters)) return '—';
-        if (meters < 1000) return `${Math.round(meters)} m`;
-        return `${(meters / 1000).toFixed(2)} km`;
-      }
-
-      function formatDuration(seconds) {
-        if (seconds == null || Number.isNaN(seconds)) return '';
-        const mins = Math.round(seconds / 60);
-        if (mins < 1) return '< 1 min';
-        if (mins < 60) return `${mins} min`;
-        const h = Math.floor(mins / 60);
-        const m = mins % 60;
-        return `${h} godz. ${m} min`;
-      }
-
-      function formatCoords(pin) {
-        if (!pin) return 'Nie ustawiono';
-        return `${pin.lat.toFixed(5)}, ${pin.lng.toFixed(5)}`;
       }
 
       function copyToClipboard(text) {
@@ -843,7 +805,96 @@
       }
 
       /* ======================================================================
-         MOTYW CIEMNY / JASNY I STATUS SIECI
+         GEODEZJA: HAVERSINE, AZYMUT, OFFSET PUNKTU I FORMATOWANIE
+         ====================================================================== */
+      function toRad(deg) {
+        return (deg * Math.PI) / 180;
+      }
+
+      function toDeg(rad) {
+        return (rad * 180) / Math.PI;
+      }
+
+      function haversineMeters(p1, p2) {
+        const R = 6371000;
+        const dLat = toRad(p2.lat - p1.lat);
+        const dLng = toRad(p2.lng - p1.lng);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(p1.lat)) * Math.cos(toRad(p2.lat)) *
+          Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+      }
+
+      function computeBearing(p1, p2) {
+        const lat1 = toRad(p1.lat);
+        const lat2 = toRad(p2.lat);
+        const dLng = toRad(p2.lng - p1.lng);
+        const y = Math.sin(dLng) * Math.cos(lat2);
+        const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+        return (toDeg(Math.atan2(y, x)) + 360) % 360;
+      }
+
+      function bearingToCompass(deg) {
+        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        const idx = Math.round(((deg % 360) / 45)) % 8;
+        return dirs[idx];
+      }
+
+      // Przesunięcie punktu o zadany dystans (m) i azymut (stopnie) — do wyznaczania obejść bocznych
+      function offsetPoint(origin, distanceMeters, bearingDeg) {
+        const R = 6371000;
+        const brng = toRad(bearingDeg);
+        const lat1 = toRad(origin.lat);
+        const lng1 = toRad(origin.lng);
+        const angularDist = distanceMeters / R;
+
+        const lat2 = Math.asin(
+          Math.sin(lat1) * Math.cos(angularDist) +
+          Math.cos(lat1) * Math.sin(angularDist) * Math.cos(brng)
+        );
+        const lng2 = lng1 + Math.atan2(
+          Math.sin(brng) * Math.sin(angularDist) * Math.cos(lat1),
+          Math.cos(angularDist) - Math.sin(lat1) * Math.sin(lat2)
+        );
+        return { lat: toDeg(lat2), lng: toDeg(lng2) };
+      }
+
+      function formatDistance(meters) {
+        if (meters == null || Number.isNaN(meters)) return '—';
+        if (meters < 1000) return `${Math.round(meters)} m`;
+        return `${(meters / 1000).toFixed(2)} km`;
+      }
+
+      function formatDuration(seconds) {
+        if (seconds == null || Number.isNaN(seconds)) return '—';
+        const mins = Math.round(seconds / 60);
+        if (mins < 60) return `${Math.max(1, mins)} min`;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return m > 0 ? `${h} h ${m} min` : `${h} h`;
+      }
+
+      function formatCoords(pin) {
+        if (!pin) return 'Nie ustawiono';
+        return `${pin.lat.toFixed(5)}, ${pin.lng.toFixed(5)}`;
+      }
+
+      function parseGpsQuery(text) {
+        const clean = text.trim().replace(/;/g, ',').replace(/\s+/g, ' ');
+        const match = clean.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)$/);
+        if (!match) return null;
+        const lat = parseFloat(match[1]);
+        const lng = parseFloat(match[2]);
+        if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+          return null;
+        }
+        return { lat, lng };
+      }
+
+      /* ======================================================================
+         MOTYW CIEMNY I STATUS SIECI
          ====================================================================== */
       function applyTheme(theme) {
         const isDark = theme === 'dark';
@@ -856,12 +907,18 @@
         }
         try {
           localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
-        } catch (err) {}
+        } catch (err) {
+          // Ignoruj
+        }
       }
 
       function initTheme() {
         let saved = null;
-        try { saved = localStorage.getItem(STORAGE_THEME_KEY); } catch (e) {}
+        try {
+          saved = localStorage.getItem(STORAGE_THEME_KEY);
+        } catch (err) {
+          saved = null;
+        }
         if (saved === 'dark' || saved === 'light') {
           applyTheme(saved);
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -873,39 +930,40 @@
 
       function updateNetworkStatus() {
         const online = navigator.onLine !== false;
-        els.netBadgeText.textContent = online ? 'Online' : 'Offline';
-        if (online) {
-          els.netBadge.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800';
-        } else {
-          els.netBadge.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800';
+        if (els.netBadgeText) {
+          els.netBadgeText.textContent = online ? 'Online' : 'Offline';
+        }
+        if (els.netBadge) {
+          els.netBadge.className = online
+            ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+            : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800';
         }
       }
 
       /* ======================================================================
-         INICJALIZACJA MAPY LEAFLET (OPENTOPOMAP / OSM / SATELITA)
+         MAPA LEAFLET I PINEZKI SVG
          ====================================================================== */
-      function createPinSvgIcon(shortLetter, colorHex) {
-        const html = `
-          <div style="position:relative; width:36px; height:44px; display:flex; align-items:center; justify-content:center;">
-            <svg width="36" height="44" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 3px 5px rgba(0,0,0,0.45));">
-              <path d="M18 1C8.611 1 1 8.611 1 18C1 29.5 18 43 18 43C18 43 35 29.5 35 18C35 8.611 27.389 1 18 1Z" fill="${colorHex}" stroke="#ffffff" stroke-width="2.2"/>
-              <circle cx="18" cy="17.5" r="10.5" fill="rgba(255,255,255,0.2)"/>
-            </svg>
-            <span style="position:absolute; top:8px; left:0; right:0; text-align:center; color:#ffffff; font-weight:800; font-size:14px; line-height:20px; font-family:Inter,sans-serif;">${shortLetter}</span>
-          </div>
+      function createPinIcon(key) {
+        const meta = PIN_META[key];
+        const svg = `
+          <svg width="34" height="44" viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 1C8.716 1 2 7.716 2 16c0 10.6 13.4 25.3 14.1 26.1a1.2 1.2 0 001.8 0C18.6 41.3 32 26.6 32 16 32 7.716 25.284 1 17 1z" fill="${meta.color}" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="17" cy="16" r="9.5" fill="#ffffff"/>
+            <text x="17" y="20" text-anchor="middle" fill="${meta.color}" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="800">${meta.short}</text>
+          </svg>
         `;
         return L.divIcon({
           className: 'custom-pin-icon',
-          html,
-          iconSize: [36, 44],
-          iconAnchor: [18, 43],
+          html: svg,
+          iconSize: [34, 44],
+          iconAnchor: [17, 43],
           popupAnchor: [0, -38]
         });
       }
 
       function initMap() {
         if (typeof L === 'undefined') {
-          showToast('Nie udało się załadować biblioteki mapy Leaflet (sprawdź internet).');
+          showToast('Nie udało się załadować biblioteki mapy Leaflet (brak połączenia).');
           return;
         }
 
@@ -915,36 +973,33 @@
           zoomControl: true
         });
 
-        // Otwartoźródłowe warstwy mapowe (bez kluczy API)
         tileLayers = {
           topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
             maxZoom: 17,
-            attribution: 'Dane: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | Mapa: &copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> | Topo: <a href="https://opentopomap.org">OpenTopoMap</a>'
           }),
           osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           }),
           sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
             maxZoom: 19,
-            attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics'
+            attribution: 'Tiles &copy; Esri &mdash; World Imagery'
           })
         };
 
         setMapLayer(state.mapLayer || 'topo');
 
-        // Kliknięcie na mapie stawia aktywną pinezkę
+        // Kliknięcie na mapie stawia aktualnie wybraną pinezkę
         map.on('click', (e) => {
-          placePin(state.activePinMode, e.latlng.lat, e.latlng.lng, true);
+          setPin(state.activePinMode, e.latlng.lat, e.latlng.lng, true);
         });
 
-        // Skala metryczna w lewym dolnym rogu mapy
-        L.control.scale({ imperial: false, metric: true }).addTo(map);
-
-        // Odtwórz zapisane pinezki
+        // Przywrócenie zapisanych pinezek
         ['departure', 'lkp', 'team'].forEach((key) => {
-          if (state.pins[key]) {
-            createOrUpdateMarker(key, state.pins[key].lat, state.pins[key].lng);
+          const pin = state.pins[key];
+          if (pin && typeof pin.lat === 'number' && typeof pin.lng === 'number') {
+            placeOrMoveMarker(key, pin.lat, pin.lng);
           }
         });
 
@@ -953,356 +1008,102 @@
       }
 
       function setMapLayer(layerKey) {
-        if (!map || !tileLayers[layerKey]) return;
-        if (activeTileLayer) {
-          map.removeLayer(activeTileLayer);
-        }
-        activeTileLayer = tileLayers[layerKey];
-        activeTileLayer.addTo(map);
-        state.mapLayer = layerKey;
+        const key = tileLayers[layerKey] ? layerKey : 'topo';
+        state.mapLayer = key;
         saveState();
 
+        if (map && tileLayers[key]) {
+          if (activeTileLayer) map.removeLayer(activeTileLayer);
+          activeTileLayer = tileLayers[key];
+          activeTileLayer.addTo(map);
+        }
+
         els.mapLayerBtns.forEach((btn) => {
-          const isAct = btn.dataset.layer === layerKey;
-          btn.className = isAct
+          const isActive = btn.dataset.layer === key;
+          btn.className = isActive
             ? 'map-layer-btn px-2.5 py-1.5 rounded-lg font-bold bg-blue-600 text-white cursor-pointer'
             : 'map-layer-btn px-2.5 py-1.5 rounded-lg font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer';
         });
       }
 
-      function createOrUpdateMarker(pinKey, lat, lng) {
+      function placeOrMoveMarker(key, lat, lng) {
         if (!map) return;
-        const meta = PIN_META[pinKey];
+        const meta = PIN_META[key];
         const popupHtml = `
           <div style="font-size:12px; line-height:1.4;">
             <strong>${escapeHtml(meta.label)}</strong><br>
             <span style="font-family:monospace;">${lat.toFixed(5)}, ${lng.toFixed(5)}</span><br>
-            <span style="color:#64748b;">Przeciągnij pinezkę, aby skorygować pozycję</span>
+            <span style="opacity:0.75;">Przeciągnij pinezkę, aby skorygować</span>
           </div>
         `;
 
-        if (markers[pinKey]) {
-          markers[pinKey].setLatLng([lat, lng]);
-          markers[pinKey].setPopupContent(popupHtml);
+        if (markers[key]) {
+          markers[key].setLatLng([lat, lng]).setPopupContent(popupHtml);
         } else {
           const marker = L.marker([lat, lng], {
-            draggable: true,
-            icon: createPinSvgIcon(meta.short, meta.color)
+            icon: createPinIcon(key),
+            draggable: true
           }).addTo(map);
-
           marker.bindPopup(popupHtml);
-
           marker.on('dragend', () => {
             const pos = marker.getLatLng();
-            placePin(pinKey, pos.lat, pos.lng, false);
+            setPin(key, pos.lat, pos.lng, false);
           });
-
-          markers[pinKey] = marker;
+          markers[key] = marker;
         }
       }
 
-      function placePin(pinKey, lat, lng, autoAdvance) {
-        state.pins[pinKey] = {
-          lat: Number(lat.toFixed(6)),
-          lng: Number(lng.toFixed(6))
-        };
+      function setPin(key, lat, lng, autoAdvance) {
+        if (!PIN_META[key]) return;
+        state.pins[key] = { lat: Number(lat), lng: Number(lng) };
         saveState();
-        createOrUpdateMarker(pinKey, state.pins[pinKey].lat, state.pins[pinKey].lng);
+        placeOrMoveMarker(key, lat, lng);
 
-        // Automatycznie przełącz na kolejną nieustawioną pinezkę dla wygody dyspozytora
+        // Automatyczne przejście do następnej nieustawionej pinezki po kliknięciu
         if (autoAdvance) {
-          if (pinKey === 'departure' && !state.pins.lkp) {
-            setPinMode('lkp');
-          } else if (pinKey === 'lkp' && !state.pins.team) {
-            setPinMode('team');
+          if (key === 'departure' && !state.pins.lkp) {
+            state.activePinMode = 'lkp';
+          } else if (key === 'lkp' && !state.pins.team) {
+            state.activePinMode = 'team';
           }
+          saveState();
         }
 
         updatePinUi();
         recalculateAllRoutes();
       }
 
-      function clearPin(pinKey) {
-        state.pins[pinKey] = null;
-        saveState();
-        if (markers[pinKey] && map) {
-          map.removeLayer(markers[pinKey]);
-          markers[pinKey] = null;
+      function clearPin(key) {
+        state.pins[key] = null;
+        if (markers[key] && map) {
+          map.removeLayer(markers[key]);
+          markers[key] = null;
         }
+        saveState();
         updatePinUi();
         recalculateAllRoutes();
       }
 
-      function setPinMode(pinKey) {
-        state.activePinMode = pinKey;
-        saveState();
-        updatePinUi();
-      }
-
-      function fitAllPins(showEmptyToast = true) {
+      function fitAllPins(notifyIfEmpty) {
         if (!map) return;
-        const pts = Object.values(state.pins).filter(Boolean).map((p) => [p.lat, p.lng]);
-        if (pts.length === 0) {
-          if (showEmptyToast) showToast('Brak postawionych pinezek na mapie.');
+        const coords = [];
+        ['departure', 'lkp', 'team'].forEach((k) => {
+          if (state.pins[k]) coords.push([state.pins[k].lat, state.pins[k].lng]);
+        });
+        if (coords.length === 0) {
+          if (notifyIfEmpty) showToast('Brak postawionych pinezek na mapie.');
           return;
         }
-        if (pts.length === 1) {
-          map.setView(pts[0], 14);
+        if (coords.length === 1) {
+          map.setView(coords[0], 14);
         } else {
-          map.fitBounds(L.latLngBounds(pts), { padding: [48, 48], maxZoom: 15 });
+          map.fitBounds(L.latLngBounds(coords), { padding: [45, 45], maxZoom: 16 });
         }
       }
 
       /* ======================================================================
-         ROUTING PO DROGACH / ŚCIEŻKACH (OSRM / FOSSGIS OSM) + LINIE PROSTE
+         ROUTING OSM / OSRM + 2 ALTERNATYWNE TRASY PIESZE PLS → LKP
          ====================================================================== */
-      async function fetchOsrmJson(url, timeoutMs = 8000) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-          const res = await fetch(url, { signal: controller.signal });
-          if (!res.ok) return null;
-          return await res.json();
-        } catch (err) {
-          return null;
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-
-      // Równomierne próbkowanie punktów wzdłuż długości trasy GeoJSON ([lng, lat][])
-      function sampleRoutePoints(coords, sampleCount = 30) {
-        if (!Array.isArray(coords) || coords.length === 0) return [];
-        const pts = coords.map(([lng, lat]) => ({ lat, lng }));
-        if (pts.length === 1) return [pts[0]];
-
-        const cumDist = [0];
-        let total = 0;
-        for (let i = 1; i < pts.length; i++) {
-          total += haversineMeters(pts[i - 1], pts[i]);
-          cumDist.push(total);
-        }
-        if (total <= 0) return [pts[0]];
-
-        const sampled = [];
-        let segIdx = 0;
-        for (let s = 0; s < sampleCount; s++) {
-          const target = (total * s) / (sampleCount - 1);
-          while (segIdx < cumDist.length - 2 && cumDist[segIdx + 1] < target) {
-            segIdx++;
-          }
-          const d0 = cumDist[segIdx];
-          const d1 = cumDist[segIdx + 1];
-          const ratio = d1 > d0 ? (target - d0) / (d1 - d0) : 0;
-          const a = pts[segIdx];
-          const b = pts[segIdx + 1];
-          sampled.push({
-            lat: a.lat + (b.lat - a.lat) * ratio,
-            lng: a.lng + (b.lng - a.lng) * ratio
-          });
-        }
-        return sampled;
-      }
-
-      // Szybka metryka podobieństwa dwóch tras (zapobiega duplikatom wariantów)
-      function computePointSetOverlap(sampleA, sampleB, thresholdMeters) {
-        if (!sampleA.length || !sampleB.length) return 1;
-        const avgLatRad = (sampleA[0].lat * Math.PI) / 180;
-        const mPerDegLat = 111320;
-        const mPerDegLng = 111320 * Math.cos(avgLatRad);
-        const threshSq = thresholdMeters * thresholdMeters;
-
-        let matched = 0;
-        for (let i = 0; i < sampleA.length; i++) {
-          const a = sampleA[i];
-          let close = false;
-          for (let j = 0; j < sampleB.length; j++) {
-            const b = sampleB[j];
-            const dy = (a.lat - b.lat) * mPerDegLat;
-            const dx = (a.lng - b.lng) * mPerDegLng;
-            if (dx * dx + dy * dy <= threshSq) {
-              close = true;
-              break;
-            }
-          }
-          if (close) matched++;
-        }
-        return matched / sampleA.length;
-      }
-
-      function areRoutesTooSimilar(routeA, routeB, straightMeters) {
-        const coordsA = routeA?.geometry?.coordinates;
-        const coordsB = routeB?.geometry?.coordinates;
-        if (!Array.isArray(coordsA) || !Array.isArray(coordsB)) return true;
-
-        const sampleA = sampleRoutePoints(coordsA, 28);
-        const sampleB = sampleRoutePoints(coordsB, 56);
-        const sampleBShort = sampleRoutePoints(coordsB, 28);
-        const sampleALong = sampleRoutePoints(coordsA, 56);
-
-        const threshold = Math.min(80, Math.max(20, straightMeters * 0.035));
-        const ovAB = computePointSetOverlap(sampleA, sampleB, threshold);
-        const ovBA = computePointSetOverlap(sampleBShort, sampleALong, threshold);
-        const maxOv = Math.max(ovAB, ovBA);
-        const minLen = Math.min(routeA.distance || 1, routeB.distance || 1);
-        const maxLen = Math.max(routeA.distance || 1, routeB.distance || 1);
-        const lenDiffRatio = (maxLen - minLen) / maxLen;
-
-        return maxOv >= 0.80 || (maxOv >= 0.72 && lenDiffRatio < 0.08);
-      }
-
-      async function fetchOsmRoute(p1, p2, profile) {
-        const coords = `${p1.lng},${p1.lat};${p2.lng},${p2.lat}`;
-        const endpoints = profile === 'foot'
-          ? [
-              `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${coords}?overview=full&geometries=geojson`
-            ]
-          : [
-              `https://routing.openstreetmap.de/routed-car/route/v1/driving/${coords}?overview=full&geometries=geojson`,
-              `https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`
-            ];
-
-        for (const url of endpoints) {
-          const data = await fetchOsrmJson(url, 8000);
-          if (data && data.code === 'Ok' && Array.isArray(data.routes) && data.routes.length > 0) {
-            const r = data.routes[0];
-            return {
-              distance: r.distance,
-              duration: r.duration,
-              geometry: r.geometry // GeoJSON LineString
-            };
-          }
-        }
-        return null;
-      }
-
-      // Pobiera główną trasę pieszą + maksymalnie 2 wyraźnie różne alternatywy (PLS ↔ LKP)
-      async function fetchFootRoutesWithAlternatives(p1, p2) {
-        const coords = `${p1.lng},${p1.lat};${p2.lng},${p2.lat}`;
-        const straightMeters = haversineMeters(p1, p2);
-        const collected = [];
-
-        const tryAddCandidate = (candidate, sourceTag, maxRatio = 3.2) => {
-          if (!candidate || !candidate.geometry || !Array.isArray(candidate.geometry.coordinates) || candidate.geometry.coordinates.length < 2) {
-            return false;
-          }
-          if (!(candidate.distance > 0)) return false;
-          if (collected.length > 0 && candidate.distance > collected[0].distance * maxRatio) {
-            return false;
-          }
-          const isDup = collected.some((existing) => areRoutesTooSimilar(existing, candidate, straightMeters));
-          if (isDup) return false;
-          collected.push({
-            distance: candidate.distance,
-            duration: candidate.duration,
-            geometry: candidate.geometry,
-            source: sourceTag
-          });
-          return true;
-        };
-
-        // 1. Zapytanie natywne OSRM o trasę główną oraz alternatywy
-        const primaryUrls = [
-          `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${coords}?overview=full&geometries=geojson&alternatives=3`,
-          `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${coords}?overview=full&geometries=geojson&alternatives=true`,
-          `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${coords}?overview=full&geometries=geojson`
-        ];
-
-        for (const url of primaryUrls) {
-          const data = await fetchOsrmJson(url, 8500);
-          if (data && data.code === 'Ok' && Array.isArray(data.routes) && data.routes.length > 0) {
-            data.routes.forEach((r) => {
-              if (collected.length < 3) {
-                tryAddCandidate(r, 'wariant OSM', straightMeters < 300 ? 4.2 : 3.2);
-              }
-            });
-            break;
-          }
-        }
-
-        if (collected.length === 0) return [];
-
-        // 2. Jeśli OSRM zwrócił mniej niż 3 różne trasy, generujemy obejścia przez flanki boczne
-        if (collected.length < 3 && straightMeters >= 40) {
-          const mid = { lat: (p1.lat + p2.lat) / 2, lng: (p1.lng + p2.lng) / 2 };
-          const axisBearing = calcBearing(p1, p2);
-          const maxRatio = straightMeters < 300 ? 4.0 : 3.0;
-
-          const flankPasses = [
-            Math.max(60, Math.min(2500, straightMeters * 0.28)),
-            Math.max(120, Math.min(3500, straightMeters * 0.48))
-          ];
-
-          for (const offsetMeters of flankPasses) {
-            if (collected.length >= 3) break;
-            const sideBearings = [
-              (axisBearing + 270) % 360, // lewa flanka
-              (axisBearing + 90) % 360   // prawa flanka
-            ];
-
-            const viaResults = await Promise.all(sideBearings.map(async (brng) => {
-              const via = offsetPoint(mid, offsetMeters, brng);
-              const viaCoords = `${p1.lng},${p1.lat};${via.lng.toFixed(6)},${via.lat.toFixed(6)};${p2.lng},${p2.lat}`;
-              const url = `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${viaCoords}?overview=full&geometries=geojson&continue_straight=true`;
-              const data = await fetchOsrmJson(url, 8000);
-              if (data && data.code === 'Ok' && Array.isArray(data.routes) && data.routes.length > 0) {
-                return {
-                  route: data.routes[0],
-                  sourceTag: `obejście ${bearingToCompass(brng)}`
-                };
-              }
-              return null;
-            }));
-
-            // Dodaj najpierw krótszy z nowych wariantów bocznych
-            viaResults
-              .filter(Boolean)
-              .sort((a, b) => (a.route.distance || 0) - (b.route.distance || 0))
-              .forEach((item) => {
-                if (collected.length < 3) {
-                  tryAddCandidate(item.route, item.sourceTag, maxRatio);
-                }
-              });
-          }
-        }
-
-        // Uporządkuj alternatywy od najkrótszej (zachowując trasę główną jako pierwszą)
-        const main = collected[0];
-        const alts = collected.slice(1).sort((a, b) => (a.distance || 0) - (b.distance || 0)).slice(0, 2);
-        const ordered = [main, ...alts];
-
-        return ordered.map((route, idx) => {
-          const style = FOOT_ALT_STYLES[idx] || FOOT_ALT_STYLES[FOOT_ALT_STYLES.length - 1];
-          return {
-            variantKey: style.key,
-            label: style.label,
-            short: style.short,
-            style,
-            source: route.source,
-            distance: route.distance,
-            duration: route.duration,
-            geometry: route.geometry,
-            deltaMeters: idx === 0 ? 0 : route.distance - main.distance,
-            deltaDurationSec: idx === 0 ? 0 : (route.duration - main.duration)
-          };
-        });
-      }
-
-      function applyFootRouteHighlight() {
-        Object.entries(footVariantLayers).forEach(([key, layer]) => {
-          const style = FOOT_ALT_STYLES.find((s) => s.key === key);
-          if (!style || !layer) return;
-          if (activeFootRouteKey === key) {
-            layer.setStyle({ weight: style.weight + 2, opacity: 1 });
-            if (map && map.hasLayer(layer)) layer.bringToFront();
-          } else if (activeFootRouteKey) {
-            layer.setStyle({ weight: Math.max(2.5, style.weight - 1), opacity: 0.35 });
-          } else {
-            layer.setStyle({ weight: style.weight, opacity: style.opacity });
-          }
-        });
-      }
-
       function clearAllMapLines() {
         if (!map) return;
         Object.values(straightPolylines).forEach((line) => map.removeLayer(line));
@@ -1318,113 +1119,345 @@
         footVariantLayers = {};
       }
 
+      // Natychmiastowe ukrywanie / odkrywanie wszystkich linii tras na mapie bez utraty wyliczonych wyników
+      function syncRoutesVisibilityOnMap() {
+        if (!map) return;
+        const showAll = state.showAllRoutes !== false;
+
+        Object.values(straightPolylines).forEach((line) => {
+          if (!line) return;
+          const shouldShow = showAll && state.showStraightLines !== false;
+          if (shouldShow) {
+            if (!map.hasLayer(line)) line.addTo(map);
+          } else if (map.hasLayer(line)) {
+            map.removeLayer(line);
+          }
+        });
+
+        Object.entries(roadPolylines).forEach(([pairId, layers]) => {
+          if (!Array.isArray(layers)) return;
+          if (pairId === 'departure_lkp' && state.routeProfile === 'foot') {
+            Object.entries(footVariantLayers).forEach(([key, layer]) => {
+              if (!layer) return;
+              const shouldShow = showAll && visibleFootRoutes[key] !== false;
+              if (shouldShow) {
+                if (!map.hasLayer(layer)) layer.addTo(map);
+              } else if (map.hasLayer(layer)) {
+                map.removeLayer(layer);
+              }
+            });
+          } else {
+            layers.forEach((line) => {
+              if (!line) return;
+              if (showAll) {
+                if (!map.hasLayer(line)) line.addTo(map);
+              } else if (map.hasLayer(line)) {
+                map.removeLayer(line);
+              }
+            });
+          }
+        });
+
+        if (showAll) {
+          applyFootRouteHighlight();
+        }
+        updateToggleAllRoutesUi();
+      }
+
+      function updateToggleAllRoutesUi() {
+        const showAll = state.showAllRoutes !== false;
+        const eyeIcon = showAll
+          ? '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587a2 2 0 002.828 2.83M9.363 5.365A9.466 9.466 0 0112 5c4.478 0 8.268 2.943 9.543 7a9.97 9.97 0 01-1.563 3.029m-2.14 2.14A9.455 9.455 0 0112 19c-4.478 0-8.268-2.943-9.543-7a10.025 10.025 0 014.132-5.411"></path></svg>'
+          : '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>';
+        const label = showAll ? 'Ukryj wszystkie trasy' : 'Pokaż wszystkie trasy';
+
+        [els.btnToggleAllRoutesMap, els.btnToggleAllRoutesPanel].forEach((btn) => {
+          if (!btn) return;
+          btn.innerHTML = `${eyeIcon}<span>${label}</span>`;
+          btn.setAttribute('aria-pressed', showAll ? 'false' : 'true');
+          if (!showAll) {
+            btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 text-xs font-bold transition cursor-pointer shadow-sm';
+          } else {
+            btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition cursor-pointer shadow-sm';
+          }
+        });
+
+        if (els.routesHiddenBanner) {
+          const hasAnyRoutes = Object.keys(routeResults).length > 0;
+          els.routesHiddenBanner.classList.toggle('hidden', showAll || !hasAnyRoutes);
+          els.routesHiddenBanner.classList.toggle('inline-flex', !showAll && hasAnyRoutes);
+        }
+      }
+
+      function applyFootRouteHighlight() {
+        FOOT_ALT_STYLES.forEach((style) => {
+          const layer = footVariantLayers[style.key];
+          if (!layer) return;
+          if (!activeFootRouteKey) {
+            layer.setStyle({ weight: style.weight, opacity: style.opacity });
+          } else if (activeFootRouteKey === style.key) {
+            layer.setStyle({ weight: style.weight + 2, opacity: 1 });
+            if (map && map.hasLayer(layer)) layer.bringToFront();
+          } else {
+            layer.setStyle({ weight: Math.max(2.5, style.weight - 1.2), opacity: 0.35 });
+          }
+        });
+      }
+
+      // Wybór endpointu OSRM dla profilu pieszego i samochodowego
+      function getOsrmEndpoints(profile) {
+        if (profile === 'foot') {
+          return [
+            'https://routing.openstreetmap.de/routed-foot/route/v1/foot',
+            'https://router.project-osrm.org/route/v1/foot'
+          ];
+        }
+        return [
+          'https://routing.openstreetmap.de/routed-car/route/v1/driving',
+          'https://router.project-osrm.org/route/v1/driving'
+        ];
+      }
+
+      async function fetchOsrmRoutes(waypoints, profile, askAlternatives) {
+        const coordsStr = waypoints.map((p) => `${p.lng.toFixed(6)},${p.lat.toFixed(6)}`).join(';');
+        const altParam = askAlternatives ? '3' : 'false';
+        const endpoints = getOsrmEndpoints(profile);
+
+        for (const baseUrl of endpoints) {
+          const url = `${baseUrl}/${coordsStr}?overview=full&geometries=geojson&alternatives=${altParam}`;
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 9000);
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (data && data.code === 'Ok' && Array.isArray(data.routes) && data.routes.length > 0) {
+              return data.routes;
+            }
+          } catch (err) {
+            // Próba kolejnego serwera
+          }
+        }
+        return null;
+      }
+
+      // Porównanie geometrii dwóch tras (próbkowanie), aby odrzucić niemal identyczne warianty
+      function sampleRouteCoords(coords, count) {
+        if (!Array.isArray(coords) || coords.length === 0) return [];
+        const samples = [];
+        const last = coords.length - 1;
+        for (let i = 1; i <= count; i++) {
+          const idx = Math.min(last, Math.round((last * i) / (count + 1)));
+          samples.push({ lat: coords[idx][1], lng: coords[idx][0] });
+        }
+        return samples;
+      }
+
+      function areRoutesTooSimilar(routeA, routeB, straightMeters) {
+        const coordsA = routeA && routeA.geometry && routeA.geometry.coordinates;
+        const coordsB = routeB && routeB.geometry && routeB.geometry.coordinates;
+        if (!coordsA || !coordsB) return true;
+
+        const samplesA = sampleRouteCoords(coordsA, 7);
+        const samplesB = sampleRouteCoords(coordsB, 7);
+        if (!samplesA.length || !samplesB.length) return true;
+
+        let totalMinDist = 0;
+        samplesA.forEach((ptA) => {
+          let minD = Infinity;
+          samplesB.forEach((ptB) => {
+            const d = haversineMeters(ptA, ptB);
+            if (d < minD) minD = d;
+          });
+          totalMinDist += minD;
+        });
+        const avgSep = totalMinDist / samplesA.length;
+        const threshold = Math.max(35, Math.min(180, straightMeters * 0.06));
+        const distDiff = Math.abs((routeA.distance || 0) - (routeB.distance || 0));
+        return avgSep < threshold && distDiff < Math.max(40, straightMeters * 0.03);
+      }
+
+      // Pobranie trasy głównej + 2 wyraźnie różnych tras pieszych między PLS a LKP
+      async function fetchFootRoutesWithAlternatives(p1, p2, straightMeters) {
+        const collected = [];
+        const pushIfUnique = (route, note) => {
+          if (!route || !route.geometry || !Array.isArray(route.geometry.coordinates)) return false;
+          for (const existing of collected) {
+            if (areRoutesTooSimilar(existing.route, route, straightMeters)) {
+              return false;
+            }
+          }
+          collected.push({ route, note });
+          return true;
+        };
+
+        // 1. Zapytanie bezpośrednie z parametrem alternatives=3
+        const directRoutes = await fetchOsrmRoutes([p1, p2], 'foot', true);
+        if (directRoutes && directRoutes.length > 0) {
+          const sorted = directRoutes.slice().sort((a, b) => (a.distance || 0) - (b.distance || 0));
+          sorted.forEach((r, idx) => {
+            if (collected.length < 3) {
+              pushIfUnique(r, idx === 0 ? 'Najkrótsza trasa piesza OSM' : 'Wariant alternatywny OSM');
+            }
+          });
+        }
+
+        // 2. Jeśli OSRM zwrócił mniej niż 3 różne warianty, wyznacz obejścia przez lewą i prawą flankę
+        if (collected.length > 0 && collected.length < 3 && straightMeters >= 80) {
+          const mid = { lat: (p1.lat + p2.lat) / 2, lng: (p1.lng + p2.lng) / 2 };
+          const baseBearing = computeBearing(p1, p2);
+          const flanks = [
+            { shift: -90, factor: 0.28 },
+            { shift: 90, factor: 0.28 },
+            { shift: -90, factor: 0.48 },
+            { shift: 90, factor: 0.48 }
+          ];
+
+          for (const flank of flanks) {
+            if (collected.length >= 3) break;
+            const offsetDist = Math.max(120, Math.min(2400, straightMeters * flank.factor));
+            const flankBearing = (baseBearing + flank.shift + 360) % 360;
+            const viaPt = offsetPoint(mid, offsetDist, flankBearing);
+            const viaRoutes = await fetchOsrmRoutes([p1, viaPt, p2], 'foot', false);
+            if (viaRoutes && viaRoutes[0]) {
+              const dirName = bearingToCompass(flankBearing);
+              pushIfUnique(viaRoutes[0], `Obejście boczne (kierunek ${dirName})`);
+            }
+          }
+        }
+
+        if (collected.length === 0) return null;
+
+        // Sortowanie: najkrótsza jako główna, kolejne dwie jako Alternatywa 1 i Alternatywa 2
+        collected.sort((a, b) => (a.route.distance || 0) - (b.route.distance || 0));
+        return collected.slice(0, 3).map((item, idx) => {
+          const style = FOOT_ALT_STYLES[idx];
+          return {
+            variantKey: style.key,
+            label: style.label,
+            short: style.short,
+            color: style.color,
+            badgeClass: style.badgeClass,
+            note: item.note,
+            distance: item.route.distance,
+            duration: item.route.duration,
+            geometry: item.route.geometry
+          };
+        });
+      }
+
       async function recalculateAllRoutes() {
         const myVersion = ++routeRequestVersion;
         clearAllMapLines();
         routeResults = {};
 
         const activePairs = ROUTE_PAIRS.filter((pair) => state.pins[pair.from] && state.pins[pair.to]);
-        const isFootWithPlsLkp = state.routeProfile === 'foot' && Boolean(state.pins.departure && state.pins.lkp);
 
+        // Pokazuj legendę 3 wariantów pieszych tylko gdy jest para PLS–LKP w trybie pieszym
         if (els.footAltLegend) {
-          els.footAltLegend.classList.toggle('hidden', !isFootWithPlsLkp);
-          els.footAltLegend.classList.toggle('inline-flex', isFootWithPlsLkp);
+          const showFootLegend = state.routeProfile === 'foot' && Boolean(state.pins.departure && state.pins.lkp);
+          els.footAltLegend.classList.toggle('hidden', !showFootLegend);
+          els.footAltLegend.classList.toggle('inline-flex', showFootLegend);
         }
 
         if (activePairs.length === 0) {
+          if (els.routingSpinner) els.routingSpinner.classList.add('hidden');
           renderDistancesAndReport();
+          updateToggleAllRoutesUi();
           return;
         }
 
-        // Najpierw natychmiast rysujemy linie proste i wyliczamy dystans Haversine (działa 100% offline)
+        // Najpierw wylicz natychmiast dystanse w linii prostej i azymuty (działa w 100% offline)
         activePairs.forEach((pair) => {
           const p1 = state.pins[pair.from];
           const p2 = state.pins[pair.to];
           const straightMeters = haversineMeters(p1, p2);
-          const bearingDeg = calcBearing(p1, p2);
+          const bearing = computeBearing(p1, p2);
 
           routeResults[pair.id] = {
             pair,
             straightMeters,
-            bearingDeg,
+            bearing,
+            compass: bearingToCompass(bearing),
+            status: navigator.onLine === false ? 'offline' : 'loading',
             roadMeters: null,
-            roadDurationSec: null,
+            roadDuration: null,
             geometry: null,
-            allVariants: [],
-            status: navigator.onLine === false ? 'offline' : 'loading'
+            variants: null
           };
 
-          if (map && state.showStraightLines) {
+          if (map) {
             const line = L.polyline([[p1.lat, p1.lng], [p2.lat, p2.lng]], {
               color: pair.lineColor,
               weight: 2.5,
               opacity: 0.85,
               dashArray: '7, 8'
-            }).addTo(map);
+            });
             straightPolylines[pair.id] = line;
+            if (state.showAllRoutes !== false && state.showStraightLines !== false) {
+              line.addTo(map);
+            }
           }
         });
 
         renderDistancesAndReport();
+        updateToggleAllRoutesUi();
 
         if (navigator.onLine === false) {
+          if (els.routingSpinner) els.routingSpinner.classList.add('hidden');
           return;
         }
 
-        // Następnie równolegle pobieramy trasy po drogach/ścieżkach z OSRM
-        if (els.routingSpinner) {
-          els.routingSpinner.textContent = isFootWithPlsLkp
-            ? 'Obliczanie tras pieszych i 2 alternatyw (PLS ↔ LKP)...'
-            : 'Obliczanie trasy po drogach OSM...';
-          els.routingSpinner.classList.remove('hidden');
-        }
+        if (els.routingSpinner) els.routingSpinner.classList.remove('hidden');
 
         await Promise.all(activePairs.map(async (pair) => {
           const p1 = state.pins[pair.from];
           const p2 = state.pins[pair.to];
+          const straightMeters = routeResults[pair.id].straightMeters;
 
-          // Dla trasy pieszej między PLS a LKP szukamy trasy głównej + 2 alternatyw
+          // Specjalna obsługa 2 alternatywnych tras pieszych dla PLS → LKP
           if (pair.id === 'departure_lkp' && state.routeProfile === 'foot') {
-            const variants = await fetchFootRoutesWithAlternatives(p1, p2);
+            const variants = await fetchFootRoutesWithAlternatives(p1, p2, straightMeters);
             if (myVersion !== routeRequestVersion) return;
 
-            if (variants.length > 0) {
-              const main = variants[0];
-              routeResults[pair.id].roadMeters = main.distance;
-              routeResults[pair.id].roadDurationSec = main.duration;
-              routeResults[pair.id].geometry = main.geometry;
-              routeResults[pair.id].allVariants = variants;
+            if (variants && variants.length > 0) {
+              const primary = variants[0];
               routeResults[pair.id].status = 'ok';
+              routeResults[pair.id].roadMeters = primary.distance;
+              routeResults[pair.id].roadDuration = primary.duration;
+              routeResults[pair.id].geometry = primary.geometry;
+              routeResults[pair.id].variants = variants;
 
               if (map) {
                 roadPolylines[pair.id] = [];
-                // Rysuj od alternatyw do głównej, aby główna trasa pozostała czytelna na wierzchu
-                [...variants].reverse().forEach((v) => {
+                // Rysujemy od końca, aby trasa główna była na wierzchu
+                variants.slice().reverse().forEach((v) => {
+                  const style = FOOT_ALT_STYLES.find((s) => s.key === v.variantKey) || FOOT_ALT_STYLES[0];
                   const latLngs = v.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
-                  const lineOpts = {
-                    color: v.style.color,
-                    weight: v.style.weight,
-                    opacity: v.style.opacity
-                  };
-                  if (v.style.dashArray) lineOpts.dashArray = v.style.dashArray;
-
-                  const roadLine = L.polyline(latLngs, lineOpts);
-                  const deltaInfo = v.variantKey === 'main'
-                    ? ''
-                    : ` | ${formatSignedDelta(v.deltaMeters, v.deltaDurationSec)}`;
+                  const diffDist = v.distance - primary.distance;
+                  const diffTxt = v.variantKey === 'main'
+                    ? 'najkrótsza'
+                    : (diffDist >= 0 ? `+${formatDistance(diffDist)}` : `-${formatDistance(Math.abs(diffDist))}`);
+                  const roadLine = L.polyline(latLngs, {
+                    color: style.color,
+                    weight: style.weight,
+                    opacity: style.opacity,
+                    dashArray: style.dashArray || undefined
+                  });
                   roadLine.bindTooltip(
-                    `PLS → LKP • ${v.label} (${v.source}): ${formatDistance(v.distance)} (~${formatDuration(v.duration)})${deltaInfo}`,
+                    `<strong>PLS → LKP (${v.label})</strong><br>${formatDistance(v.distance)} • ${formatDuration(v.duration)} (${diffTxt})<br><span style="opacity:0.8">${escapeHtml(v.note)}</span>`,
                     { sticky: true }
                   );
-                  roadLine.on('click', () => {
+                  roadLine.on('click', (ev) => {
+                    L.DomEvent.stopPropagation(ev);
                     activeFootRouteKey = activeFootRouteKey === v.variantKey ? null : v.variantKey;
                     applyFootRouteHighlight();
                     renderDistancesAndReport();
                   });
-
                   footVariantLayers[v.variantKey] = roadLine;
                   roadPolylines[pair.id].push(roadLine);
-                  if (visibleFootRoutes[v.variantKey] !== false) {
+                  if (state.showAllRoutes !== false && visibleFootRoutes[v.variantKey] !== false) {
                     roadLine.addTo(map);
                   }
                 });
@@ -1436,15 +1469,16 @@
             return;
           }
 
-          // Standardowa pojedyncza trasa dla pozostałych par i profilu samochodowego
-          const route = await fetchOsmRoute(p1, p2, state.routeProfile);
+          // Standardowy routing pojedynczej trasy dla pozostałych par lub trybu samochodowego
+          const routes = await fetchOsrmRoutes([p1, p2], state.routeProfile, false);
           if (myVersion !== routeRequestVersion) return;
 
-          if (route) {
-            routeResults[pair.id].roadMeters = route.distance;
-            routeResults[pair.id].roadDurationSec = route.duration;
-            routeResults[pair.id].geometry = route.geometry;
+          if (routes && routes[0]) {
+            const route = routes[0];
             routeResults[pair.id].status = 'ok';
+            routeResults[pair.id].roadMeters = route.distance;
+            routeResults[pair.id].roadDuration = route.duration;
+            routeResults[pair.id].geometry = route.geometry;
 
             if (map && route.geometry && Array.isArray(route.geometry.coordinates)) {
               const latLngs = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
@@ -1452,12 +1486,15 @@
                 color: pair.roadColor,
                 weight: 4.5,
                 opacity: 0.88
-              }).addTo(map);
+              });
               roadLine.bindTooltip(
                 `${pair.title}: ${formatDistance(route.distance)} (${formatDuration(route.duration)})`,
                 { sticky: true }
               );
               roadPolylines[pair.id] = [roadLine];
+              if (state.showAllRoutes !== false) {
+                roadLine.addTo(map);
+              }
             }
           } else {
             routeResults[pair.id].status = 'error';
@@ -1467,165 +1504,156 @@
         if (myVersion === routeRequestVersion) {
           if (els.routingSpinner) els.routingSpinner.classList.add('hidden');
           renderDistancesAndReport();
+          updateToggleAllRoutesUi();
         }
       }
 
       /* ======================================================================
-         AKTUALIZACJA INTERFEJSU (PINEZKI, DYSTANSE, RAPORT, DZIENNIK)
+         RENDEROWANIE INTERFEJSU, DYSTANSÓW, RAPORTU I LINKÓW
          ====================================================================== */
-      function updatePinUi() {
-        const mapStatusEls = {
-          departure: { status: els.statusPinDeparture, coords: els.coordsPinDeparture, placeholder: 'Kliknij na mapie, aby oznaczyć punkt wyjścia' },
-          lkp: { status: els.statusPinLkp, coords: els.coordsPinLkp, placeholder: 'Kliknij na mapie, aby oznaczyć miejsce ostatniego widzenia' },
-          team: { status: els.statusPinTeam, coords: els.coordsPinTeam, placeholder: 'Kliknij na mapie lub użyj przycisku GPS' }
-        };
+      function syncFormFromState() {
+        els.firstName.value = state.firstName || '';
+        els.lastName.value = state.lastName || '';
+        els.personAge.value = state.age || '';
+        els.personSex.value = state.sex || 'Nie podano';
+        els.personNotes.value = state.notes || '';
+        els.toggleStraightLines.checked = state.showStraightLines !== false;
+        updateRouteProfileButtons();
+      }
 
-        ['departure', 'lkp', 'team'].forEach((key) => {
-          const pin = state.pins[key];
-          const ui = mapStatusEls[key];
-          if (pin) {
-            ui.status.textContent = 'Ustawiono ✓';
-            ui.status.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
-            ui.coords.textContent = formatCoords(pin);
-          } else {
-            ui.status.textContent = 'Brak';
-            ui.status.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
-            ui.coords.textContent = ui.placeholder;
-          }
-        });
-
-        // Podświetlenie aktywnego trybu pinezki
-        els.pinModeBtns.forEach((btn) => {
-          const key = btn.dataset.pinMode;
-          const isAct = key === state.activePinMode;
-          const base = 'pin-mode-btn flex-1 text-left p-3 rounded-xl border-2 transition cursor-pointer ';
-          btn.className = isAct
-            ? base + PIN_META[key].activeClasses
-            : base + 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/50 hover:border-slate-300 dark:hover:border-slate-600';
-        });
-
-        const activeMeta = PIN_META[state.activePinMode];
-        if (els.activeModeHint && els.activeModeName) {
-          els.activeModeHint.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border font-bold ${activeMeta.badgeBg}`;
-          els.activeModeName.textContent = `${activeMeta.label} (${activeMeta.short})`;
-        }
-
-        // Styl przełącznika profilu routingu
+      function updateRouteProfileButtons() {
         els.routeProfileBtns.forEach((btn) => {
-          const isAct = btn.dataset.routeProfile === state.routeProfile;
-          btn.className = isAct
+          const active = btn.dataset.routeProfile === state.routeProfile;
+          btn.className = active
             ? 'route-profile-btn px-2.5 py-1.5 rounded-lg bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm cursor-pointer'
             : 'route-profile-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer';
         });
       }
 
+      function updatePinUi() {
+        const activeMeta = PIN_META[state.activePinMode] || PIN_META.departure;
+        if (els.activeModeName) {
+          els.activeModeName.textContent = `${activeMeta.label.split(' ')[0]} ${activeMeta.label.split(' ')[1] || ''} (${activeMeta.short})`.trim();
+        }
+        if (els.activeModeHint) {
+          els.activeModeHint.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border font-bold ${activeMeta.badgeBg}`;
+        }
+
+        els.pinModeBtns.forEach((btn) => {
+          const mode = btn.dataset.pinMode;
+          const isSelected = mode === state.activePinMode;
+          const meta = PIN_META[mode];
+          btn.className = isSelected
+            ? `pin-mode-btn flex-1 text-left p-3 rounded-xl border-2 transition cursor-pointer ${meta.activeClasses}`
+            : 'pin-mode-btn flex-1 text-left p-3 rounded-xl border-2 transition cursor-pointer border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/50 hover:border-slate-300 dark:hover:border-slate-600';
+        });
+
+        const pinUiMap = [
+          { key: 'departure', statusEl: els.statusPinDeparture, coordsEl: els.coordsPinDeparture, placeholder: 'Kliknij na mapie, aby oznaczyć punkt wyjścia' },
+          { key: 'lkp', statusEl: els.statusPinLkp, coordsEl: els.coordsPinLkp, placeholder: 'Kliknij, aby wybrać tryb i postawić na mapie' },
+          { key: 'team', statusEl: els.statusPinTeam, coordsEl: els.coordsPinTeam, placeholder: 'Kliknij lub użyj przycisku GPS poniżej' }
+        ];
+
+        pinUiMap.forEach((item) => {
+          const pin = state.pins[item.key];
+          if (pin) {
+            item.statusEl.textContent = 'Ustawiono ✓';
+            item.statusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+            item.coordsEl.textContent = formatCoords(pin);
+          } else {
+            item.statusEl.textContent = 'Nie ustawiono';
+            item.statusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+            item.coordsEl.textContent = item.placeholder;
+          }
+        });
+      }
+
       function renderDistancesAndReport() {
         const entries = Object.values(routeResults);
+        const profileLabel = state.routeProfile === 'foot' ? 'pieszo / szlaki' : 'po drogach (auto)';
 
         if (entries.length === 0) {
           els.distancesContainer.innerHTML = `
             <div class="text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
-              Oznacz co najmniej <strong>2 punkty</strong> na mapie, aby wyliczyć dystans w linii prostej, azymut oraz trasę po drogach OSM.
+              Oznacz co najmniej <strong>2 punkty</strong> na mapie, aby wyliczyć dystans w linii prostej, azymut oraz trasę (${escapeHtml(profileLabel)}).
             </div>
           `;
         } else {
-          const profileLabel = state.routeProfile === 'foot' ? 'Pieszo / szlaki' : 'Po drogach (auto)';
-          els.distancesContainer.innerHTML = entries.map((item) => {
-            const compass = bearingToCompass(item.bearingDeg);
+          els.distancesContainer.innerHTML = entries.map((r) => {
             let roadHtml = '';
-            if (item.status === 'loading') {
-              roadHtml = '<span class="text-blue-600 dark:text-blue-400 font-semibold">Wyliczanie trasy...</span>';
-            } else if (item.status === 'ok') {
-              roadHtml = `<span class="font-extrabold text-slate-900 dark:text-white">${formatDistance(item.roadMeters)}</span> <span class="text-slate-500 dark:text-slate-400">(~${formatDuration(item.roadDurationSec)})</span>`;
-            } else if (item.status === 'offline') {
-              roadHtml = '<span class="text-amber-600 dark:text-amber-400">Offline (tylko linia prosta)</span>';
+            if (r.status === 'loading') {
+              roadHtml = '<span class="text-xs text-slate-400">Obliczanie...</span>';
+            } else if (r.status === 'offline') {
+              roadHtml = '<span class="text-xs text-amber-600 dark:text-amber-400">Tryb offline (brak routingu)</span>';
+            } else if (r.status === 'error') {
+              roadHtml = '<span class="text-xs text-rose-600 dark:text-rose-400">Nie znaleziono trasy OSM</span>';
             } else {
-              roadHtml = '<span class="text-slate-500">Brak połączonej drogi w OSM</span>';
+              roadHtml = `<span class="text-sm font-extrabold text-blue-700 dark:text-blue-400">${formatDistance(r.roadMeters)}</span> <span class="text-xs text-slate-500 dark:text-slate-400">(${formatDuration(r.roadDuration)})</span>`;
             }
 
-            // Rozwinięta lista wariantów dla trasy pieszej między PLS a LKP
-            let footVariantsHtml = '';
-            if (item.pair.id === 'departure_lkp' && state.routeProfile === 'foot' && item.status === 'ok' && item.allVariants.length > 0) {
-              const rows = item.allVariants.map((v) => {
-                const isVisible = visibleFootRoutes[v.variantKey] !== false;
-                const isHighlighted = activeFootRouteKey === v.variantKey;
-                const dashStyle = v.style.dashArray
-                  ? `border-top: 3px ${v.variantKey === 'alt2' ? 'dotted' : 'dashed'} ${v.style.color}; height:0;`
-                  : `background: ${v.style.color}; height: 3px;`;
-                const deltaHtml = v.variantKey === 'main'
-                  ? `<span class="text-[11px] font-semibold text-amber-700 dark:text-amber-300">Najkrótszy wariant bazowy</span>`
-                  : `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(formatSignedDelta(v.deltaMeters, v.deltaDurationSec))} wzgl. głównej</span>`;
-
-                return `
-                  <div data-focus-foot-route="${escapeHtml(v.variantKey)}" class="flex items-center justify-between gap-2 p-2.5 rounded-lg border transition cursor-pointer ${
-                    isHighlighted
-                      ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-950/40'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
-                  } ${isVisible ? '' : 'opacity-55'}">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <input type="checkbox" data-toggle-foot-route="${escapeHtml(v.variantKey)}" ${isVisible ? 'checked' : ''} title="Pokaż/ukryj na mapie" class="rounded accent-blue-600 shrink-0 cursor-pointer">
-                      <span class="w-4 inline-block shrink-0" style="${dashStyle}"></span>
-                      <div class="min-w-0">
-                        <div class="flex items-center flex-wrap gap-1.5 text-xs">
-                          <strong class="text-slate-900 dark:text-white">${escapeHtml(v.label)}</strong>
-                          <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${v.style.badgeClass}">${escapeHtml(v.source)}</span>
-                        </div>
-                        <div class="mt-0.5">${deltaHtml}</div>
-                      </div>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <div class="text-xs font-extrabold text-slate-900 dark:text-white">${formatDistance(v.distance)}</div>
-                      <div class="text-[11px] text-slate-500 dark:text-slate-400">~${formatDuration(v.duration)}</div>
-                    </div>
-                  </div>
-                `;
-              }).join('');
-
-              const missingNote = item.allVariants.length < 3
-                ? `<div class="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-lg px-2.5 py-1.5">
-                     W tym fragmencie sieci OSM znaleziono łącznie ${item.allVariants.length} ${item.allVariants.length === 1 ? 'trasę pieszą' : 'różne trasy piesze'} bez dublowania przebiegu.
-                   </div>`
-                : '';
-
-              footVariantsHtml = `
+            // Panel 3 wariantów pieszych między PLS a LKP
+            let variantsHtml = '';
+            if (r.pair.id === 'departure_lkp' && state.routeProfile === 'foot' && Array.isArray(r.variants) && r.variants.length > 0) {
+              const baseDist = r.variants[0].distance;
+              variantsHtml = `
                 <div class="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-400">
-                    <span>Warianty trasy pieszej (PLS ↔ LKP)</span>
-                    <span class="font-normal">Kliknij, aby wyróżnić</span>
+                  <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    <span>Warianty piesze PLS → LKP (kliknij, aby wyróżnić)</span>
+                    <span>${r.variants.length} / 3</span>
                   </div>
-                  ${rows}
-                  ${missingNote}
+                  ${r.variants.map((v) => {
+                    const checked = visibleFootRoutes[v.variantKey] !== false;
+                    const isFocused = activeFootRouteKey === v.variantKey;
+                    const diffM = v.distance - baseDist;
+                    const diffLabel = v.variantKey === 'main'
+                      ? 'bazowa'
+                      : (diffM >= 0 ? `+${formatDistance(diffM)}` : `-${formatDistance(Math.abs(diffM))}`);
+                    return `
+                      <div data-focus-foot-route="${v.variantKey}" class="flex items-center justify-between gap-2 p-2 rounded-lg border transition cursor-pointer ${isFocused ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-950/40' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'}">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <input type="checkbox" data-toggle-foot-route="${v.variantKey}" ${checked ? 'checked' : ''} class="rounded accent-blue-600 cursor-pointer shrink-0">
+                          <span class="w-3 h-3 rounded-full shrink-0" style="background:${v.color};"></span>
+                          <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="text-xs font-extrabold">${escapeHtml(v.label)}</span>
+                              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${v.badgeClass}">${escapeHtml(diffLabel)}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(v.note)}</div>
+                          </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <div class="text-xs font-extrabold">${formatDistance(v.distance)}</div>
+                          <div class="text-[11px] text-slate-500 dark:text-slate-400">${formatDuration(v.duration)}</div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
               `;
             }
 
             return `
-              <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="text-xs sm:text-sm font-extrabold flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${item.pair.roadColor};"></span>
-                    ${escapeHtml(item.pair.title)}
-                  </span>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/70 p-3">
+                <div class="text-xs font-extrabold text-slate-800 dark:text-slate-200 mb-2 flex items-center justify-between gap-2">
+                  <span>${escapeHtml(r.pair.title)}</span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${Math.round(r.bearing)}° (${r.compass})</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
-                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5">
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">${profileLabel}</div>
-                    <div class="mt-0.5 text-sm">${roadHtml}</div>
+                  <div class="bg-white dark:bg-slate-900 rounded-lg p-2 border border-slate-200/70 dark:border-slate-800">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">W linii prostej</div>
+                    <div class="text-sm font-extrabold mt-0.5">${formatDistance(r.straightMeters)}</div>
                   </div>
-                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5">
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">Linia prosta / Azymut</div>
-                    <div class="mt-0.5 text-sm font-extrabold text-slate-900 dark:text-white">
-                      ${formatDistance(item.straightMeters)}
-                      <span class="font-semibold text-xs text-slate-500 dark:text-slate-400">(${item.bearingDeg}° ${compass})</span>
-                    </div>
+                  <div class="bg-white dark:bg-slate-900 rounded-lg p-2 border border-slate-200/70 dark:border-slate-800">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Trasa (${escapeHtml(profileLabel)})</div>
+                    <div class="mt-0.5">${roadHtml}</div>
                   </div>
                 </div>
-                ${footVariantsHtml}
+                ${variantsHtml}
               </div>
             `;
           }).join('');
 
-          // Zdarzenia widoczności i podświetlania wariantów pieszych
+          // Podpięcie zdarzeń przełączania i podświetlania wariantów pieszych
           els.distancesContainer.querySelectorAll('[data-toggle-foot-route]').forEach((cb) => {
             cb.addEventListener('click', (e) => e.stopPropagation());
             cb.addEventListener('change', () => {
@@ -1633,7 +1661,7 @@
               visibleFootRoutes[key] = cb.checked;
               const layer = footVariantLayers[key];
               if (layer && map) {
-                if (cb.checked) {
+                if (cb.checked && state.showAllRoutes !== false) {
                   if (!map.hasLayer(layer)) layer.addTo(map);
                 } else {
                   if (map.hasLayer(layer)) map.removeLayer(layer);
@@ -1648,57 +1676,68 @@
           els.distancesContainer.querySelectorAll('[data-focus-foot-route]').forEach((row) => {
             row.addEventListener('click', () => {
               const key = row.dataset.focusFootRoute;
-              if (visibleFootRoutes[key] === false) return;
               activeFootRouteKey = activeFootRouteKey === key ? null : key;
+              if (activeFootRouteKey && visibleFootRoutes[key] === false) {
+                visibleFootRoutes[key] = true;
+                if (footVariantLayers[key] && map && state.showAllRoutes !== false && !map.hasLayer(footVariantLayers[key])) {
+                  footVariantLayers[key].addTo(map);
+                }
+              }
               applyFootRouteHighlight();
               renderDistancesAndReport();
             });
           });
         }
 
-        // Generowanie raportu tekstowego i linków zewnętrznych
-        els.dispatchReportBox.textContent = buildTextReport();
+        // Aktualizacja raportu i linków nawigacyjnych w Zakładce 2
+        if (els.dispatchReportBox) {
+          els.dispatchReportBox.textContent = buildReportText();
+        }
         renderExternalLinks();
       }
 
-      function buildTextReport() {
+      function buildReportText() {
         const nowStr = new Date().toLocaleString('pl-PL');
-        const fullName = [state.firstName.trim(), state.lastName.trim()].filter(Boolean).join(' ') || 'Nie podano';
-        const ageStr = state.age ? `${state.age} lat` : 'nie podano';
-        const profileLabel = state.routeProfile === 'foot' ? 'pieszo/szlaki' : 'drogi/auto';
+        const fullName = `${state.firstName.trim()} ${state.lastName.trim()}`.trim() || 'Nie podano';
+        const ageStr = state.age ? `${state.age} lat` : 'Nie podano';
+        const profileName = state.routeProfile === 'foot' ? 'Pieszo / Szlaki' : 'Drogi (Samochód)';
 
         const lines = [
-          `RAPORT DYSPOZYTORSKI SAR (${nowStr})`,
+          `RAPORT DYSPOZYTORA SAR-MAPA OOC (${nowStr})`,
+          `============================================`,
           `Osoba poszukiwana: ${fullName}`,
-          `Wiek: ${ageStr} | Płeć: ${state.sex}`,
-          `Uwagi: ${state.notes.trim() || 'brak'}`,
+          `Wiek: ${ageStr} | Płeć: ${state.sex || 'Nie podano'}`,
+          `Rysopis / uwagi: ${state.notes.trim() || 'brak'}`,
           ``,
-          `PUNKTY GPS:`
+          `PUNKTY NA MAPIE (WGS84):`
         ];
 
         ['departure', 'lkp', 'team'].forEach((key) => {
           const pin = state.pins[key];
+          const meta = PIN_META[key];
           if (pin) {
-            lines.push(`- ${PIN_META[key].label}: ${pin.lat.toFixed(5)}, ${pin.lng.toFixed(5)}`);
-            lines.push(`  Mapa: https://www.openstreetmap.org/?mlat=${pin.lat.toFixed(5)}&mlon=${pin.lng.toFixed(5)}#map=15/${pin.lat.toFixed(5)}/${pin.lng.toFixed(5)}`);
+            lines.push(`- ${meta.label}: ${formatCoords(pin)}`);
+            lines.push(`  Mapa: https://www.openstreetmap.org/?mlat=${pin.lat.toFixed(6)}&mlon=${pin.lng.toFixed(6)}#map=16/${pin.lat.toFixed(6)}/${pin.lng.toFixed(6)}`);
           } else {
-            lines.push(`- ${PIN_META[key].label}: nie oznaczono`);
+            lines.push(`- ${meta.label}: nie ustawiono`);
           }
         });
 
         const entries = Object.values(routeResults);
-        if (entries.length > 0) {
-          lines.push(``, `DYSTANSE (${profileLabel}):`);
-          entries.forEach((item) => {
-            const roadPart = item.status === 'ok'
-              ? `${formatDistance(item.roadMeters)} (~${formatDuration(item.roadDurationSec)})`
-              : 'brak trasy drogowej';
-            const straightPart = `${formatDistance(item.straightMeters)}, azymut ${item.bearingDeg}° ${bearingToCompass(item.bearingDeg)}`;
-            lines.push(`- ${item.pair.title}:`);
-            lines.push(`  Po drogach: ${roadPart} | W linii prostej: ${straightPart}`);
-            if (Array.isArray(item.allVariants) && item.allVariants.length > 1) {
-              item.allVariants.slice(1).forEach((v) => {
-                lines.push(`  • ${v.label} (${v.source}): ${formatDistance(v.distance)} (~${formatDuration(v.duration)}, ${formatSignedDelta(v.deltaMeters, v.deltaDurationSec)})`);
+        lines.push(``, `DYSTANSE I TRASY (${profileName}):`);
+        if (entries.length === 0) {
+          lines.push(`- Brak par punktów do obliczenia dystansów.`);
+        } else {
+          entries.forEach((r) => {
+            const roadPart = r.status === 'ok'
+              ? `${formatDistance(r.roadMeters)} (${formatDuration(r.roadDuration)})`
+              : (r.status === 'offline' ? 'offline' : 'niedostępna');
+            lines.push(`- ${r.pair.title}:`);
+            lines.push(`  Linia prosta: ${formatDistance(r.straightMeters)} | Azymut: ${Math.round(r.bearing)}° (${r.compass})`);
+            lines.push(`  Trasa OSM: ${roadPart}`);
+            if (Array.isArray(r.variants) && r.variants.length > 1) {
+              r.variants.forEach((v) => {
+                lines.push(`    • ${v.label}: ${formatDistance(v.distance)} (${formatDuration(v.duration)}) — ${v.note}`);
               });
             }
           });
@@ -1708,203 +1747,258 @@
       }
 
       function renderExternalLinks() {
-        const items = ['departure', 'lkp', 'team'].map((key) => {
-          const pin = state.pins[key];
-          const meta = PIN_META[key];
-          if (!pin) {
-            return `
-              <div class="p-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">
-                ${escapeHtml(meta.label)} — punkt nie został jeszcze oznaczony na mapie.
-              </div>
-            `;
-          }
-          const lat = pin.lat.toFixed(6);
-          const lng = pin.lng.toFixed(6);
-          const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`;
-          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-          return `
-            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="font-bold text-sm flex items-center gap-2">
-                  <span class="inline-flex w-5 h-5 rounded-full text-white text-[11px] font-extrabold items-center justify-center" style="background:${meta.color};">${meta.short}</span>
-                  ${escapeHtml(meta.label)}
-                </div>
-                <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">${lat}, ${lng}</div>
-              </div>
-              <div class="flex gap-2">
-                <a href="${osmUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:opacity-90 text-xs font-bold">OpenStreetMap</a>
-                <a href="${gmapsUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-xs font-bold">Nawiguj (Google)</a>
-              </div>
-            </div>
-          `;
-        });
-        els.externalLinksBox.innerHTML = items.join('');
-      }
-
-      /* ======================================================================
-         EKSPORT GPX (DO OSMAND / LOCUS MAP / GARMIN)
-         ====================================================================== */
-      function buildGpxXml() {
-        const fullName = [state.firstName.trim(), state.lastName.trim()].filter(Boolean).join(' ') || 'Osoba zaginiona';
-        const nowIso = new Date().toISOString();
-        const wpts = [];
-
-        ['departure', 'lkp', 'team'].forEach((key) => {
-          const p = state.pins[key];
-          if (!p) return;
-          wpts.push(`  <wpt lat="${p.lat.toFixed(6)}" lon="${p.lng.toFixed(6)}">
-    <name>${escapeHtml(PIN_META[key].label)}</name>
-    <desc>${escapeHtml(fullName)} (${escapeHtml(state.age ? state.age + ' l.' : 'wiek nieznany')})</desc>
-  </wpt>`);
-        });
-
-        const trks = [];
-        Object.values(routeResults).forEach((item) => {
-          if (item.status !== 'ok') return;
-
-          if (Array.isArray(item.allVariants) && item.allVariants.length > 0) {
-            item.allVariants.forEach((v) => {
-              if (!v.geometry || !Array.isArray(v.geometry.coordinates)) return;
-              const ptsXml = v.geometry.coordinates
-                .map(([lng, lat]) => `      <trkpt lat="${lat.toFixed(6)}" lon="${lng.toFixed(6)}"></trkpt>`)
-                .join('\n');
-              trks.push(`  <trk>
-    <name>${escapeHtml(item.pair.title)} — ${escapeHtml(v.label)} (${escapeHtml(v.source)}, ${formatDistance(v.distance)})</name>
-    <trkseg>
-${ptsXml}
-    </trkseg>
-  </trk>`);
-            });
-            return;
-          }
-
-          if (item.geometry && Array.isArray(item.geometry.coordinates)) {
-            const ptsXml = item.geometry.coordinates
-              .map(([lng, lat]) => `      <trkpt lat="${lat.toFixed(6)}" lon="${lng.toFixed(6)}"></trkpt>`)
-              .join('\n');
-            trks.push(`  <trk>
-    <name>${escapeHtml(item.pair.title)} (${formatDistance(item.roadMeters)})</name>
-    <trkseg>
-${ptsXml}
-    </trkseg>
-  </trk>`);
-          }
-        });
-
-        return `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="SAR-Mapa OOC" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata>
-    <name>Poszukiwania: ${escapeHtml(fullName)}</name>
-    <time>${nowIso}</time>
-  </metadata>
-${wpts.join('\n')}
-${trks.join('\n')}
-</gpx>`;
-      }
-
-      /* ======================================================================
-         ZAPISANE ZDARZENIA (DZIENNIK)
-         ====================================================================== */
-      function saveCurrentCase() {
-        const fullName = [state.firstName.trim(), state.lastName.trim()].filter(Boolean).join(' ') || 'Bez imienia i nazwiska';
-        const summaryDistances = Object.values(routeResults).map((r) => ({
-          title: r.pair.title,
-          straight: formatDistance(r.straightMeters),
-          bearing: `${r.bearingDeg}° ${bearingToCompass(r.bearingDeg)}`,
-          road: r.status === 'ok' ? `${formatDistance(r.roadMeters)} (~${formatDuration(r.roadDurationSec)})` : 'brak',
-          alternatives: Array.isArray(r.allVariants) && r.allVariants.length > 1
-            ? r.allVariants.slice(1).map((v) => `${v.label} (${v.source}): ${formatDistance(v.distance)} (~${formatDuration(v.duration)})`)
-            : []
-        }));
-
-        const record = {
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          timestamp: new Date().toLocaleString('pl-PL'),
-          fullName,
-          stateSnapshot: structuredCloneState(state),
-          distances: summaryDistances
-        };
-
-        savedCases.unshift(record);
-        persistSavedCases();
-        renderSavedCases();
-        showToast(`Zapisano zdarzenie „${fullName}” w pamięci urządzenia.`);
-      }
-
-      function renderSavedCases() {
-        els.savedCountBadge.textContent = String(savedCases.length);
-
-        if (savedCases.length === 0) {
-          els.savedCasesList.innerHTML = `
-            <div class="p-8 text-center text-sm text-slate-500 dark:text-slate-400 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl">
-              Brak zapisanych zdarzeń. Uzupełnij dane i postaw pinezki, a następnie kliknij „Zapisz zdarzenie lokalnie”.
+        if (!els.externalLinksBox) return;
+        const setPins = ['departure', 'lkp', 'team'].filter((k) => Boolean(state.pins[k]));
+        if (setPins.length === 0) {
+          els.externalLinksBox.innerHTML = `
+            <div class="text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+              Ustaw przynajmniej jedną pinezkę na mapie, aby wygenerować linki nawigacyjne.
             </div>
           `;
           return;
         }
 
-        els.savedCasesList.innerHTML = '';
-        savedCases.forEach((rec) => {
-          const snap = rec.stateSnapshot || {};
-          const pinCount = snap.pins ? Object.values(snap.pins).filter(Boolean).length : 0;
-          const card = document.createElement('div');
-          card.className = 'p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60';
+        els.externalLinksBox.innerHTML = setPins.map((key) => {
+          const pin = state.pins[key];
+          const meta = PIN_META[key];
+          const lat = pin.lat.toFixed(6);
+          const lng = pin.lng.toFixed(6);
+          const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+          const osm = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`;
+          const geoUri = `geo:${lat},${lng}?q=${lat},${lng}(${encodeURIComponent(meta.label)})`;
 
-          const distHtml = Array.isArray(rec.distances) && rec.distances.length
-            ? `<ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-400">
-                ${rec.distances.map((d) => {
-                  const altsHtml = Array.isArray(d.alternatives) && d.alternatives.length
-                    ? `<div class="pl-3 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">${d.alternatives.map((a) => `↳ ${escapeHtml(a)}`).join('<br>')}</div>`
-                    : '';
-                  return `<li>• <strong>${escapeHtml(d.title)}:</strong> drogi ${escapeHtml(d.road)} | linia prosta ${escapeHtml(d.straight)} (${escapeHtml(d.bearing)})${altsHtml}</li>`;
-                }).join('')}
-               </ul>`
-            : '';
-
-          card.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-extrabold text-sm sm:text-base">${escapeHtml(rec.fullName)}</div>
-              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeHtml(rec.timestamp)}</span>
-            </div>
-            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              Wiek: <strong>${escapeHtml(snap.age || 'brak')}</strong> | Płeć: <strong>${escapeHtml(snap.sex || 'Nie podano')}</strong> | Pinezki: <strong>${pinCount}/3</strong>
-            </div>
-            ${snap.notes ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Uwagi: ${escapeHtml(snap.notes)}</div>` : ''}
-            ${distHtml}
-            <div class="mt-3 flex flex-wrap gap-2">
-              <button type="button" data-load-case="${escapeHtml(rec.id)}" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">Wczytaj na mapę</button>
-              <button type="button" data-del-case="${escapeHtml(rec.id)}" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:text-rose-600 text-xs font-bold cursor-pointer">Usuń</button>
+          return `
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-extrabold text-sm flex items-center gap-2">
+                  <span class="inline-flex w-5 h-5 rounded-full text-white text-[11px] font-extrabold items-center justify-center" style="background:${meta.color};">${meta.short}</span>
+                  ${escapeHtml(meta.label)}
+                </span>
+                <span class="font-mono text-xs text-slate-500">${formatCoords(pin)}</span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <a href="${gmaps}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">Google Maps</a>
+                <a href="${osm}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition">OpenStreetMap</a>
+                <a href="${geoUri}" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">OsmAnd / Aplikacja GPS</a>
+              </div>
             </div>
           `;
+        }).join('');
+      }
 
-          els.savedCasesList.appendChild(card);
+      /* ======================================================================
+         EKSPORT GPX (PUNKTY + ŚLADY TRAS W TYM ALTERNATYWY PIESZE)
+         ====================================================================== */
+      function buildGpxXml() {
+        const fullName = `${state.firstName.trim()} ${state.lastName.trim()}`.trim() || 'Poszukiwania SAR';
+        const nowIso = new Date().toISOString();
+        const parts = [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<gpx version="1.1" creator="SAR-Mapa OOC" xmlns="http://www.topografix.com/GPX/1/1">',
+          `  <metadata><name>${escapeXml(fullName)}</name><time>${nowIso}</time></metadata>`
+        ];
+
+        ['departure', 'lkp', 'team'].forEach((key) => {
+          const pin = state.pins[key];
+          if (!pin) return;
+          parts.push(
+            `  <wpt lat="${pin.lat.toFixed(6)}" lon="${pin.lng.toFixed(6)}"><name>${escapeXml(PIN_META[key].label)}</name><desc>${escapeXml(fullName)}</desc></wpt>`
+          );
         });
+
+        Object.values(routeResults).forEach((r) => {
+          if (Array.isArray(r.variants) && r.variants.length > 0) {
+            r.variants.forEach((v) => {
+              if (!v.geometry || !Array.isArray(v.geometry.coordinates)) return;
+              parts.push(`  <trk><name>${escapeXml(`${r.pair.title} — ${v.label} (${formatDistance(v.distance)})`)}</name><trkseg>`);
+              v.geometry.coordinates.forEach(([lng, lat]) => {
+                parts.push(`    <trkpt lat="${lat.toFixed(6)}" lon="${lng.toFixed(6)}"></trkpt>`);
+              });
+              parts.push('  </trkseg></trk>');
+            });
+          } else if (r.geometry && Array.isArray(r.geometry.coordinates)) {
+            parts.push(`  <trk><name>${escapeXml(`${r.pair.title} (${formatDistance(r.roadMeters)})`)}</name><trkseg>`);
+            r.geometry.coordinates.forEach(([lng, lat]) => {
+              parts.push(`    <trkpt lat="${lat.toFixed(6)}" lon="${lng.toFixed(6)}"></trkpt>`);
+            });
+            parts.push('  </trkseg></trk>');
+          }
+        });
+
+        parts.push('</gpx>');
+        return parts.join('\n');
+      }
+
+      /* ======================================================================
+         WYSZUKIWARKA MIEJSCOWOŚCI (OSM NOMINATIM) I WSPÓŁRZĘDNYCH GPS
+         ====================================================================== */
+      async function handleMapSearch(e) {
+        e.preventDefault();
+        const query = els.mapSearchInput.value.trim();
+        if (!query) return;
+
+        // 1. Sprawdź czy wpisano bezpośrednio współrzędne GPS
+        const gps = parseGpsQuery(query);
+        if (gps) {
+          els.searchResultsBox.classList.add('hidden');
+          if (map) map.setView([gps.lat, gps.lng], 15);
+          setPin(state.activePinMode, gps.lat, gps.lng, false);
+          showToast(`Ustawiono pinezkę (${PIN_META[state.activePinMode].short}) na ${formatCoords(gps)}`);
+          return;
+        }
+
+        if (navigator.onLine === false) {
+          showToast('Wyszukiwanie nazw miejscowości wymaga internetu (możesz wpisać GPS).');
+          return;
+        }
+
+        els.searchResultsBox.innerHTML = '<div class="p-3 text-xs text-slate-500">Wyszukiwanie w OpenStreetMap...</div>';
+        els.searchResultsBox.classList.remove('hidden');
+
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=pl&q=${encodeURIComponent(query)}`;
+          const res = await fetch(url, { headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('HTTP error');
+          const results = await res.json();
+
+          if (!Array.isArray(results) || results.length === 0) {
+            els.searchResultsBox.innerHTML = '<div class="p-3 text-xs text-slate-500">Brak wyników. Spróbuj innej nazwy lub wpisz współrzędne GPS.</div>';
+            return;
+          }
+
+          els.searchResultsBox.innerHTML = results.map((item, idx) => `
+            <button type="button" data-search-idx="${idx}" class="w-full text-left px-3 py-2.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer block">
+              <div class="font-bold text-slate-800 dark:text-slate-200">${escapeHtml(item.display_name)}</div>
+              <div class="font-mono text-[11px] text-slate-400 mt-0.5">${Number(item.lat).toFixed(5)}, ${Number(item.lon).toFixed(5)}</div>
+            </button>
+          `).join('');
+
+          els.searchResultsBox.querySelectorAll('[data-search-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const item = results[Number(btn.dataset.searchIdx)];
+              if (!item) return;
+              const lat = parseFloat(item.lat);
+              const lng = parseFloat(item.lon);
+              els.searchResultsBox.classList.add('hidden');
+              if (map) map.setView([lat, lng], 14);
+              showToast('Przeniesiono mapę. Kliknij na mapie, aby postawić pinezkę.');
+            });
+          });
+        } catch (err) {
+          els.searchResultsBox.innerHTML = '<div class="p-3 text-xs text-rose-500">Nie udało się połączyć z wyszukiwarką Nominatim OSM.</div>';
+        }
+      }
+
+      /* ======================================================================
+         DZIENNIK ZAPISANYCH ZDARZEŃ
+         ====================================================================== */
+      function saveCurrentCaseToLog() {
+        const fullName = `${state.firstName.trim()} ${state.lastName.trim()}`.trim() || 'Bez imienia i nazwiska';
+        const distancesSummary = Object.values(routeResults).map((r) => ({
+          title: r.pair.title,
+          straight: formatDistance(r.straightMeters),
+          bearing: `${Math.round(r.bearing)}° (${r.compass})`,
+          road: r.status === 'ok' ? `${formatDistance(r.roadMeters)} (${formatDuration(r.roadDuration)})` : 'brak',
+          variants: Array.isArray(r.variants)
+            ? r.variants.map((v) => `${v.label}: ${formatDistance(v.distance)} (${formatDuration(v.duration)})`)
+            : null
+        }));
+
+        const record = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          savedAt: new Date().toLocaleString('pl-PL'),
+          fullName,
+          stateSnapshot: structuredCloneState(state),
+          routeProfileUsed: state.routeProfile,
+          distancesSummary
+        };
+
+        savedCases.unshift(record);
+        persistSavedCases();
+        renderSavedCases();
+        showToast('Zapisano zdarzenie w dzienniku lokalnym.');
+      }
+
+      function renderSavedCases() {
+        if (els.savedCountBadge) {
+          els.savedCountBadge.textContent = String(savedCases.length);
+        }
+        if (!els.savedCasesList) return;
+
+        if (savedCases.length === 0) {
+          els.savedCasesList.innerHTML = `
+            <div class="text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-6 text-center">
+              Brak zapisanych zdarzeń. Użyj przycisku „Zapisz zdarzenie lokalnie” w zakładce Mapa i Dane.
+            </div>
+          `;
+          return;
+        }
+
+        els.savedCasesList.innerHTML = savedCases.map((rec) => {
+          const snap = rec.stateSnapshot || {};
+          const pins = snap.pins || {};
+          const pinCount = ['departure', 'lkp', 'team'].filter((k) => Boolean(pins[k])).length;
+          const summaryHtml = Array.isArray(rec.distancesSummary) && rec.distancesSummary.length
+            ? rec.distancesSummary.map((d) => {
+                const vars = Array.isArray(d.variants) && d.variants.length > 1
+                  ? `<div class="pl-3 text-[11px] text-slate-500 dark:text-slate-400">${d.variants.map((v) => escapeHtml(v)).join(' • ')}</div>`
+                  : '';
+                return `<div class="text-xs text-slate-600 dark:text-slate-300"><strong>${escapeHtml(d.title)}:</strong> prosta ${escapeHtml(d.straight)} (${escapeHtml(d.bearing)}), trasa ${escapeHtml(d.road)}${vars}</div>`;
+              }).join('')
+            : '<div class="text-xs text-slate-400">Brak obliczonych dystansów w momencie zapisu.</div>';
+
+          return `
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div>
+                  <span class="font-extrabold text-sm">${escapeHtml(rec.fullName)}</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400 ml-2">Wiek: ${escapeHtml(snap.age || '—')} • Płeć: ${escapeHtml(snap.sex || '—')} • Pinezki: ${pinCount}/3</span>
+                </div>
+                <span class="text-xs font-mono text-slate-400">${escapeHtml(rec.savedAt)}</span>
+              </div>
+              ${snap.notes ? `<div class="text-xs text-slate-600 dark:text-slate-400 mb-2"><strong>Uwagi:</strong> ${escapeHtml(snap.notes)}</div>` : ''}
+              <div class="space-y-1 mb-3">${summaryHtml}</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-load-case="${escapeHtml(rec.id)}" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
+                  Wczytaj na mapę
+                </button>
+                <button type="button" data-del-case="${escapeHtml(rec.id)}" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:text-rose-600 text-xs font-bold cursor-pointer">
+                  Usuń
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
 
         els.savedCasesList.querySelectorAll('[data-load-case]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const found = savedCases.find((c) => c.id === btn.dataset.loadCase);
-            if (!found || !found.stateSnapshot) return;
-            state = structuredCloneState(found.stateSnapshot);
+            const rec = savedCases.find((c) => c.id === btn.dataset.loadCase);
+            if (!rec || !rec.stateSnapshot) return;
+            const keepLayer = state.mapLayer;
+            state = structuredCloneState(rec.stateSnapshot);
+            state.mapLayer = keepLayer;
+            state.routeProfile = 'foot';
+            state.showAllRoutes = true;
+            visibleFootRoutes = { main: true, alt1: true, alt2: true };
+            activeFootRouteKey = null;
             saveState();
-            syncFormFromState();
-            // Przeładuj markery
+
             ['departure', 'lkp', 'team'].forEach((k) => {
               if (markers[k] && map) {
                 map.removeLayer(markers[k]);
                 markers[k] = null;
               }
               if (state.pins[k]) {
-                createOrUpdateMarker(k, state.pins[k].lat, state.pins[k].lng);
+                placeOrMoveMarker(k, state.pins[k].lat, state.pins[k].lng);
               }
             });
+
+            syncFormFromState();
             updatePinUi();
-            setActiveTab('tab-mapa');
-            setTimeout(() => {
-              if (map) map.invalidateSize();
-              fitAllPins(false);
-              recalculateAllRoutes();
-            }, 80);
-            showToast(`Wczytano zdarzenie „${found.fullName}”.`);
+            switchTab('tab-mapa');
+            fitAllPins(false);
+            recalculateAllRoutes();
+            showToast(`Wczytano zdarzenie: ${rec.fullName}`);
           });
         });
 
@@ -1913,113 +2007,35 @@ ${trks.join('\n')}
             savedCases = savedCases.filter((c) => c.id !== btn.dataset.delCase);
             persistSavedCases();
             renderSavedCases();
-            showToast('Usunięto wpis z historii.');
+            showToast('Usunięto wpis z dziennika.');
           });
         });
       }
 
       /* ======================================================================
-         WYSZUKIWANIE MIEJSCOWOŚCI (OSM NOMINATIM) LUB WSPÓŁRZĘDNYCH GPS
+         NAWIGACJA ZAKŁADEK I PLIKI PWA
          ====================================================================== */
-      async function handleMapSearch(query) {
-        const trimmed = query.trim();
-        if (!trimmed) return;
-
-        // 1. Sprawdź czy użytkownik wpisał współrzędne GPS np. "50.089, 19.912"
-        const coordMatch = trimmed.match(/^(-?\d{1,2}[.,]\d+)\s*[,;\s]+\s*(-?\d{1,3}[.,]\d+)$/);
-        if (coordMatch) {
-          const lat = parseFloat(coordMatch[1].replace(',', '.'));
-          const lng = parseFloat(coordMatch[2].replace(',', '.'));
-          if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
-            els.searchResultsBox.classList.add('hidden');
-            if (map) map.setView([lat, lng], 15);
-            placePin(state.activePinMode, lat, lng, false);
-            showToast(`Postawiono pinezkę (${PIN_META[state.activePinMode].short}) na współrzędnych GPS.`);
-            return;
-          }
-        }
-
-        // 2. Wyszukaj nazwę miejscowości / adresu w OpenStreetMap Nominatim
-        if (navigator.onLine === false) {
-          showToast('Wyszukiwanie adresów wymaga internetu (możesz wpisać współrzędne GPS).');
-          return;
-        }
-
-        els.searchResultsBox.innerHTML = '<div class="p-2 text-xs text-slate-500">Szukanie w bazie OpenStreetMap...</div>';
-        els.searchResultsBox.classList.remove('hidden');
-
-        try {
-          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=pl&q=${encodeURIComponent(trimmed)}`;
-          const res = await fetch(url, { headers: { 'Accept-Language': 'pl' } });
-          const results = await res.json();
-
-          if (!Array.isArray(results) || results.length === 0) {
-            els.searchResultsBox.innerHTML = '<div class="p-2 text-xs text-slate-500">Nie znaleziono pasujących miejsc. Spróbuj innej nazwy lub wpisz GPS.</div>';
-            return;
-          }
-
-          els.searchResultsBox.innerHTML = '';
-          results.forEach((place) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'w-full text-left px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 transition cursor-pointer flex items-center justify-between gap-2';
-            btn.innerHTML = `
-              <span class="text-xs font-medium text-slate-700 dark:text-slate-200 truncate">${escapeHtml(place.display_name)}</span>
-              <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400 shrink-0">Pokaż →</span>
-            `;
-            btn.addEventListener('click', () => {
-              const lat = parseFloat(place.lat);
-              const lng = parseFloat(place.lon);
-              if (map) map.setView([lat, lng], 15);
-              els.searchResultsBox.classList.add('hidden');
-              showToast('Przeniesiono mapę — kliknij punkt, aby postawić pinezkę.');
-            });
-            els.searchResultsBox.appendChild(btn);
-          });
-        } catch (err) {
-          els.searchResultsBox.innerHTML = '<div class="p-2 text-xs text-rose-500">Błąd połączenia z wyszukiwarką OpenStreetMap.</div>';
-        }
-      }
-
-      /* ======================================================================
-         NAWIGACJA ZAKŁADEK I SYNCHRONIZACJA FORMULARZA
-         ====================================================================== */
-      function setActiveTab(tabId) {
+      function switchTab(tabId) {
         els.tabBtns.forEach((btn) => {
-          const isAct = btn.dataset.tab === tabId;
-          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-          btn.className = isAct
+          const active = btn.dataset.tab === tabId;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
             ? 'tab-btn px-3 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-slate-900 text-white dark:bg-blue-600'
             : 'tab-btn px-3 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
         });
-
         els.tabPanels.forEach((panel) => {
-          const show = panel.id === tabId;
-          panel.classList.toggle('hidden', !show);
-          panel.classList.toggle('block', show);
+          panel.classList.toggle('hidden', panel.id !== tabId);
+          panel.classList.toggle('block', panel.id === tabId);
         });
-
         if (tabId === 'tab-mapa' && map) {
-          setTimeout(() => map.invalidateSize(), 60);
+          setTimeout(() => map.invalidateSize(), 120);
         }
       }
 
-      function syncFormFromState() {
-        els.firstName.value = state.firstName || '';
-        els.lastName.value = state.lastName || '';
-        els.personAge.value = state.age || '';
-        els.personSex.value = state.sex || 'Nie podano';
-        els.personNotes.value = state.notes || '';
-        els.toggleStraightLines.checked = state.showStraightLines !== false;
-      }
-
-      /* ======================================================================
-         SEKCJA PWA I GITHUB PAGES
-         ====================================================================== */
       function initPwaHelpers() {
-        const manifestJson = JSON.stringify({
+        const manifestContent = JSON.stringify({
           name: 'SAR-Mapa OOC — Dyspozytor Poszukiwań',
-          short_name: 'SAR-Mapa',
+          short_name: 'SAR-Mapa OOC',
           start_url: './index.html',
           display: 'standalone',
           background_color: '#020617',
@@ -2027,47 +2043,37 @@ ${trks.join('\n')}
           lang: 'pl'
         }, null, 2);
 
-        const swCode = `const CACHE_NAME = 'sar-mapa-ooc-v1';
-const CORE_ASSETS = ['./', './index.html', './manifest.json'];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => Promise.all(
-      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-    ))
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request).then((networkRes) => {
-        if (networkRes && networkRes.status === 200) {
-          const clone = networkRes.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return networkRes;
-      }).catch(() => cached);
-      return cached || fetchPromise;
-    })
-  );
-});`;
+        const swContent = [
+          "const CACHE_NAME = 'sar-mapa-ooc-v2';",
+          "const CORE_ASSETS = ['./', './index.html', './manifest.json'];",
+          "self.addEventListener('install', (e) => {",
+          "  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)));",
+          "});",
+          "self.addEventListener('fetch', (e) => {",
+          "  if (e.request.method !== 'GET') return;",
+          "  e.respondWith(",
+          "    caches.match(e.request).then((cached) => {",
+          "      const fetched = fetch(e.request).then((res) => {",
+          "        if (res && res.status === 200) {",
+          "          const copy = res.clone();",
+          "          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));",
+          "        }",
+          "        return res;",
+          "      }).catch(() => cached);",
+          "      return cached || fetched;",
+          "    })",
+          "  );",
+          "});"
+        ].join('\n');
 
         els.btnDlManifest.addEventListener('click', () => {
-          downloadFile('manifest.json', manifestJson, 'application/json;charset=utf-8');
-          showToast('Pobrano plik manifest.json');
+          downloadFile('manifest.json', manifestContent, 'application/json;charset=utf-8');
+          showToast('Pobrano manifest.json');
         });
 
         els.btnDlSw.addEventListener('click', () => {
-          downloadFile('sw.js', swCode, 'application/javascript;charset=utf-8');
-          showToast('Pobrano plik sw.js');
+          downloadFile('sw.js', swContent, 'application/javascript;charset=utf-8');
+          showToast('Pobrano sw.js');
         });
 
         if (!('serviceWorker' in navigator)) {
@@ -2076,10 +2082,14 @@ self.addEventListener('fetch', (event) => {
         }
         if (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
           navigator.serviceWorker.register('./sw.js')
-            .then(() => { els.swStatusLabel.textContent = 'Aktywny — aplikacja gotowa do instalacji jako PWA.'; })
-            .catch(() => { els.swStatusLabel.textContent = 'Wgraj plik sw.js obok index.html na GitHub Pages, aby aktywować PWA.'; });
+            .then(() => {
+              els.swStatusLabel.textContent = 'Zarejestrowany — aplikacja gotowa do instalacji PWA.';
+            })
+            .catch(() => {
+              els.swStatusLabel.textContent = 'Brak pliku sw.js obok index.html (pobierz i wgraj na GitHub).';
+            });
         } else {
-          els.swStatusLabel.textContent = 'Tryb lokalny / podgląd — po publikacji na GitHub Pages (HTTPS) PWA uruchomi się automatycznie.';
+          els.swStatusLabel.textContent = 'Podgląd lokalny — aktywuje się automatycznie po wgraniu na GitHub Pages (HTTPS).';
         }
       }
 
@@ -2087,45 +2097,55 @@ self.addEventListener('fetch', (event) => {
          PODPIĘCIE ZDARZEŃ
          ====================================================================== */
       function bindEvents() {
-        window.addEventListener('online', updateNetworkStatus);
+        window.addEventListener('online', () => {
+          updateNetworkStatus();
+          recalculateAllRoutes();
+        });
         window.addEventListener('offline', updateNetworkStatus);
-        window.addEventListener('resize', () => { if (map) map.invalidateSize(); });
+        window.addEventListener('resize', () => {
+          if (map) map.invalidateSize();
+        });
 
         els.btnTheme.addEventListener('click', () => {
-          const darkNow = document.documentElement.classList.contains('dark');
-          applyTheme(darkNow ? 'light' : 'dark');
+          const isDark = document.documentElement.classList.contains('dark');
+          applyTheme(isDark ? 'light' : 'dark');
         });
 
         els.tabBtns.forEach((btn) => {
-          btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        // Dane osoby
-        const onFormChange = () => {
+        // Formularz danych osoby (autozapis)
+        const onPersonInput = () => {
           state.firstName = els.firstName.value;
           state.lastName = els.lastName.value;
           state.age = els.personAge.value;
           state.sex = els.personSex.value;
           state.notes = els.personNotes.value;
           saveState();
-          els.dispatchReportBox.textContent = buildTextReport();
+          if (els.dispatchReportBox) els.dispatchReportBox.textContent = buildReportText();
         };
         [els.firstName, els.lastName, els.personAge, els.personSex, els.personNotes].forEach((input) => {
-          input.addEventListener('input', onFormChange);
-          input.addEventListener('change', onFormChange);
+          input.addEventListener('input', onPersonInput);
+          input.addEventListener('change', onPersonInput);
         });
 
-        // Tryb pinezek i usuwanie
+        // Wybór aktywnej pinezki i usuwanie pinezek
         els.pinModeBtns.forEach((btn) => {
-          btn.addEventListener('click', () => setPinMode(btn.dataset.pinMode));
+          btn.addEventListener('click', () => {
+            state.activePinMode = btn.dataset.pinMode;
+            saveState();
+            updatePinUi();
+          });
         });
+
         els.clearPinBtns.forEach((btn) => {
           btn.addEventListener('click', () => clearPin(btn.dataset.clearPin));
         });
 
-        // Lokalizacja GPS zespołu
+        // Pobranie lokalizacji zespołu z GPS telefonu
         els.btnLocateTeamGps.addEventListener('click', () => {
-          if (!navigator.geolocation) {
+          if (!('geolocation' in navigator)) {
             showToast('Twoja przeglądarka nie obsługuje geolokalizacji GPS.');
             return;
           }
@@ -2133,12 +2153,12 @@ self.addEventListener('fetch', (event) => {
           navigator.geolocation.getCurrentPosition(
             (pos) => {
               const { latitude, longitude } = pos.coords;
-              placePin('team', latitude, longitude, false);
+              setPin('team', latitude, longitude, false);
               if (map) map.setView([latitude, longitude], 14);
-              showToast('Ustawiono lokalizację zespołu na podstawie GPS.');
+              showToast('Ustawiono lokalizację zespołu z GPS.');
             },
             () => {
-              showToast('Brak zgody na GPS lub brak sygnału — kliknij ręcznie na mapie.');
+              showToast('Brak zgody lub sygnału GPS. Postaw pinezkę Z ręcznie na mapie.');
             },
             { enableHighAccuracy: true, timeout: 10000 }
           );
@@ -2146,32 +2166,98 @@ self.addEventListener('fetch', (event) => {
 
         els.btnFitAllPins.addEventListener('click', () => fitAllPins(true));
 
-        // Profil routingu (auto / pieszo)
+        // Przełącznik profilu trasy (Pieszo / Drogi)
         els.routeProfileBtns.forEach((btn) => {
           btn.addEventListener('click', () => {
             state.routeProfile = btn.dataset.routeProfile;
+            activeFootRouteKey = null;
             saveState();
-            updatePinUi();
+            updateRouteProfileButtons();
             recalculateAllRoutes();
           });
         });
 
-        // Warstwy mapy
-        els.mapLayerBtns.forEach((btn) => {
-          btn.addEventListener('click', () => setMapLayer(btn.dataset.layer));
-        });
+        // Przełącznik globalnej widoczności wszystkich tras na mapie
+        const toggleAllRoutesHandler = () => {
+          state.showAllRoutes = state.showAllRoutes === false;
+          saveState();
+          syncRoutesVisibilityOnMap();
+          showToast(state.showAllRoutes ? 'Odkryto wszystkie trasy na mapie.' : 'Ukryto wszystkie trasy — widoczne same pinezki.');
+        };
+        if (els.btnToggleAllRoutesMap) els.btnToggleAllRoutesMap.addEventListener('click', toggleAllRoutesHandler);
+        if (els.btnToggleAllRoutesPanel) els.btnToggleAllRoutesPanel.addEventListener('click', toggleAllRoutesHandler);
+        if (els.routesHiddenBanner) els.routesHiddenBanner.addEventListener('click', toggleAllRoutesHandler);
 
         // Linie proste wł./wył.
         els.toggleStraightLines.addEventListener('change', () => {
           state.showStraightLines = els.toggleStraightLines.checked;
           saveState();
-          recalculateAllRoutes();
+          syncRoutesVisibilityOnMap();
         });
 
-        // Wyszukiwarka
-        els.searchForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          handleMapSearch(els.mapSearchInput.value);
+        // Podkłady mapowe
+        els.mapLayerBtns.forEach((btn) => {
+          btn.addEventListener('click', () => setMapLayer(btn.dataset.layer));
+        });
+
+        // Wyszukiwarka mapy
+        els.searchForm.addEventListener('submit', handleMapSearch);
+        document.addEventListener('click', (e) => {
+          if (!els.searchResultsBox.contains(e.target) && !els.searchForm.contains(e.target)) {
+            els.searchResultsBox.classList.add('hidden');
+          }
+        });
+
+        // Zapis i raport / GPX
+        els.btnQuickSaveCase.addEventListener('click', saveCurrentCaseToLog);
+        els.btnSaveFromReport.addEventListener('click', saveCurrentCaseToLog);
+        els.btnGoToReport.addEventListener('click', () => switchTab('tab-raport'));
+
+        els.btnCopyReport.addEventListener('click', () => {
+          const ok = copyToClipboard(buildReportText());
+          showToast(ok ? 'Skopiowano raport do schowka.' : 'Nie udało się skopiować — zaznacz tekst ręcznie.');
+        });
+
+        els.btnExportGpx.addEventListener('click', () => {
+          const hasPin = Boolean(state.pins.departure || state.pins.lkp || state.pins.team);
+          if (!hasPin) {
+            showToast('Oznacz najpierw punkty na mapie przed eksportem GPX.');
+            return;
+          }
+          const slug = `${state.firstName}_${state.lastName}`.trim().replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_-]/g, '') || 'zdarzenie';
+          downloadFile(`sar-mapa-${slug}.gpx`, buildGpxXml(), 'application/gpx+xml;charset=utf-8');
+          showToast('Pobrano plik GPX.');
+        });
+
+        // Eksport i czyszczenie dziennika
+        els.btnExportAllJson.addEventListener('click', () => {
+          if (!savedCases.length) {
+            showToast('Dziennik jest pusty.');
+            return;
+          }
+          downloadFile('sar-mapa-dziennik.json', JSON.stringify(savedCases, null, 2), 'application/json;charset=utf-8');
+          showToast('Wyeksportowano dziennik JSON.');
+        });
+
+        els.btnClearAllSaved.addEventListener('click', () => {
+          if (!savedCases.length) return;
+          if (els.btnClearAllSaved.dataset.confirm === '1') {
+            els.btnClearAllSaved.dataset.confirm = '0';
+            els.btnClearAllSaved.textContent = 'Wyczyść historię';
+            savedCases = [];
+            persistSavedCases();
+            renderSavedCases();
+            showToast('Wyczyszczono historię zdarzeń.');
+          } else {
+            els.btnClearAllSaved.dataset.confirm = '1';
+            els.btnClearAllSaved.textContent = 'Kliknij ponownie, aby potwierdzić';
+            setTimeout(() => {
+              if (els.btnClearAllSaved.dataset.confirm === '1') {
+                els.btnClearAllSaved.dataset.confirm = '0';
+                els.btnClearAllSaved.textContent = 'Wyczyść historię';
+              }
+            }, 4000);
+          }
         });
 
         // Reset zdarzenia (dwustopniowe potwierdzenie bez confirm())
@@ -2180,23 +2266,27 @@ self.addEventListener('fetch', (event) => {
             els.btnResetCase.dataset.confirm = '0';
             els.btnResetCase.textContent = 'Nowe zdarzenie';
             const keepLayer = state.mapLayer;
-            const keepProfile = state.routeProfile;
             state = structuredCloneState(DEFAULT_STATE);
             state.mapLayer = keepLayer;
-            state.routeProfile = keepProfile;
+            state.routeProfile = 'foot';
+            state.showAllRoutes = true;
             visibleFootRoutes = { main: true, alt1: true, alt2: true };
             activeFootRouteKey = null;
             saveState();
+
             ['departure', 'lkp', 'team'].forEach((k) => {
               if (markers[k] && map) {
                 map.removeLayer(markers[k]);
                 markers[k] = null;
               }
             });
+            clearAllMapLines();
+            routeResults = {};
             syncFormFromState();
             updatePinUi();
-            recalculateAllRoutes();
-            showToast('Wyczyszczono bieżące zdarzenie.');
+            renderDistancesAndReport();
+            updateToggleAllRoutesUi();
+            showToast('Rozpoczęto nowe zdarzenie (trasa domyślnie piesza).');
           } else {
             els.btnResetCase.dataset.confirm = '1';
             els.btnResetCase.textContent = 'Potwierdź reset?';
@@ -2205,70 +2295,20 @@ self.addEventListener('fetch', (event) => {
                 els.btnResetCase.dataset.confirm = '0';
                 els.btnResetCase.textContent = 'Nowe zdarzenie';
               }
-            }, 3500);
-          }
-        });
-
-        // Zapisywanie, raport, GPX
-        els.btnQuickSaveCase.addEventListener('click', saveCurrentCase);
-        els.btnSaveFromReport.addEventListener('click', saveCurrentCase);
-        els.btnGoToReport.addEventListener('click', () => setActiveTab('tab-raport'));
-
-        els.btnCopyReport.addEventListener('click', () => {
-          const ok = copyToClipboard(els.dispatchReportBox.textContent);
-          showToast(ok ? 'Skopiowano raport do schowka.' : 'Nie udało się skopiować — zaznacz tekst ręcznie.');
-        });
-
-        els.btnExportGpx.addEventListener('click', () => {
-          const hasAnyPin = Object.values(state.pins).some(Boolean);
-          if (!hasAnyPin) {
-            showToast('Najpierw postaw co najmniej jedną pinezkę na mapie.');
-            return;
-          }
-          const gpx = buildGpxXml();
-          downloadFile('sar-mapa-poszukiwania.gpx', gpx, 'application/gpx+xml;charset=utf-8');
-          showToast('Pobrano plik GPX (gotowy do OsmAnd / Locus / Garmin).');
-        });
-
-        els.btnExportAllJson.addEventListener('click', () => {
-          if (!savedCases.length) {
-            showToast('Brak zapisanych zdarzeń do eksportu.');
-            return;
-          }
-          downloadFile('sar-mapa-historia.json', JSON.stringify(savedCases, null, 2), 'application/json;charset=utf-8');
-          showToast('Wyeksportowano historię zdarzeń (JSON).');
-        });
-
-        els.btnClearAllSaved.addEventListener('click', () => {
-          if (!savedCases.length) return;
-          if (els.btnClearAllSaved.dataset.confirm === '1') {
-            savedCases = [];
-            persistSavedCases();
-            renderSavedCases();
-            els.btnClearAllSaved.dataset.confirm = '0';
-            els.btnClearAllSaved.textContent = 'Wyczyść historię';
-            showToast('Wyczyszczono historię zdarzeń.');
-          } else {
-            els.btnClearAllSaved.dataset.confirm = '1';
-            els.btnClearAllSaved.textContent = 'Kliknij ponownie, aby usunąć';
-            setTimeout(() => {
-              if (els.btnClearAllSaved.dataset.confirm === '1') {
-                els.btnClearAllSaved.dataset.confirm = '0';
-                els.btnClearAllSaved.textContent = 'Wyczyść historię';
-              }
-            }, 3500);
+            }, 4000);
           }
         });
       }
 
       /* ======================================================================
-         START APLIKACJI
+         START APLIKACJI PO ZAŁADOWANIU OKNA
          ====================================================================== */
       window.addEventListener('load', () => {
         initTheme();
         updateNetworkStatus();
         syncFormFromState();
         updatePinUi();
+        updateToggleAllRoutesUi();
         renderSavedCases();
         bindEvents();
         initPwaHelpers();
